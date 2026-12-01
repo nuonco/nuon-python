@@ -29,6 +29,8 @@ class ConfigsOCIRegistryRepository:
         acrauth (GithubComNuoncoNuonPkgAzureCredentialsConfig | Unset):
         ecrauth (GithubComNuoncoNuonPkgAwsCredentialsConfig | Unset):
         login_server (str | Unset):
+        managed_credential (bool | Unset): ManagedCredential means the plan carries no credential; the runner mints
+            one per job through the runner API.
         ociauth (ConfigsOCIRegistryAuth | Unset):
         plugin (str | Unset):
         region (str | Unset):
@@ -43,6 +45,7 @@ class ConfigsOCIRegistryRepository:
     acrauth: GithubComNuoncoNuonPkgAzureCredentialsConfig | Unset = UNSET
     ecrauth: GithubComNuoncoNuonPkgAwsCredentialsConfig | Unset = UNSET
     login_server: str | Unset = UNSET
+    managed_credential: bool | Unset = UNSET
     ociauth: ConfigsOCIRegistryAuth | Unset = UNSET
     plugin: str | Unset = UNSET
     region: str | Unset = UNSET
@@ -66,6 +69,8 @@ class ConfigsOCIRegistryRepository:
             ecrauth = self.ecrauth.to_dict()
 
         login_server = self.login_server
+
+        managed_credential = self.managed_credential
 
         ociauth: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ociauth, Unset):
@@ -96,6 +101,8 @@ class ConfigsOCIRegistryRepository:
             field_dict["ecrauth"] = ecrauth
         if login_server is not UNSET:
             field_dict["loginServer"] = login_server
+        if managed_credential is not UNSET:
+            field_dict["managedCredential"] = managed_credential
         if ociauth is not UNSET:
             field_dict["ociauth"] = ociauth
         if plugin is not UNSET:
@@ -148,6 +155,8 @@ class ConfigsOCIRegistryRepository:
 
         login_server = d.pop("loginServer", UNSET)
 
+        managed_credential = d.pop("managedCredential", UNSET)
+
         _ociauth = d.pop("ociauth", UNSET)
         ociauth: ConfigsOCIRegistryAuth | Unset
         if isinstance(_ociauth, Unset):
@@ -177,6 +186,7 @@ class ConfigsOCIRegistryRepository:
             acrauth=acrauth,
             ecrauth=ecrauth,
             login_server=login_server,
+            managed_credential=managed_credential,
             ociauth=ociauth,
             plugin=plugin,
             region=region,

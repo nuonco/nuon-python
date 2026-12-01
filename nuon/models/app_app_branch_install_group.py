@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.app_install_approval_option import AppInstallApprovalOption
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -20,11 +21,13 @@ class AppAppBranchInstallGroup:
     """
     Attributes:
         app_branch_config_id (str | Unset):
+        approval_option (AppInstallApprovalOption | Unset):
         auto_approve_on_policies_passing (bool | None | Unset):
         created_at (str | Unset):
         created_by_id (str | Unset):
         default (bool | Unset):
         id (str | Unset):
+        install_approval_option (AppInstallApprovalOption | Unset):
         label_selector (GithubComNuoncoNuonPkgLabelsSelector | Unset):
         max_parallel (int | Unset):
         name (str | Unset):
@@ -34,11 +37,13 @@ class AppAppBranchInstallGroup:
     """
 
     app_branch_config_id: str | Unset = UNSET
+    approval_option: AppInstallApprovalOption | Unset = UNSET
     auto_approve_on_policies_passing: bool | None | Unset = UNSET
     created_at: str | Unset = UNSET
     created_by_id: str | Unset = UNSET
     default: bool | Unset = UNSET
     id: str | Unset = UNSET
+    install_approval_option: AppInstallApprovalOption | Unset = UNSET
     label_selector: GithubComNuoncoNuonPkgLabelsSelector | Unset = UNSET
     max_parallel: int | Unset = UNSET
     name: str | Unset = UNSET
@@ -49,6 +54,10 @@ class AppAppBranchInstallGroup:
 
     def to_dict(self) -> dict[str, Any]:
         app_branch_config_id = self.app_branch_config_id
+
+        approval_option: str | Unset = UNSET
+        if not isinstance(self.approval_option, Unset):
+            approval_option = self.approval_option.value
 
         auto_approve_on_policies_passing: bool | None | Unset
         if isinstance(self.auto_approve_on_policies_passing, Unset):
@@ -63,6 +72,10 @@ class AppAppBranchInstallGroup:
         default = self.default
 
         id = self.id
+
+        install_approval_option: str | Unset = UNSET
+        if not isinstance(self.install_approval_option, Unset):
+            install_approval_option = self.install_approval_option.value
 
         label_selector: dict[str, Any] | Unset = UNSET
         if not isinstance(self.label_selector, Unset):
@@ -83,6 +96,8 @@ class AppAppBranchInstallGroup:
         field_dict.update({})
         if app_branch_config_id is not UNSET:
             field_dict["app_branch_config_id"] = app_branch_config_id
+        if approval_option is not UNSET:
+            field_dict["approval_option"] = approval_option
         if auto_approve_on_policies_passing is not UNSET:
             field_dict["auto_approve_on_policies_passing"] = auto_approve_on_policies_passing
         if created_at is not UNSET:
@@ -93,6 +108,8 @@ class AppAppBranchInstallGroup:
             field_dict["default"] = default
         if id is not UNSET:
             field_dict["id"] = id
+        if install_approval_option is not UNSET:
+            field_dict["install_approval_option"] = install_approval_option
         if label_selector is not UNSET:
             field_dict["label_selector"] = label_selector
         if max_parallel is not UNSET:
@@ -115,6 +132,13 @@ class AppAppBranchInstallGroup:
         d = dict(src_dict)
         app_branch_config_id = d.pop("app_branch_config_id", UNSET)
 
+        _approval_option = d.pop("approval_option", UNSET)
+        approval_option: AppInstallApprovalOption | Unset
+        if isinstance(_approval_option, Unset):
+            approval_option = UNSET
+        else:
+            approval_option = AppInstallApprovalOption(_approval_option)
+
         def _parse_auto_approve_on_policies_passing(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -133,6 +157,13 @@ class AppAppBranchInstallGroup:
         default = d.pop("default", UNSET)
 
         id = d.pop("id", UNSET)
+
+        _install_approval_option = d.pop("install_approval_option", UNSET)
+        install_approval_option: AppInstallApprovalOption | Unset
+        if isinstance(_install_approval_option, Unset):
+            install_approval_option = UNSET
+        else:
+            install_approval_option = AppInstallApprovalOption(_install_approval_option)
 
         _label_selector = d.pop("label_selector", UNSET)
         label_selector: GithubComNuoncoNuonPkgLabelsSelector | Unset
@@ -153,11 +184,13 @@ class AppAppBranchInstallGroup:
 
         app_app_branch_install_group = cls(
             app_branch_config_id=app_branch_config_id,
+            approval_option=approval_option,
             auto_approve_on_policies_passing=auto_approve_on_policies_passing,
             created_at=created_at,
             created_by_id=created_by_id,
             default=default,
             id=id,
+            install_approval_option=install_approval_option,
             label_selector=label_selector,
             max_parallel=max_parallel,
             name=name,

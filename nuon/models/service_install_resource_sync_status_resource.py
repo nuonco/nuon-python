@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     )
     from ..models.service_install_resource_sync_status_origin import ServiceInstallResourceSyncStatusOrigin
     from ..models.service_install_resource_sync_status_plan import ServiceInstallResourceSyncStatusPlan
+    from ..models.service_install_resource_sync_status_stack import ServiceInstallResourceSyncStatusStack
 
 
 T = TypeVar("T", bound="ServiceInstallResourceSyncStatusResource")
@@ -46,6 +47,7 @@ class ServiceInstallResourceSyncStatusResource:
         open_deployment (ServiceInstallResourceSyncStatusOpenDeployment | Unset):
         plan (ServiceInstallResourceSyncStatusPlan | Unset):
         reason (str | Unset):
+        stack (ServiceInstallResourceSyncStatusStack | Unset):
         status (str | Unset):
     """
 
@@ -68,6 +70,7 @@ class ServiceInstallResourceSyncStatusResource:
     open_deployment: ServiceInstallResourceSyncStatusOpenDeployment | Unset = UNSET
     plan: ServiceInstallResourceSyncStatusPlan | Unset = UNSET
     reason: str | Unset = UNSET
+    stack: ServiceInstallResourceSyncStatusStack | Unset = UNSET
     status: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -128,6 +131,10 @@ class ServiceInstallResourceSyncStatusResource:
 
         reason = self.reason
 
+        stack: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.stack, Unset):
+            stack = self.stack.to_dict()
+
         status = self.status
 
         field_dict: dict[str, Any] = {}
@@ -171,6 +178,8 @@ class ServiceInstallResourceSyncStatusResource:
             field_dict["plan"] = plan
         if reason is not UNSET:
             field_dict["reason"] = reason
+        if stack is not UNSET:
+            field_dict["stack"] = stack
         if status is not UNSET:
             field_dict["status"] = status
 
@@ -187,6 +196,7 @@ class ServiceInstallResourceSyncStatusResource:
         )
         from ..models.service_install_resource_sync_status_origin import ServiceInstallResourceSyncStatusOrigin  # noqa: PLC0415
         from ..models.service_install_resource_sync_status_plan import ServiceInstallResourceSyncStatusPlan  # noqa: PLC0415
+        from ..models.service_install_resource_sync_status_stack import ServiceInstallResourceSyncStatusStack  # noqa: PLC0415
 
         d = dict(src_dict)
         applied_build_id = d.pop("applied_build_id", UNSET)
@@ -269,6 +279,13 @@ class ServiceInstallResourceSyncStatusResource:
 
         reason = d.pop("reason", UNSET)
 
+        _stack = d.pop("stack", UNSET)
+        stack: ServiceInstallResourceSyncStatusStack | Unset
+        if isinstance(_stack, Unset):
+            stack = UNSET
+        else:
+            stack = ServiceInstallResourceSyncStatusStack.from_dict(_stack)
+
         status = d.pop("status", UNSET)
 
         service_install_resource_sync_status_resource = cls(
@@ -291,6 +308,7 @@ class ServiceInstallResourceSyncStatusResource:
             open_deployment=open_deployment,
             plan=plan,
             reason=reason,
+            stack=stack,
             status=status,
         )
 
