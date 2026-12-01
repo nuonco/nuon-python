@@ -15,111 +15,102 @@ T = TypeVar("T", bound="AppDriftedObject")
 class AppDriftedObject:
     """
     Attributes:
-        app_sandbox_config_id (str | Unset):
-        component_build_id (str | Unset):
-        component_name (str | Unset):
-        install_component_id (str | Unset):
+        drift_check_id (str | Unset):
+        drift_check_workflow_id (str | Unset):
         install_id (str | Unset):
-        install_sandbox_id (str | Unset):
-        install_workflow_id (str | Unset):
+        live_artifact_id (str | Unset):
+        live_id (str | Unset):
         org_id (str | Unset):
-        target_id (str | Unset):
-        target_type (str | Unset): These fields will be populated from the drifts_view
+        resource_id (str | Unset):
+        resource_name (str | Unset):
+        resource_type (str | Unset):
     """
 
-    app_sandbox_config_id: str | Unset = UNSET
-    component_build_id: str | Unset = UNSET
-    component_name: str | Unset = UNSET
-    install_component_id: str | Unset = UNSET
+    drift_check_id: str | Unset = UNSET
+    drift_check_workflow_id: str | Unset = UNSET
     install_id: str | Unset = UNSET
-    install_sandbox_id: str | Unset = UNSET
-    install_workflow_id: str | Unset = UNSET
+    live_artifact_id: str | Unset = UNSET
+    live_id: str | Unset = UNSET
     org_id: str | Unset = UNSET
-    target_id: str | Unset = UNSET
-    target_type: str | Unset = UNSET
+    resource_id: str | Unset = UNSET
+    resource_name: str | Unset = UNSET
+    resource_type: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        app_sandbox_config_id = self.app_sandbox_config_id
+        drift_check_id = self.drift_check_id
 
-        component_build_id = self.component_build_id
-
-        component_name = self.component_name
-
-        install_component_id = self.install_component_id
+        drift_check_workflow_id = self.drift_check_workflow_id
 
         install_id = self.install_id
 
-        install_sandbox_id = self.install_sandbox_id
+        live_artifact_id = self.live_artifact_id
 
-        install_workflow_id = self.install_workflow_id
+        live_id = self.live_id
 
         org_id = self.org_id
 
-        target_id = self.target_id
+        resource_id = self.resource_id
 
-        target_type = self.target_type
+        resource_name = self.resource_name
+
+        resource_type = self.resource_type
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if app_sandbox_config_id is not UNSET:
-            field_dict["app_sandbox_config_id"] = app_sandbox_config_id
-        if component_build_id is not UNSET:
-            field_dict["component_build_id"] = component_build_id
-        if component_name is not UNSET:
-            field_dict["component_name"] = component_name
-        if install_component_id is not UNSET:
-            field_dict["install_component_id"] = install_component_id
+        if drift_check_id is not UNSET:
+            field_dict["drift_check_id"] = drift_check_id
+        if drift_check_workflow_id is not UNSET:
+            field_dict["drift_check_workflow_id"] = drift_check_workflow_id
         if install_id is not UNSET:
             field_dict["install_id"] = install_id
-        if install_sandbox_id is not UNSET:
-            field_dict["install_sandbox_id"] = install_sandbox_id
-        if install_workflow_id is not UNSET:
-            field_dict["install_workflow_id"] = install_workflow_id
+        if live_artifact_id is not UNSET:
+            field_dict["live_artifact_id"] = live_artifact_id
+        if live_id is not UNSET:
+            field_dict["live_id"] = live_id
         if org_id is not UNSET:
             field_dict["org_id"] = org_id
-        if target_id is not UNSET:
-            field_dict["target_id"] = target_id
-        if target_type is not UNSET:
-            field_dict["target_type"] = target_type
+        if resource_id is not UNSET:
+            field_dict["resource_id"] = resource_id
+        if resource_name is not UNSET:
+            field_dict["resource_name"] = resource_name
+        if resource_type is not UNSET:
+            field_dict["resource_type"] = resource_type
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        app_sandbox_config_id = d.pop("app_sandbox_config_id", UNSET)
+        drift_check_id = d.pop("drift_check_id", UNSET)
 
-        component_build_id = d.pop("component_build_id", UNSET)
-
-        component_name = d.pop("component_name", UNSET)
-
-        install_component_id = d.pop("install_component_id", UNSET)
+        drift_check_workflow_id = d.pop("drift_check_workflow_id", UNSET)
 
         install_id = d.pop("install_id", UNSET)
 
-        install_sandbox_id = d.pop("install_sandbox_id", UNSET)
+        live_artifact_id = d.pop("live_artifact_id", UNSET)
 
-        install_workflow_id = d.pop("install_workflow_id", UNSET)
+        live_id = d.pop("live_id", UNSET)
 
         org_id = d.pop("org_id", UNSET)
 
-        target_id = d.pop("target_id", UNSET)
+        resource_id = d.pop("resource_id", UNSET)
 
-        target_type = d.pop("target_type", UNSET)
+        resource_name = d.pop("resource_name", UNSET)
+
+        resource_type = d.pop("resource_type", UNSET)
 
         app_drifted_object = cls(
-            app_sandbox_config_id=app_sandbox_config_id,
-            component_build_id=component_build_id,
-            component_name=component_name,
-            install_component_id=install_component_id,
+            drift_check_id=drift_check_id,
+            drift_check_workflow_id=drift_check_workflow_id,
             install_id=install_id,
-            install_sandbox_id=install_sandbox_id,
-            install_workflow_id=install_workflow_id,
+            live_artifact_id=live_artifact_id,
+            live_id=live_id,
             org_id=org_id,
-            target_id=target_id,
-            target_type=target_type,
+            resource_id=resource_id,
+            resource_name=resource_name,
+            resource_type=resource_type,
         )
 
         app_drifted_object.additional_properties = d

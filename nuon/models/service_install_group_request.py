@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.app_install_approval_option import AppInstallApprovalOption
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -20,23 +21,31 @@ class ServiceInstallGroupRequest:
     """
     Attributes:
         name (str):
+        approval_option (AppInstallApprovalOption | Unset):
         auto_approve_on_policies_passing (bool | None | Unset): AutoApproveOnPoliciesPassing approves this group's plan
             step without user
             input when its policy checks pass. Omit to leave it unset (off).
         default (bool | Unset):
+        install_approval_option (AppInstallApprovalOption | Unset):
         label_selector (GithubComNuoncoNuonPkgLabelsSelector | Unset):
         order (int | Unset):
     """
 
     name: str
+    approval_option: AppInstallApprovalOption | Unset = UNSET
     auto_approve_on_policies_passing: bool | None | Unset = UNSET
     default: bool | Unset = UNSET
+    install_approval_option: AppInstallApprovalOption | Unset = UNSET
     label_selector: GithubComNuoncoNuonPkgLabelsSelector | Unset = UNSET
     order: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
+
+        approval_option: str | Unset = UNSET
+        if not isinstance(self.approval_option, Unset):
+            approval_option = self.approval_option.value
 
         auto_approve_on_policies_passing: bool | None | Unset
         if isinstance(self.auto_approve_on_policies_passing, Unset):
@@ -45,6 +54,10 @@ class ServiceInstallGroupRequest:
             auto_approve_on_policies_passing = self.auto_approve_on_policies_passing
 
         default = self.default
+
+        install_approval_option: str | Unset = UNSET
+        if not isinstance(self.install_approval_option, Unset):
+            install_approval_option = self.install_approval_option.value
 
         label_selector: dict[str, Any] | Unset = UNSET
         if not isinstance(self.label_selector, Unset):
@@ -59,10 +72,14 @@ class ServiceInstallGroupRequest:
                 "name": name,
             }
         )
+        if approval_option is not UNSET:
+            field_dict["approval_option"] = approval_option
         if auto_approve_on_policies_passing is not UNSET:
             field_dict["auto_approve_on_policies_passing"] = auto_approve_on_policies_passing
         if default is not UNSET:
             field_dict["default"] = default
+        if install_approval_option is not UNSET:
+            field_dict["install_approval_option"] = install_approval_option
         if label_selector is not UNSET:
             field_dict["label_selector"] = label_selector
         if order is not UNSET:
@@ -77,6 +94,13 @@ class ServiceInstallGroupRequest:
         d = dict(src_dict)
         name = d.pop("name")
 
+        _approval_option = d.pop("approval_option", UNSET)
+        approval_option: AppInstallApprovalOption | Unset
+        if isinstance(_approval_option, Unset):
+            approval_option = UNSET
+        else:
+            approval_option = AppInstallApprovalOption(_approval_option)
+
         def _parse_auto_approve_on_policies_passing(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -90,6 +114,13 @@ class ServiceInstallGroupRequest:
 
         default = d.pop("default", UNSET)
 
+        _install_approval_option = d.pop("install_approval_option", UNSET)
+        install_approval_option: AppInstallApprovalOption | Unset
+        if isinstance(_install_approval_option, Unset):
+            install_approval_option = UNSET
+        else:
+            install_approval_option = AppInstallApprovalOption(_install_approval_option)
+
         _label_selector = d.pop("label_selector", UNSET)
         label_selector: GithubComNuoncoNuonPkgLabelsSelector | Unset
         if isinstance(_label_selector, Unset):
@@ -101,8 +132,10 @@ class ServiceInstallGroupRequest:
 
         service_install_group_request = cls(
             name=name,
+            approval_option=approval_option,
             auto_approve_on_policies_passing=auto_approve_on_policies_passing,
             default=default,
+            install_approval_option=install_approval_option,
             label_selector=label_selector,
             order=order,
         )

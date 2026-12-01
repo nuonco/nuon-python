@@ -799,6 +799,10 @@ from .service_install_resource_sync_status_origin import ServiceInstallResourceS
 from .service_install_resource_sync_status_plan import ServiceInstallResourceSyncStatusPlan
 from .service_install_resource_sync_status_resource import ServiceInstallResourceSyncStatusResource
 from .service_install_resource_sync_status_resource_kind import ServiceInstallResourceSyncStatusResourceKind
+from .service_install_resource_sync_status_stack import ServiceInstallResourceSyncStatusStack
+from .service_install_resource_sync_status_stack_version_source import (
+    ServiceInstallResourceSyncStatusStackVersionSource,
+)
 from .service_install_stack_update import ServiceInstallStackUpdate
 from .service_install_status_response import ServiceInstallStatusResponse
 from .service_install_telemetry_settings import ServiceInstallTelemetrySettings
@@ -1741,6 +1745,8 @@ __all__ = (
     "ServiceInstallResourceSyncStatusPlan",
     "ServiceInstallResourceSyncStatusResource",
     "ServiceInstallResourceSyncStatusResourceKind",
+    "ServiceInstallResourceSyncStatusStack",
+    "ServiceInstallResourceSyncStatusStackVersionSource",
     "ServiceInstallsHealthResponse",
     "ServiceInstallStackUpdate",
     "ServiceInstallStatusResponse",
