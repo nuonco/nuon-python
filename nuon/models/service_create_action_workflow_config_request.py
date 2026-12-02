@@ -33,6 +33,7 @@ class ServiceCreateActionWorkflowConfigRequest:
         kubernetes_context (str | Unset):
         references (list[str] | Unset):
         role (str | Unset):
+        skip_on_failure (bool | Unset):
         timeout (int | Unset):
     """
 
@@ -47,6 +48,7 @@ class ServiceCreateActionWorkflowConfigRequest:
     kubernetes_context: str | Unset = UNSET
     references: list[str] | Unset = UNSET
     role: str | Unset = UNSET
+    skip_on_failure: bool | Unset = UNSET
     timeout: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -87,6 +89,8 @@ class ServiceCreateActionWorkflowConfigRequest:
 
         role = self.role
 
+        skip_on_failure = self.skip_on_failure
+
         timeout = self.timeout
 
         field_dict: dict[str, Any] = {}
@@ -114,6 +118,8 @@ class ServiceCreateActionWorkflowConfigRequest:
             field_dict["references"] = references
         if role is not UNSET:
             field_dict["role"] = role
+        if skip_on_failure is not UNSET:
+            field_dict["skip_on_failure"] = skip_on_failure
         if timeout is not UNSET:
             field_dict["timeout"] = timeout
 
@@ -168,6 +174,8 @@ class ServiceCreateActionWorkflowConfigRequest:
 
         role = d.pop("role", UNSET)
 
+        skip_on_failure = d.pop("skip_on_failure", UNSET)
+
         timeout = d.pop("timeout", UNSET)
 
         service_create_action_workflow_config_request = cls(
@@ -182,6 +190,7 @@ class ServiceCreateActionWorkflowConfigRequest:
             kubernetes_context=kubernetes_context,
             references=references,
             role=role,
+            skip_on_failure=skip_on_failure,
             timeout=timeout,
         )
 
