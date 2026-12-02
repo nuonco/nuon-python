@@ -40,6 +40,8 @@ class AppActionWorkflowConfig:
         references (list[str] | Unset):
         refs (list[RefsRef] | Unset):
         role (str | Unset):
+        skip_on_failure (bool | Unset): SkipOnFailure lets the parent workflow continue when a lifecycle run of
+            this action exhausts its retries. Unset stops the workflow.
         steps (list[AppActionWorkflowStepConfig] | Unset):
         timeout (int | Unset):
         triggers (list[AppActionWorkflowTriggerConfig] | Unset): INFO: if adding new associations here, ensure they are
@@ -62,6 +64,7 @@ class AppActionWorkflowConfig:
     references: list[str] | Unset = UNSET
     refs: list[RefsRef] | Unset = UNSET
     role: str | Unset = UNSET
+    skip_on_failure: bool | Unset = UNSET
     steps: list[AppActionWorkflowStepConfig] | Unset = UNSET
     timeout: int | Unset = UNSET
     triggers: list[AppActionWorkflowTriggerConfig] | Unset = UNSET
@@ -109,6 +112,8 @@ class AppActionWorkflowConfig:
                 refs.append(refs_item)
 
         role = self.role
+
+        skip_on_failure = self.skip_on_failure
 
         steps: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.steps, Unset):
@@ -161,6 +166,8 @@ class AppActionWorkflowConfig:
             field_dict["refs"] = refs
         if role is not UNSET:
             field_dict["role"] = role
+        if skip_on_failure is not UNSET:
+            field_dict["skip_on_failure"] = skip_on_failure
         if steps is not UNSET:
             field_dict["steps"] = steps
         if timeout is not UNSET:
@@ -222,6 +229,8 @@ class AppActionWorkflowConfig:
 
         role = d.pop("role", UNSET)
 
+        skip_on_failure = d.pop("skip_on_failure", UNSET)
+
         _steps = d.pop("steps", UNSET)
         steps: list[AppActionWorkflowStepConfig] | Unset = UNSET
         if _steps is not UNSET:
@@ -260,6 +269,7 @@ class AppActionWorkflowConfig:
             references=references,
             refs=refs,
             role=role,
+            skip_on_failure=skip_on_failure,
             steps=steps,
             timeout=timeout,
             triggers=triggers,
