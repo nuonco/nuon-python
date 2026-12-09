@@ -21,6 +21,11 @@ class PlantypesContainerImagePullPlan:
     """
     Attributes:
         image (str | Unset):
+        pinned_source_digest (str | Unset): PinnedSourceDigest pins the source to an exact manifest digest,
+            overriding Tag and UpdatePolicy as the pull ref. The control plane sets
+            it to the digest the image policy evaluation fetched metadata for, so
+            the build copies exactly the content that was checked even when the
+            registry moves between the policy job and the build.
         previous_source_digest (str | Unset): PreviousSourceDigest is the SourceDigest of the most recent prior Active
             ComponentBuild for the same component, used by the runner as a dedup
             hint. When the resolver returns a manifest descriptor whose digest matches
@@ -41,6 +46,7 @@ class PlantypesContainerImagePullPlan:
     """
 
     image: str | Unset = UNSET
+    pinned_source_digest: str | Unset = UNSET
     previous_source_digest: str | Unset = UNSET
     repo_config: ConfigsOCIRegistryRepository | Unset = UNSET
     tag: str | Unset = UNSET
@@ -50,6 +56,8 @@ class PlantypesContainerImagePullPlan:
 
     def to_dict(self) -> dict[str, Any]:
         image = self.image
+
+        pinned_source_digest = self.pinned_source_digest
 
         previous_source_digest = self.previous_source_digest
 
@@ -70,6 +78,8 @@ class PlantypesContainerImagePullPlan:
         field_dict.update({})
         if image is not UNSET:
             field_dict["image"] = image
+        if pinned_source_digest is not UNSET:
+            field_dict["pinned_source_digest"] = pinned_source_digest
         if previous_source_digest is not UNSET:
             field_dict["previous_source_digest"] = previous_source_digest
         if repo_config is not UNSET:
@@ -90,6 +100,8 @@ class PlantypesContainerImagePullPlan:
 
         d = dict(src_dict)
         image = d.pop("image", UNSET)
+
+        pinned_source_digest = d.pop("pinned_source_digest", UNSET)
 
         previous_source_digest = d.pop("previous_source_digest", UNSET)
 
@@ -113,6 +125,7 @@ class PlantypesContainerImagePullPlan:
 
         plantypes_container_image_pull_plan = cls(
             image=image,
+            pinned_source_digest=pinned_source_digest,
             previous_source_digest=previous_source_digest,
             repo_config=repo_config,
             tag=tag,

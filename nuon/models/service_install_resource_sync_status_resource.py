@@ -18,6 +18,12 @@ if TYPE_CHECKING:
     )
     from ..models.service_install_resource_sync_status_origin import ServiceInstallResourceSyncStatusOrigin
     from ..models.service_install_resource_sync_status_plan import ServiceInstallResourceSyncStatusPlan
+    from ..models.service_install_resource_sync_status_resource_changed_inputs import (
+        ServiceInstallResourceSyncStatusResourceChangedInputs,
+    )
+    from ..models.service_install_resource_sync_status_resource_changed_outputs import (
+        ServiceInstallResourceSyncStatusResourceChangedOutputs,
+    )
     from ..models.service_install_resource_sync_status_stack import ServiceInstallResourceSyncStatusStack
 
 
@@ -34,17 +40,22 @@ class ServiceInstallResourceSyncStatusResource:
         applied_deploy_at (str | Unset):
         applied_deploy_id (str | Unset):
         category (ServiceInstallResourceSyncStatusCategory | Unset):
+        changed_inputs (ServiceInstallResourceSyncStatusResourceChangedInputs | Unset):
+        changed_outputs (ServiceInstallResourceSyncStatusResourceChangedOutputs | Unset):
         component_id (str | Unset):
         component_type (str | Unset):
+        drift_causes (list[str] | Unset):
         expected_build_id (str | Unset):
         expected_config_id (str | Unset):
         explanation (ServiceInstallResourceSyncStatusExplanation | Unset):
         id (str | Unset):
+        inputs_state (str | Unset):
         kind (ServiceInstallResourceSyncStatusResourceKind | Unset):
         last_attempt (ServiceInstallResourceSyncStatusAttempt | Unset):
         name (str | Unset):
         newer_branch_runs (int | None | Unset):
         open_deployment (ServiceInstallResourceSyncStatusOpenDeployment | Unset):
+        outputs_state (str | Unset):
         plan (ServiceInstallResourceSyncStatusPlan | Unset):
         reason (str | Unset):
         stack (ServiceInstallResourceSyncStatusStack | Unset):
@@ -57,17 +68,22 @@ class ServiceInstallResourceSyncStatusResource:
     applied_deploy_at: str | Unset = UNSET
     applied_deploy_id: str | Unset = UNSET
     category: ServiceInstallResourceSyncStatusCategory | Unset = UNSET
+    changed_inputs: ServiceInstallResourceSyncStatusResourceChangedInputs | Unset = UNSET
+    changed_outputs: ServiceInstallResourceSyncStatusResourceChangedOutputs | Unset = UNSET
     component_id: str | Unset = UNSET
     component_type: str | Unset = UNSET
+    drift_causes: list[str] | Unset = UNSET
     expected_build_id: str | Unset = UNSET
     expected_config_id: str | Unset = UNSET
     explanation: ServiceInstallResourceSyncStatusExplanation | Unset = UNSET
     id: str | Unset = UNSET
+    inputs_state: str | Unset = UNSET
     kind: ServiceInstallResourceSyncStatusResourceKind | Unset = UNSET
     last_attempt: ServiceInstallResourceSyncStatusAttempt | Unset = UNSET
     name: str | Unset = UNSET
     newer_branch_runs: int | None | Unset = UNSET
     open_deployment: ServiceInstallResourceSyncStatusOpenDeployment | Unset = UNSET
+    outputs_state: str | Unset = UNSET
     plan: ServiceInstallResourceSyncStatusPlan | Unset = UNSET
     reason: str | Unset = UNSET
     stack: ServiceInstallResourceSyncStatusStack | Unset = UNSET
@@ -91,9 +107,21 @@ class ServiceInstallResourceSyncStatusResource:
         if not isinstance(self.category, Unset):
             category = self.category.value
 
+        changed_inputs: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.changed_inputs, Unset):
+            changed_inputs = self.changed_inputs.to_dict()
+
+        changed_outputs: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.changed_outputs, Unset):
+            changed_outputs = self.changed_outputs.to_dict()
+
         component_id = self.component_id
 
         component_type = self.component_type
+
+        drift_causes: list[str] | Unset = UNSET
+        if not isinstance(self.drift_causes, Unset):
+            drift_causes = self.drift_causes
 
         expected_build_id = self.expected_build_id
 
@@ -104,6 +132,8 @@ class ServiceInstallResourceSyncStatusResource:
             explanation = self.explanation.to_dict()
 
         id = self.id
+
+        inputs_state = self.inputs_state
 
         kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
@@ -124,6 +154,8 @@ class ServiceInstallResourceSyncStatusResource:
         open_deployment: dict[str, Any] | Unset = UNSET
         if not isinstance(self.open_deployment, Unset):
             open_deployment = self.open_deployment.to_dict()
+
+        outputs_state = self.outputs_state
 
         plan: dict[str, Any] | Unset = UNSET
         if not isinstance(self.plan, Unset):
@@ -152,10 +184,16 @@ class ServiceInstallResourceSyncStatusResource:
             field_dict["applied_deploy_id"] = applied_deploy_id
         if category is not UNSET:
             field_dict["category"] = category
+        if changed_inputs is not UNSET:
+            field_dict["changed_inputs"] = changed_inputs
+        if changed_outputs is not UNSET:
+            field_dict["changed_outputs"] = changed_outputs
         if component_id is not UNSET:
             field_dict["component_id"] = component_id
         if component_type is not UNSET:
             field_dict["component_type"] = component_type
+        if drift_causes is not UNSET:
+            field_dict["drift_causes"] = drift_causes
         if expected_build_id is not UNSET:
             field_dict["expected_build_id"] = expected_build_id
         if expected_config_id is not UNSET:
@@ -164,6 +202,8 @@ class ServiceInstallResourceSyncStatusResource:
             field_dict["explanation"] = explanation
         if id is not UNSET:
             field_dict["id"] = id
+        if inputs_state is not UNSET:
+            field_dict["inputs_state"] = inputs_state
         if kind is not UNSET:
             field_dict["kind"] = kind
         if last_attempt is not UNSET:
@@ -174,6 +214,8 @@ class ServiceInstallResourceSyncStatusResource:
             field_dict["newer_branch_runs"] = newer_branch_runs
         if open_deployment is not UNSET:
             field_dict["open_deployment"] = open_deployment
+        if outputs_state is not UNSET:
+            field_dict["outputs_state"] = outputs_state
         if plan is not UNSET:
             field_dict["plan"] = plan
         if reason is not UNSET:
@@ -196,6 +238,12 @@ class ServiceInstallResourceSyncStatusResource:
         )
         from ..models.service_install_resource_sync_status_origin import ServiceInstallResourceSyncStatusOrigin  # noqa: PLC0415
         from ..models.service_install_resource_sync_status_plan import ServiceInstallResourceSyncStatusPlan  # noqa: PLC0415
+        from ..models.service_install_resource_sync_status_resource_changed_inputs import (
+            ServiceInstallResourceSyncStatusResourceChangedInputs,  # noqa: PLC0415
+        )
+        from ..models.service_install_resource_sync_status_resource_changed_outputs import (
+            ServiceInstallResourceSyncStatusResourceChangedOutputs,  # noqa: PLC0415
+        )
         from ..models.service_install_resource_sync_status_stack import ServiceInstallResourceSyncStatusStack  # noqa: PLC0415
 
         d = dict(src_dict)
@@ -221,9 +269,25 @@ class ServiceInstallResourceSyncStatusResource:
         else:
             category = ServiceInstallResourceSyncStatusCategory(_category)
 
+        _changed_inputs = d.pop("changed_inputs", UNSET)
+        changed_inputs: ServiceInstallResourceSyncStatusResourceChangedInputs | Unset
+        if isinstance(_changed_inputs, Unset):
+            changed_inputs = UNSET
+        else:
+            changed_inputs = ServiceInstallResourceSyncStatusResourceChangedInputs.from_dict(_changed_inputs)
+
+        _changed_outputs = d.pop("changed_outputs", UNSET)
+        changed_outputs: ServiceInstallResourceSyncStatusResourceChangedOutputs | Unset
+        if isinstance(_changed_outputs, Unset):
+            changed_outputs = UNSET
+        else:
+            changed_outputs = ServiceInstallResourceSyncStatusResourceChangedOutputs.from_dict(_changed_outputs)
+
         component_id = d.pop("component_id", UNSET)
 
         component_type = d.pop("component_type", UNSET)
+
+        drift_causes = cast(list[str], d.pop("drift_causes", UNSET))
 
         expected_build_id = d.pop("expected_build_id", UNSET)
 
@@ -237,6 +301,8 @@ class ServiceInstallResourceSyncStatusResource:
             explanation = ServiceInstallResourceSyncStatusExplanation.from_dict(_explanation)
 
         id = d.pop("id", UNSET)
+
+        inputs_state = d.pop("inputs_state", UNSET)
 
         _kind = d.pop("kind", UNSET)
         kind: ServiceInstallResourceSyncStatusResourceKind | Unset
@@ -270,6 +336,8 @@ class ServiceInstallResourceSyncStatusResource:
         else:
             open_deployment = ServiceInstallResourceSyncStatusOpenDeployment.from_dict(_open_deployment)
 
+        outputs_state = d.pop("outputs_state", UNSET)
+
         _plan = d.pop("plan", UNSET)
         plan: ServiceInstallResourceSyncStatusPlan | Unset
         if isinstance(_plan, Unset):
@@ -295,17 +363,22 @@ class ServiceInstallResourceSyncStatusResource:
             applied_deploy_at=applied_deploy_at,
             applied_deploy_id=applied_deploy_id,
             category=category,
+            changed_inputs=changed_inputs,
+            changed_outputs=changed_outputs,
             component_id=component_id,
             component_type=component_type,
+            drift_causes=drift_causes,
             expected_build_id=expected_build_id,
             expected_config_id=expected_config_id,
             explanation=explanation,
             id=id,
+            inputs_state=inputs_state,
             kind=kind,
             last_attempt=last_attempt,
             name=name,
             newer_branch_runs=newer_branch_runs,
             open_deployment=open_deployment,
+            outputs_state=outputs_state,
             plan=plan,
             reason=reason,
             stack=stack,

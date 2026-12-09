@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from ..models.app_app_operation_role_config import AppAppOperationRoleConfig
     from ..models.app_app_permissions_config import AppAppPermissionsConfig
     from ..models.app_app_policies_config import AppAppPoliciesConfig
+    from ..models.app_app_registry_retention_config import AppAppRegistryRetentionConfig
     from ..models.app_app_runner_config import AppAppRunnerConfig
     from ..models.app_app_sandbox_config import AppAppSandboxConfig
     from ..models.app_app_secrets_config import AppAppSecretsConfig
@@ -59,6 +60,7 @@ class AppAppConfig:
         permissions (AppAppPermissionsConfig | Unset):
         policies (AppAppPoliciesConfig | Unset):
         readme (str | Unset):
+        registry_retention (AppAppRegistryRetentionConfig | Unset):
         runbook_ids (list[str] | Unset):
         runner (AppAppRunnerConfig | Unset):
         sandbox (AppAppSandboxConfig | Unset):
@@ -97,6 +99,7 @@ class AppAppConfig:
     permissions: AppAppPermissionsConfig | Unset = UNSET
     policies: AppAppPoliciesConfig | Unset = UNSET
     readme: str | Unset = UNSET
+    registry_retention: AppAppRegistryRetentionConfig | Unset = UNSET
     runbook_ids: list[str] | Unset = UNSET
     runner: AppAppRunnerConfig | Unset = UNSET
     sandbox: AppAppSandboxConfig | Unset = UNSET
@@ -189,6 +192,10 @@ class AppAppConfig:
             policies = self.policies.to_dict()
 
         readme = self.readme
+
+        registry_retention: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.registry_retention, Unset):
+            registry_retention = self.registry_retention.to_dict()
 
         runbook_ids: list[str] | Unset = UNSET
         if not isinstance(self.runbook_ids, Unset):
@@ -288,6 +295,8 @@ class AppAppConfig:
             field_dict["policies"] = policies
         if readme is not UNSET:
             field_dict["readme"] = readme
+        if registry_retention is not UNSET:
+            field_dict["registry_retention"] = registry_retention
         if runbook_ids is not UNSET:
             field_dict["runbook_ids"] = runbook_ids
         if runner is not UNSET:
@@ -329,6 +338,7 @@ class AppAppConfig:
         from ..models.app_app_operation_role_config import AppAppOperationRoleConfig  # noqa: PLC0415
         from ..models.app_app_permissions_config import AppAppPermissionsConfig  # noqa: PLC0415
         from ..models.app_app_policies_config import AppAppPoliciesConfig  # noqa: PLC0415
+        from ..models.app_app_registry_retention_config import AppAppRegistryRetentionConfig  # noqa: PLC0415
         from ..models.app_app_runner_config import AppAppRunnerConfig  # noqa: PLC0415
         from ..models.app_app_sandbox_config import AppAppSandboxConfig  # noqa: PLC0415
         from ..models.app_app_secrets_config import AppAppSecretsConfig  # noqa: PLC0415
@@ -446,6 +456,13 @@ class AppAppConfig:
 
         readme = d.pop("readme", UNSET)
 
+        _registry_retention = d.pop("registry_retention", UNSET)
+        registry_retention: AppAppRegistryRetentionConfig | Unset
+        if isinstance(_registry_retention, Unset):
+            registry_retention = UNSET
+        else:
+            registry_retention = AppAppRegistryRetentionConfig.from_dict(_registry_retention)
+
         runbook_ids = cast(list[str], d.pop("runbook_ids", UNSET))
 
         _runner = d.pop("runner", UNSET)
@@ -544,6 +561,7 @@ class AppAppConfig:
             permissions=permissions,
             policies=policies,
             readme=readme,
+            registry_retention=registry_retention,
             runbook_ids=runbook_ids,
             runner=runner,
             sandbox=sandbox,

@@ -35,6 +35,7 @@ class AppRunbookStepConfig:
         name (str | Unset):
         plan_only (bool | Unset):
         role (str | Unset):
+        run_lifecycle_actions (bool | Unset):
         runbook_config_id (str | Unset):
         skip_component_deploys (bool | Unset): sandbox lifecycle fields
         tear_down_dependents (bool | Unset):
@@ -60,6 +61,7 @@ class AppRunbookStepConfig:
     name: str | Unset = UNSET
     plan_only: bool | Unset = UNSET
     role: str | Unset = UNSET
+    run_lifecycle_actions: bool | Unset = UNSET
     runbook_config_id: str | Unset = UNSET
     skip_component_deploys: bool | Unset = UNSET
     tear_down_dependents: bool | Unset = UNSET
@@ -110,6 +112,8 @@ class AppRunbookStepConfig:
 
         role = self.role
 
+        run_lifecycle_actions = self.run_lifecycle_actions
+
         runbook_config_id = self.runbook_config_id
 
         skip_component_deploys = self.skip_component_deploys
@@ -159,6 +163,8 @@ class AppRunbookStepConfig:
             field_dict["plan_only"] = plan_only
         if role is not UNSET:
             field_dict["role"] = role
+        if run_lifecycle_actions is not UNSET:
+            field_dict["run_lifecycle_actions"] = run_lifecycle_actions
         if runbook_config_id is not UNSET:
             field_dict["runbook_config_id"] = runbook_config_id
         if skip_component_deploys is not UNSET:
@@ -226,6 +232,8 @@ class AppRunbookStepConfig:
 
         role = d.pop("role", UNSET)
 
+        run_lifecycle_actions = d.pop("run_lifecycle_actions", UNSET)
+
         runbook_config_id = d.pop("runbook_config_id", UNSET)
 
         skip_component_deploys = d.pop("skip_component_deploys", UNSET)
@@ -258,6 +266,7 @@ class AppRunbookStepConfig:
             name=name,
             plan_only=plan_only,
             role=role,
+            run_lifecycle_actions=run_lifecycle_actions,
             runbook_config_id=runbook_config_id,
             skip_component_deploys=skip_component_deploys,
             tear_down_dependents=tear_down_dependents,

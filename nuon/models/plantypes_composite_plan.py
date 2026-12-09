@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from ..models.plantypes_build_plan import PlantypesBuildPlan
     from ..models.plantypes_deploy_plan import PlantypesDeployPlan
     from ..models.plantypes_fetch_image_metadata_plan import PlantypesFetchImageMetadataPlan
+    from ..models.plantypes_prune_oci_plan import PlantypesPruneOCIPlan
     from ..models.plantypes_sandbox_run_plan import PlantypesSandboxRunPlan
     from ..models.plantypes_sync_oci_plan import PlantypesSyncOCIPlan
     from ..models.plantypes_sync_secrets_plan import PlantypesSyncSecretsPlan
@@ -29,6 +30,7 @@ class PlantypesCompositePlan:
         build_plan (PlantypesBuildPlan | Unset):
         deploy_plan (PlantypesDeployPlan | Unset):
         fetch_image_metadata_plan (PlantypesFetchImageMetadataPlan | Unset):
+        prune_oci_plan (PlantypesPruneOCIPlan | Unset):
         sandbox_run_plan (PlantypesSandboxRunPlan | Unset):
         sync_oci_plan (PlantypesSyncOCIPlan | Unset):
         sync_secrets_plan (PlantypesSyncSecretsPlan | Unset):
@@ -38,6 +40,7 @@ class PlantypesCompositePlan:
     build_plan: PlantypesBuildPlan | Unset = UNSET
     deploy_plan: PlantypesDeployPlan | Unset = UNSET
     fetch_image_metadata_plan: PlantypesFetchImageMetadataPlan | Unset = UNSET
+    prune_oci_plan: PlantypesPruneOCIPlan | Unset = UNSET
     sandbox_run_plan: PlantypesSandboxRunPlan | Unset = UNSET
     sync_oci_plan: PlantypesSyncOCIPlan | Unset = UNSET
     sync_secrets_plan: PlantypesSyncSecretsPlan | Unset = UNSET
@@ -59,6 +62,10 @@ class PlantypesCompositePlan:
         fetch_image_metadata_plan: dict[str, Any] | Unset = UNSET
         if not isinstance(self.fetch_image_metadata_plan, Unset):
             fetch_image_metadata_plan = self.fetch_image_metadata_plan.to_dict()
+
+        prune_oci_plan: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.prune_oci_plan, Unset):
+            prune_oci_plan = self.prune_oci_plan.to_dict()
 
         sandbox_run_plan: dict[str, Any] | Unset = UNSET
         if not isinstance(self.sandbox_run_plan, Unset):
@@ -83,6 +90,8 @@ class PlantypesCompositePlan:
             field_dict["deploy_plan"] = deploy_plan
         if fetch_image_metadata_plan is not UNSET:
             field_dict["fetch_image_metadata_plan"] = fetch_image_metadata_plan
+        if prune_oci_plan is not UNSET:
+            field_dict["prune_oci_plan"] = prune_oci_plan
         if sandbox_run_plan is not UNSET:
             field_dict["sandbox_run_plan"] = sandbox_run_plan
         if sync_oci_plan is not UNSET:
@@ -98,6 +107,7 @@ class PlantypesCompositePlan:
         from ..models.plantypes_build_plan import PlantypesBuildPlan  # noqa: PLC0415
         from ..models.plantypes_deploy_plan import PlantypesDeployPlan  # noqa: PLC0415
         from ..models.plantypes_fetch_image_metadata_plan import PlantypesFetchImageMetadataPlan  # noqa: PLC0415
+        from ..models.plantypes_prune_oci_plan import PlantypesPruneOCIPlan  # noqa: PLC0415
         from ..models.plantypes_sandbox_run_plan import PlantypesSandboxRunPlan  # noqa: PLC0415
         from ..models.plantypes_sync_oci_plan import PlantypesSyncOCIPlan  # noqa: PLC0415
         from ..models.plantypes_sync_secrets_plan import PlantypesSyncSecretsPlan  # noqa: PLC0415
@@ -131,6 +141,13 @@ class PlantypesCompositePlan:
         else:
             fetch_image_metadata_plan = PlantypesFetchImageMetadataPlan.from_dict(_fetch_image_metadata_plan)
 
+        _prune_oci_plan = d.pop("prune_oci_plan", UNSET)
+        prune_oci_plan: PlantypesPruneOCIPlan | Unset
+        if isinstance(_prune_oci_plan, Unset):
+            prune_oci_plan = UNSET
+        else:
+            prune_oci_plan = PlantypesPruneOCIPlan.from_dict(_prune_oci_plan)
+
         _sandbox_run_plan = d.pop("sandbox_run_plan", UNSET)
         sandbox_run_plan: PlantypesSandboxRunPlan | Unset
         if isinstance(_sandbox_run_plan, Unset):
@@ -157,6 +174,7 @@ class PlantypesCompositePlan:
             build_plan=build_plan,
             deploy_plan=deploy_plan,
             fetch_image_metadata_plan=fetch_image_metadata_plan,
+            prune_oci_plan=prune_oci_plan,
             sandbox_run_plan=sandbox_run_plan,
             sync_oci_plan=sync_oci_plan,
             sync_secrets_plan=sync_secrets_plan,

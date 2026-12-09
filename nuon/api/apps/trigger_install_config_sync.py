@@ -95,8 +95,8 @@ def sync_detailed(
 ) -> Response[StderrErrResponse | TriggerInstallConfigSyncResponse202]:
     """trigger install config sync from git
 
-     Triggers a sync of install configs from the installs.toml VCS repo configured in the app config.
-    Optionally specify install_name to sync a single install.
+     Triggers a sync of install configs from the installs.toml VCS repo configured in the app config for
+    installs on this app branch. Optionally specify install_name to sync a single install on the branch.
 
     Args:
         app_id (str):
@@ -133,8 +133,8 @@ def sync(
 ) -> StderrErrResponse | TriggerInstallConfigSyncResponse202 | None:
     """trigger install config sync from git
 
-     Triggers a sync of install configs from the installs.toml VCS repo configured in the app config.
-    Optionally specify install_name to sync a single install.
+     Triggers a sync of install configs from the installs.toml VCS repo configured in the app config for
+    installs on this app branch. Optionally specify install_name to sync a single install on the branch.
 
     Args:
         app_id (str):
@@ -166,8 +166,8 @@ async def asyncio_detailed(
 ) -> Response[StderrErrResponse | TriggerInstallConfigSyncResponse202]:
     """trigger install config sync from git
 
-     Triggers a sync of install configs from the installs.toml VCS repo configured in the app config.
-    Optionally specify install_name to sync a single install.
+     Triggers a sync of install configs from the installs.toml VCS repo configured in the app config for
+    installs on this app branch. Optionally specify install_name to sync a single install on the branch.
 
     Args:
         app_id (str):
@@ -202,8 +202,8 @@ async def asyncio(
 ) -> StderrErrResponse | TriggerInstallConfigSyncResponse202 | None:
     """trigger install config sync from git
 
-     Triggers a sync of install configs from the installs.toml VCS repo configured in the app config.
-    Optionally specify install_name to sync a single install.
+     Triggers a sync of install configs from the installs.toml VCS repo configured in the app config for
+    installs on this app branch. Optionally specify install_name to sync a single install on the branch.
 
     Args:
         app_id (str):

@@ -35,6 +35,7 @@ class ServiceCreateRunbookStepConfigRequest:
         inline_contents (str | Unset):
         plan_only (bool | Unset):
         role (str | Unset):
+        run_lifecycle_actions (bool | Unset):
         skip_component_deploys (bool | Unset):
         tear_down_dependents (bool | Unset):
         timeout (int | Unset):
@@ -54,6 +55,7 @@ class ServiceCreateRunbookStepConfigRequest:
     inline_contents: str | Unset = UNSET
     plan_only: bool | Unset = UNSET
     role: str | Unset = UNSET
+    run_lifecycle_actions: bool | Unset = UNSET
     skip_component_deploys: bool | Unset = UNSET
     tear_down_dependents: bool | Unset = UNSET
     timeout: int | Unset = UNSET
@@ -96,6 +98,8 @@ class ServiceCreateRunbookStepConfigRequest:
 
         role = self.role
 
+        run_lifecycle_actions = self.run_lifecycle_actions
+
         skip_component_deploys = self.skip_component_deploys
 
         tear_down_dependents = self.tear_down_dependents
@@ -134,6 +138,8 @@ class ServiceCreateRunbookStepConfigRequest:
             field_dict["plan_only"] = plan_only
         if role is not UNSET:
             field_dict["role"] = role
+        if run_lifecycle_actions is not UNSET:
+            field_dict["run_lifecycle_actions"] = run_lifecycle_actions
         if skip_component_deploys is not UNSET:
             field_dict["skip_component_deploys"] = skip_component_deploys
         if tear_down_dependents is not UNSET:
@@ -191,6 +197,8 @@ class ServiceCreateRunbookStepConfigRequest:
 
         role = d.pop("role", UNSET)
 
+        run_lifecycle_actions = d.pop("run_lifecycle_actions", UNSET)
+
         skip_component_deploys = d.pop("skip_component_deploys", UNSET)
 
         tear_down_dependents = d.pop("tear_down_dependents", UNSET)
@@ -213,6 +221,7 @@ class ServiceCreateRunbookStepConfigRequest:
             inline_contents=inline_contents,
             plan_only=plan_only,
             role=role,
+            run_lifecycle_actions=run_lifecycle_actions,
             skip_component_deploys=skip_component_deploys,
             tear_down_dependents=tear_down_dependents,
             timeout=timeout,

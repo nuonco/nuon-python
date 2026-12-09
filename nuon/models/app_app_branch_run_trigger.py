@@ -3,6 +3,7 @@ from enum import StrEnum
 
 class AppAppBranchRunTrigger(StrEnum):
     APP_BRANCH_RUN_TRIGGER_GITHUB_LABEL = "github_label"
+    APP_BRANCH_RUN_TRIGGER_IMAGE_UPDATE = "image_update"
     APP_BRANCH_RUN_TRIGGER_MANUAL = "manual"
     APP_BRANCH_RUN_TRIGGER_ONBOARDING = "onboarding"
     APP_BRANCH_RUN_TRIGGER_PULL_REQUEST = "pull_request"
