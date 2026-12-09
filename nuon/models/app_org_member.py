@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,6 +9,10 @@ from attrs import field as _attrs_field
 from ..models.app_org_member_status import AppOrgMemberStatus
 from ..models.app_role_type import AppRoleType
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.app_role_binding import AppRoleBinding
+
 
 T = TypeVar("T", bound="AppOrgMember")
 
@@ -24,6 +28,7 @@ class AppOrgMember:
         invite_id (str | Unset):
         joined_at (str | Unset):
         name (str | Unset):
+        role_bindings (list[AppRoleBinding] | Unset):
         role_type (AppRoleType | Unset):
         status (AppOrgMemberStatus | Unset):
     """
@@ -35,6 +40,7 @@ class AppOrgMember:
     invite_id: str | Unset = UNSET
     joined_at: str | Unset = UNSET
     name: str | Unset = UNSET
+    role_bindings: list[AppRoleBinding] | Unset = UNSET
     role_type: AppRoleType | Unset = UNSET
     status: AppOrgMemberStatus | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -53,6 +59,13 @@ class AppOrgMember:
         joined_at = self.joined_at
 
         name = self.name
+
+        role_bindings: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.role_bindings, Unset):
+            role_bindings = []
+            for role_bindings_item_data in self.role_bindings:
+                role_bindings_item = role_bindings_item_data.to_dict()
+                role_bindings.append(role_bindings_item)
 
         role_type: str | Unset = UNSET
         if not isinstance(self.role_type, Unset):
@@ -79,6 +92,8 @@ class AppOrgMember:
             field_dict["joined_at"] = joined_at
         if name is not UNSET:
             field_dict["name"] = name
+        if role_bindings is not UNSET:
+            field_dict["role_bindings"] = role_bindings
         if role_type is not UNSET:
             field_dict["role_type"] = role_type
         if status is not UNSET:
@@ -88,6 +103,8 @@ class AppOrgMember:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.app_role_binding import AppRoleBinding  # noqa: PLC0415
+
         d = dict(src_dict)
         account_id = d.pop("account_id", UNSET)
 
@@ -102,6 +119,15 @@ class AppOrgMember:
         joined_at = d.pop("joined_at", UNSET)
 
         name = d.pop("name", UNSET)
+
+        _role_bindings = d.pop("role_bindings", UNSET)
+        role_bindings: list[AppRoleBinding] | Unset = UNSET
+        if _role_bindings is not UNSET:
+            role_bindings = []
+            for role_bindings_item_data in _role_bindings:
+                role_bindings_item = AppRoleBinding.from_dict(role_bindings_item_data)
+
+                role_bindings.append(role_bindings_item)
 
         _role_type = d.pop("role_type", UNSET)
         role_type: AppRoleType | Unset
@@ -125,6 +151,7 @@ class AppOrgMember:
             invite_id=invite_id,
             joined_at=joined_at,
             name=name,
+            role_bindings=role_bindings,
             role_type=role_type,
             status=status,
         )

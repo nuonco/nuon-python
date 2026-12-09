@@ -1,5 +1,6 @@
 """Contains all the data models used in inputs/outputs"""
 
+from .account_binding_assignment import AccountBindingAssignment
 from .app_account import AppAccount
 from .app_account_type import AppAccountType
 from .app_action_run_trigger import AppActionRunTrigger
@@ -85,6 +86,8 @@ from .app_azure_stack_outputs import AppAzureStackOutputs
 from .app_azure_stack_outputs_break_glass_identity_client_ids import AppAzureStackOutputsBreakGlassIdentityClientIds
 from .app_azure_stack_outputs_custom_identity_client_ids import AppAzureStackOutputsCustomIdentityClientIds
 from .app_azure_stack_outputs_install_inputs import AppAzureStackOutputsInstallInputs
+from .app_binding_principal_type import AppBindingPrincipalType
+from .app_binding_source import AppBindingSource
 from .app_cloud_connection import AppCloudConnection
 from .app_cloud_connection_platform import AppCloudConnectionPlatform
 from .app_cloud_connection_preset import AppCloudConnectionPreset
@@ -251,6 +254,8 @@ from .app_queue_emitter_mode import AppQueueEmitterMode
 from .app_queue_metadata import AppQueueMetadata
 from .app_queue_signal import AppQueueSignal
 from .app_role import AppRole
+from .app_role_binding import AppRoleBinding
+from .app_role_definition import AppRoleDefinition
 from .app_role_type import AppRoleType
 from .app_runbook import AppRunbook
 from .app_runbook_config import AppRunbookConfig
@@ -454,7 +459,9 @@ from .oidcissuer_jwk import OidcissuerJWK
 from .opa_evaluation_error import OpaEvaluationError
 from .opa_finding import OpaFinding
 from .outputs_secret_sync_output import OutputsSecretSyncOutput
+from .permissions_binding_scope import PermissionsBindingScope
 from .permissions_permission import PermissionsPermission
+from .permissions_resource_kind import PermissionsResourceKind
 from .permissions_set import PermissionsSet
 from .pgtype_hstore import PgtypeHstore
 from .plantypes_action_workflow_run_plan import PlantypesActionWorkflowRunPlan
@@ -519,6 +526,7 @@ from .queue_status_response import QueueStatusResponse
 from .refs_ref import RefsRef
 from .refs_ref_type import RefsRefType
 from .respond_install_creation_approval_response_202 import RespondInstallCreationApprovalResponse202
+from .roles_key import RolesKey
 from .service_add_action_labels_request import ServiceAddActionLabelsRequest
 from .service_add_action_labels_request_labels import ServiceAddActionLabelsRequestLabels
 from .service_add_component_labels_request import ServiceAddComponentLabelsRequest
@@ -986,6 +994,7 @@ from .types_string_bool_map import TypesStringBoolMap
 from .validate_token_response_200 import ValidateTokenResponse200
 
 __all__ = (
+    "AccountBindingAssignment",
     "AppAccount",
     "AppAccountType",
     "AppActionRunTrigger",
@@ -1071,6 +1080,8 @@ __all__ = (
     "AppAzureStackOutputsBreakGlassIdentityClientIds",
     "AppAzureStackOutputsCustomIdentityClientIds",
     "AppAzureStackOutputsInstallInputs",
+    "AppBindingPrincipalType",
+    "AppBindingSource",
     "AppbundleFinding",
     "AppbundleQualificationReport",
     "AppbundleRunbookStep",
@@ -1239,6 +1250,8 @@ __all__ = (
     "AppQueueMetadata",
     "AppQueueSignal",
     "AppRole",
+    "AppRoleBinding",
+    "AppRoleDefinition",
     "AppRoleType",
     "AppRunbook",
     "AppRunbookConfig",
@@ -1430,7 +1443,9 @@ __all__ = (
     "OpaEvaluationError",
     "OpaFinding",
     "OutputsSecretSyncOutput",
+    "PermissionsBindingScope",
     "PermissionsPermission",
+    "PermissionsResourceKind",
     "PermissionsSet",
     "PgtypeHstore",
     "PlantypesActionWorkflowRunPlan",
@@ -1493,6 +1508,7 @@ __all__ = (
     "RefsRef",
     "RefsRefType",
     "RespondInstallCreationApprovalResponse202",
+    "RolesKey",
     "ServiceAddActionLabelsRequest",
     "ServiceAddActionLabelsRequestLabels",
     "ServiceAddComponentLabelsRequest",

@@ -11,6 +11,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.app_role import AppRole
+    from ..models.app_role_binding import AppRoleBinding
     from ..models.app_user_journey import AppUserJourney
     from ..models.permissions_set import PermissionsSet
     from ..models.service_service_account_ownership import ServiceServiceAccountOwnership
@@ -32,6 +33,7 @@ class ServiceServiceAccount:
         org_ids (list[str] | Unset): ReadOnly Fields
         permissions (PermissionsSet | Unset):
         purposes (list[str] | Unset):
+        role_bindings (list[AppRoleBinding] | Unset):
         roles (list[AppRole] | Unset):
         subject (str | Unset):
         system_account (bool | Unset):
@@ -48,6 +50,7 @@ class ServiceServiceAccount:
     org_ids: list[str] | Unset = UNSET
     permissions: PermissionsSet | Unset = UNSET
     purposes: list[str] | Unset = UNSET
+    role_bindings: list[AppRoleBinding] | Unset = UNSET
     roles: list[AppRole] | Unset = UNSET
     subject: str | Unset = UNSET
     system_account: bool | Unset = UNSET
@@ -83,6 +86,13 @@ class ServiceServiceAccount:
         purposes: list[str] | Unset = UNSET
         if not isinstance(self.purposes, Unset):
             purposes = self.purposes
+
+        role_bindings: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.role_bindings, Unset):
+            role_bindings = []
+            for role_bindings_item_data in self.role_bindings:
+                role_bindings_item = role_bindings_item_data.to_dict()
+                role_bindings.append(role_bindings_item)
 
         roles: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.roles, Unset):
@@ -125,6 +135,8 @@ class ServiceServiceAccount:
             field_dict["permissions"] = permissions
         if purposes is not UNSET:
             field_dict["purposes"] = purposes
+        if role_bindings is not UNSET:
+            field_dict["role_bindings"] = role_bindings
         if roles is not UNSET:
             field_dict["roles"] = roles
         if subject is not UNSET:
@@ -141,6 +153,7 @@ class ServiceServiceAccount:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.app_role import AppRole  # noqa: PLC0415
+        from ..models.app_role_binding import AppRoleBinding  # noqa: PLC0415
         from ..models.app_user_journey import AppUserJourney  # noqa: PLC0415
         from ..models.permissions_set import PermissionsSet  # noqa: PLC0415
         from ..models.service_service_account_ownership import ServiceServiceAccountOwnership  # noqa: PLC0415
@@ -179,6 +192,15 @@ class ServiceServiceAccount:
 
         purposes = cast(list[str], d.pop("purposes", UNSET))
 
+        _role_bindings = d.pop("role_bindings", UNSET)
+        role_bindings: list[AppRoleBinding] | Unset = UNSET
+        if _role_bindings is not UNSET:
+            role_bindings = []
+            for role_bindings_item_data in _role_bindings:
+                role_bindings_item = AppRoleBinding.from_dict(role_bindings_item_data)
+
+                role_bindings.append(role_bindings_item)
+
         _roles = d.pop("roles", UNSET)
         roles: list[AppRole] | Unset = UNSET
         if _roles is not UNSET:
@@ -213,6 +235,7 @@ class ServiceServiceAccount:
             org_ids=org_ids,
             permissions=permissions,
             purposes=purposes,
+            role_bindings=role_bindings,
             roles=roles,
             subject=subject,
             system_account=system_account,

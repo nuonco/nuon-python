@@ -11,6 +11,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.app_role import AppRole
+    from ..models.app_role_binding import AppRoleBinding
     from ..models.app_user_journey import AppUserJourney
     from ..models.permissions_set import PermissionsSet
     from ..models.service_auth_me_identity import ServiceAuthMeIdentity
@@ -31,6 +32,7 @@ class ServiceAuthMeResponse:
         name (str | Unset):
         org_ids (list[str] | Unset): ReadOnly Fields
         permissions (PermissionsSet | Unset):
+        role_bindings (list[AppRoleBinding] | Unset):
         roles (list[AppRole] | Unset):
         subject (str | Unset):
         updated_at (str | Unset):
@@ -45,6 +47,7 @@ class ServiceAuthMeResponse:
     name: str | Unset = UNSET
     org_ids: list[str] | Unset = UNSET
     permissions: PermissionsSet | Unset = UNSET
+    role_bindings: list[AppRoleBinding] | Unset = UNSET
     roles: list[AppRole] | Unset = UNSET
     subject: str | Unset = UNSET
     updated_at: str | Unset = UNSET
@@ -78,6 +81,13 @@ class ServiceAuthMeResponse:
         permissions: dict[str, Any] | Unset = UNSET
         if not isinstance(self.permissions, Unset):
             permissions = self.permissions.to_dict()
+
+        role_bindings: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.role_bindings, Unset):
+            role_bindings = []
+            for role_bindings_item_data in self.role_bindings:
+                role_bindings_item = role_bindings_item_data.to_dict()
+                role_bindings.append(role_bindings_item)
 
         roles: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.roles, Unset):
@@ -116,6 +126,8 @@ class ServiceAuthMeResponse:
             field_dict["org_ids"] = org_ids
         if permissions is not UNSET:
             field_dict["permissions"] = permissions
+        if role_bindings is not UNSET:
+            field_dict["role_bindings"] = role_bindings
         if roles is not UNSET:
             field_dict["roles"] = roles
         if subject is not UNSET:
@@ -130,6 +142,7 @@ class ServiceAuthMeResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.app_role import AppRole  # noqa: PLC0415
+        from ..models.app_role_binding import AppRoleBinding  # noqa: PLC0415
         from ..models.app_user_journey import AppUserJourney  # noqa: PLC0415
         from ..models.permissions_set import PermissionsSet  # noqa: PLC0415
         from ..models.service_auth_me_identity import ServiceAuthMeIdentity  # noqa: PLC0415
@@ -168,6 +181,15 @@ class ServiceAuthMeResponse:
         else:
             permissions = PermissionsSet.from_dict(_permissions)
 
+        _role_bindings = d.pop("role_bindings", UNSET)
+        role_bindings: list[AppRoleBinding] | Unset = UNSET
+        if _role_bindings is not UNSET:
+            role_bindings = []
+            for role_bindings_item_data in _role_bindings:
+                role_bindings_item = AppRoleBinding.from_dict(role_bindings_item_data)
+
+                role_bindings.append(role_bindings_item)
+
         _roles = d.pop("roles", UNSET)
         roles: list[AppRole] | Unset = UNSET
         if _roles is not UNSET:
@@ -199,6 +221,7 @@ class ServiceAuthMeResponse:
             name=name,
             org_ids=org_ids,
             permissions=permissions,
+            role_bindings=role_bindings,
             roles=roles,
             subject=subject,
             updated_at=updated_at,
