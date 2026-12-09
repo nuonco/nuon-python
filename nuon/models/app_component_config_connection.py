@@ -64,6 +64,7 @@ class AppComponentConfigConnection:
         pulumi (AppPulumiComponentConfig | Unset):
         references (list[str] | Unset):
         refs (list[RefsRef] | Unset):
+        registry_retain_count (int | None | Unset):
         skip_noops (bool | Unset):
         teardown (AppComponentTeardown | Unset):
         terraform_module (AppTerraformModuleComponentConfig | Unset):
@@ -103,6 +104,7 @@ class AppComponentConfigConnection:
     pulumi: AppPulumiComponentConfig | Unset = UNSET
     references: list[str] | Unset = UNSET
     refs: list[RefsRef] | Unset = UNSET
+    registry_retain_count: int | None | Unset = UNSET
     skip_noops: bool | Unset = UNSET
     teardown: AppComponentTeardown | Unset = UNSET
     terraform_module: AppTerraformModuleComponentConfig | Unset = UNSET
@@ -209,6 +211,12 @@ class AppComponentConfigConnection:
                 refs_item = refs_item_data.to_dict()
                 refs.append(refs_item)
 
+        registry_retain_count: int | None | Unset
+        if isinstance(self.registry_retain_count, Unset):
+            registry_retain_count = UNSET
+        else:
+            registry_retain_count = self.registry_retain_count
+
         skip_noops = self.skip_noops
 
         teardown: dict[str, Any] | Unset = UNSET
@@ -292,6 +300,8 @@ class AppComponentConfigConnection:
             field_dict["references"] = references
         if refs is not UNSET:
             field_dict["refs"] = refs
+        if registry_retain_count is not UNSET:
+            field_dict["registry_retain_count"] = registry_retain_count
         if skip_noops is not UNSET:
             field_dict["skip_noops"] = skip_noops
         if teardown is not UNSET:
@@ -441,6 +451,15 @@ class AppComponentConfigConnection:
 
                 refs.append(refs_item)
 
+        def _parse_registry_retain_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        registry_retain_count = _parse_registry_retain_count(d.pop("registry_retain_count", UNSET))
+
         skip_noops = d.pop("skip_noops", UNSET)
 
         _teardown = d.pop("teardown", UNSET)
@@ -501,6 +520,7 @@ class AppComponentConfigConnection:
             pulumi=pulumi,
             references=references,
             refs=refs,
+            registry_retain_count=registry_retain_count,
             skip_noops=skip_noops,
             teardown=teardown,
             terraform_module=terraform_module,

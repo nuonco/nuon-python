@@ -1,6 +1,11 @@
 """Contains all the data models used in inputs/outputs"""
 
+from .account_access_assignment import AccountAccessAssignment
+from .account_access_binding import AccountAccessBinding
+from .account_access_capability import AccountAccessCapability
+from .account_account_access import AccountAccountAccess
 from .account_binding_assignment import AccountBindingAssignment
+from .account_set_account_access_request import AccountSetAccountAccessRequest
 from .app_account import AppAccount
 from .app_account_type import AppAccountType
 from .app_action_run_trigger import AppActionRunTrigger
@@ -57,6 +62,7 @@ from .app_app_operation_role_rule import AppAppOperationRoleRule
 from .app_app_permissions_config import AppAppPermissionsConfig
 from .app_app_policies_config import AppAppPoliciesConfig
 from .app_app_policy_config import AppAppPolicyConfig
+from .app_app_registry_retention_config import AppAppRegistryRetentionConfig
 from .app_app_runner_config import AppAppRunnerConfig
 from .app_app_runner_config_env_vars import AppAppRunnerConfigEnvVars
 from .app_app_runner_config_helm_driver_type import AppAppRunnerConfigHelmDriverType
@@ -364,6 +370,11 @@ from .appbundle_finding import AppbundleFinding
 from .appbundle_qualification_report import AppbundleQualificationReport
 from .appbundle_runbook_step import AppbundleRunbookStep
 from .appbundle_runbook_template import AppbundleRunbookTemplate
+from .authz_role_assignment_metadata import AuthzRoleAssignmentMetadata
+from .authz_role_definition_view import AuthzRoleDefinitionView
+from .authz_role_grid_placement import AuthzRoleGridPlacement
+from .authz_role_permission_details import AuthzRolePermissionDetails
+from .authz_role_presentation import AuthzRolePresentation
 from .blobstore_blob import BlobstoreBlob
 from .blobstore_blob_metadata import BlobstoreBlobMetadata
 from .callback_ref import CallbackRef
@@ -402,6 +413,7 @@ from .diff_op import DiffOp
 from .generics_null_time import GenericsNullTime
 from .get_action_label_keys_response_200 import GetActionLabelKeysResponse200
 from .get_app_bundles_status import GetAppBundlesStatus
+from .get_app_config_aws_marketplace_template_response_200 import GetAppConfigAwsMarketplaceTemplateResponse200
 from .get_app_config_template_type import GetAppConfigTemplateType
 from .get_available_roles_operation_type import GetAvailableRolesOperationType
 from .get_available_roles_principal_type import GetAvailableRolesPrincipalType
@@ -460,6 +472,11 @@ from .opa_evaluation_error import OpaEvaluationError
 from .opa_finding import OpaFinding
 from .outputs_secret_sync_output import OutputsSecretSyncOutput
 from .permissions_binding_scope import PermissionsBindingScope
+from .permissions_bundle_definition import PermissionsBundleDefinition
+from .permissions_bundle_id import PermissionsBundleID
+from .permissions_operation_caution import PermissionsOperationCaution
+from .permissions_operation_definition import PermissionsOperationDefinition
+from .permissions_operation_id import PermissionsOperationID
 from .permissions_permission import PermissionsPermission
 from .permissions_resource_kind import PermissionsResourceKind
 from .permissions_set import PermissionsSet
@@ -494,6 +511,7 @@ from .plantypes_kustomize_build_config import PlantypesKustomizeBuildConfig
 from .plantypes_noop_deploy_plan import PlantypesNoopDeployPlan
 from .plantypes_oci_artifact_reference import PlantypesOCIArtifactReference
 from .plantypes_oci_source import PlantypesOCISource
+from .plantypes_prune_oci_plan import PlantypesPruneOCIPlan
 from .plantypes_pulumi_backend import PlantypesPulumiBackend
 from .plantypes_pulumi_backend_config import PlantypesPulumiBackendConfig
 from .plantypes_pulumi_build_plan import PlantypesPulumiBuildPlan
@@ -527,6 +545,7 @@ from .refs_ref import RefsRef
 from .refs_ref_type import RefsRefType
 from .respond_install_creation_approval_response_202 import RespondInstallCreationApprovalResponse202
 from .roles_key import RolesKey
+from .service_access_error_response import ServiceAccessErrorResponse
 from .service_add_action_labels_request import ServiceAddActionLabelsRequest
 from .service_add_action_labels_request_labels import ServiceAddActionLabelsRequestLabels
 from .service_add_component_labels_request import ServiceAddComponentLabelsRequest
@@ -541,6 +560,8 @@ from .service_app_awsiam_role_config import ServiceAppAWSIAMRoleConfig
 from .service_app_awsiam_role_config_cloud_platform import ServiceAppAWSIAMRoleConfigCloudPlatform
 from .service_app_branch_run_comparison_response import ServiceAppBranchRunComparisonResponse
 from .service_app_branch_run_comparison_run_summary import ServiceAppBranchRunComparisonRunSummary
+from .service_app_cloud_connection import ServiceAppCloudConnection
+from .service_app_cloud_connection_platform import ServiceAppCloudConnectionPlatform
 from .service_app_config_diff_response import ServiceAppConfigDiffResponse
 from .service_app_config_template import ServiceAppConfigTemplate
 from .service_app_config_template_type import ServiceAppConfigTemplateType
@@ -560,11 +581,15 @@ from .service_app_labels_response_label_colors import ServiceAppLabelsResponseLa
 from .service_app_named_iam_policy_config import ServiceAppNamedIAMPolicyConfig
 from .service_app_policy_config import ServiceAppPolicyConfig
 from .service_app_secret_config import ServiceAppSecretConfig
+from .service_app_vcs_connection import ServiceAppVCSConnection
+from .service_app_vcs_connection_repo import ServiceAppVCSConnectionRepo
+from .service_app_vcs_connection_repos_response import ServiceAppVCSConnectionReposResponse
 from .service_auth_me_identity import ServiceAuthMeIdentity
 from .service_auth_me_response import ServiceAuthMeResponse
 from .service_available_role import ServiceAvailableRole
 from .service_available_roles_response import ServiceAvailableRolesResponse
 from .service_aws_ecr_image_config_request import ServiceAwsECRImageConfigRequest
+from .service_aws_marketplace_deployment_parameters import ServiceAWSMarketplaceDeploymentParameters
 from .service_azure_acr_image_config_request import ServiceAzureACRImageConfigRequest
 from .service_branch import ServiceBranch
 from .service_breakdown_entry import ServiceBreakdownEntry
@@ -797,15 +822,26 @@ from .service_install_inputs_update import ServiceInstallInputsUpdate
 from .service_install_overview_commit import ServiceInstallOverviewCommit
 from .service_install_overview_response import ServiceInstallOverviewResponse
 from .service_install_permissions_role_status import ServiceInstallPermissionsRoleStatus
+from .service_install_phone_home_deprovision_request import ServiceInstallPhoneHomeDeprovisionRequest
+from .service_install_phone_home_deprovision_response import ServiceInstallPhoneHomeDeprovisionResponse
 from .service_install_phone_home_request import ServiceInstallPhoneHomeRequest
+from .service_install_resource_change import ServiceInstallResourceChange
+from .service_install_resource_drift import ServiceInstallResourceDrift
 from .service_install_resource_sync_status import ServiceInstallResourceSyncStatus
 from .service_install_resource_sync_status_attempt import ServiceInstallResourceSyncStatusAttempt
 from .service_install_resource_sync_status_category import ServiceInstallResourceSyncStatusCategory
+from .service_install_resource_sync_status_changed_input import ServiceInstallResourceSyncStatusChangedInput
 from .service_install_resource_sync_status_explanation import ServiceInstallResourceSyncStatusExplanation
 from .service_install_resource_sync_status_open_deployment import ServiceInstallResourceSyncStatusOpenDeployment
 from .service_install_resource_sync_status_origin import ServiceInstallResourceSyncStatusOrigin
 from .service_install_resource_sync_status_plan import ServiceInstallResourceSyncStatusPlan
 from .service_install_resource_sync_status_resource import ServiceInstallResourceSyncStatusResource
+from .service_install_resource_sync_status_resource_changed_inputs import (
+    ServiceInstallResourceSyncStatusResourceChangedInputs,
+)
+from .service_install_resource_sync_status_resource_changed_outputs import (
+    ServiceInstallResourceSyncStatusResourceChangedOutputs,
+)
 from .service_install_resource_sync_status_resource_kind import ServiceInstallResourceSyncStatusResourceKind
 from .service_install_resource_sync_status_stack import ServiceInstallResourceSyncStatusStack
 from .service_install_resource_sync_status_stack_version_source import (
@@ -989,12 +1025,18 @@ from .state_sandbox_state_outputs import StateSandboxStateOutputs
 from .state_secrets_state import StateSecretsState
 from .stderr_err_response import StderrErrResponse
 from .sync_install_config_response_202 import SyncInstallConfigResponse202
+from .syncstatus_install_resource_sync_status_changed_output import SyncstatusInstallResourceSyncStatusChangedOutput
 from .trigger_install_config_sync_response_202 import TriggerInstallConfigSyncResponse202
 from .types_string_bool_map import TypesStringBoolMap
 from .validate_token_response_200 import ValidateTokenResponse200
 
 __all__ = (
+    "AccountAccessAssignment",
+    "AccountAccessBinding",
+    "AccountAccessCapability",
+    "AccountAccountAccess",
     "AccountBindingAssignment",
+    "AccountSetAccountAccessRequest",
     "AppAccount",
     "AppAccountType",
     "AppActionRunTrigger",
@@ -1051,6 +1093,7 @@ __all__ = (
     "AppAppPermissionsConfig",
     "AppAppPoliciesConfig",
     "AppAppPolicyConfig",
+    "AppAppRegistryRetentionConfig",
     "AppAppRunnerConfig",
     "AppAppRunnerConfigEnvVars",
     "AppAppRunnerConfigHelmDriverType",
@@ -1352,6 +1395,11 @@ __all__ = (
     "AppWorkflowStepPolicyValidation",
     "AppWorkflowStepResponseType",
     "AppWorkflowType",
+    "AuthzRoleAssignmentMetadata",
+    "AuthzRoleDefinitionView",
+    "AuthzRoleGridPlacement",
+    "AuthzRolePermissionDetails",
+    "AuthzRolePresentation",
     "BlobstoreBlob",
     "BlobstoreBlobMetadata",
     "CallbackRef",
@@ -1390,6 +1438,7 @@ __all__ = (
     "GenericsNullTime",
     "GetActionLabelKeysResponse200",
     "GetAppBundlesStatus",
+    "GetAppConfigAwsMarketplaceTemplateResponse200",
     "GetAppConfigTemplateType",
     "GetAvailableRolesOperationType",
     "GetAvailableRolesPrincipalType",
@@ -1444,6 +1493,11 @@ __all__ = (
     "OpaFinding",
     "OutputsSecretSyncOutput",
     "PermissionsBindingScope",
+    "PermissionsBundleDefinition",
+    "PermissionsBundleID",
+    "PermissionsOperationCaution",
+    "PermissionsOperationDefinition",
+    "PermissionsOperationID",
     "PermissionsPermission",
     "PermissionsResourceKind",
     "PermissionsSet",
@@ -1476,6 +1530,7 @@ __all__ = (
     "PlantypesNoopDeployPlan",
     "PlantypesOCIArtifactReference",
     "PlantypesOCISource",
+    "PlantypesPruneOCIPlan",
     "PlantypesPulumiBackend",
     "PlantypesPulumiBackendConfig",
     "PlantypesPulumiBuildPlan",
@@ -1509,6 +1564,7 @@ __all__ = (
     "RefsRefType",
     "RespondInstallCreationApprovalResponse202",
     "RolesKey",
+    "ServiceAccessErrorResponse",
     "ServiceAddActionLabelsRequest",
     "ServiceAddActionLabelsRequestLabels",
     "ServiceAddComponentLabelsRequest",
@@ -1523,6 +1579,8 @@ __all__ = (
     "ServiceAppAWSIAMRoleConfigCloudPlatform",
     "ServiceAppBranchRunComparisonResponse",
     "ServiceAppBranchRunComparisonRunSummary",
+    "ServiceAppCloudConnection",
+    "ServiceAppCloudConnectionPlatform",
     "ServiceAppConfigDiffResponse",
     "ServiceAppConfigTemplate",
     "ServiceAppConfigTemplateType",
@@ -1542,11 +1600,15 @@ __all__ = (
     "ServiceAppNamedIAMPolicyConfig",
     "ServiceAppPolicyConfig",
     "ServiceAppSecretConfig",
+    "ServiceAppVCSConnection",
+    "ServiceAppVCSConnectionRepo",
+    "ServiceAppVCSConnectionReposResponse",
     "ServiceAuthMeIdentity",
     "ServiceAuthMeResponse",
     "ServiceAvailableRole",
     "ServiceAvailableRolesResponse",
     "ServiceAwsECRImageConfigRequest",
+    "ServiceAWSMarketplaceDeploymentParameters",
     "ServiceAzureACRImageConfigRequest",
     "ServiceBranch",
     "ServiceBreakdownEntry",
@@ -1751,15 +1813,22 @@ __all__ = (
     "ServiceInstallOverviewCommit",
     "ServiceInstallOverviewResponse",
     "ServiceInstallPermissionsRoleStatus",
+    "ServiceInstallPhoneHomeDeprovisionRequest",
+    "ServiceInstallPhoneHomeDeprovisionResponse",
     "ServiceInstallPhoneHomeRequest",
+    "ServiceInstallResourceChange",
+    "ServiceInstallResourceDrift",
     "ServiceInstallResourceSyncStatus",
     "ServiceInstallResourceSyncStatusAttempt",
     "ServiceInstallResourceSyncStatusCategory",
+    "ServiceInstallResourceSyncStatusChangedInput",
     "ServiceInstallResourceSyncStatusExplanation",
     "ServiceInstallResourceSyncStatusOpenDeployment",
     "ServiceInstallResourceSyncStatusOrigin",
     "ServiceInstallResourceSyncStatusPlan",
     "ServiceInstallResourceSyncStatusResource",
+    "ServiceInstallResourceSyncStatusResourceChangedInputs",
+    "ServiceInstallResourceSyncStatusResourceChangedOutputs",
     "ServiceInstallResourceSyncStatusResourceKind",
     "ServiceInstallResourceSyncStatusStack",
     "ServiceInstallResourceSyncStatusStackVersionSource",
@@ -1933,6 +2002,7 @@ __all__ = (
     "StateSecretsState",
     "StderrErrResponse",
     "SyncInstallConfigResponse202",
+    "SyncstatusInstallResourceSyncStatusChangedOutput",
     "TriggerInstallConfigSyncResponse202",
     "TypesStringBoolMap",
     "ValidateTokenResponse200",

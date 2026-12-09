@@ -20,6 +20,7 @@ class AppRunnerJobType(StrEnum):
     RUNNER_JOB_TYPE_NOOP = "noop"
     RUNNER_JOB_TYPE_NOOP_BUILD = "noop-build"
     RUNNER_JOB_TYPE_NOOP_SYNC = "noop-sync"
+    RUNNER_JOB_TYPE_OCI_PRUNE = "oci-prune"
     RUNNER_JOB_TYPE_OCI_SYNC = "oci-sync"
     RUNNER_JOB_TYPE_PULUMI_BUILD = "pulumi-build"
     RUNNER_JOB_TYPE_PULUMI_DEPLOY = "pulumi-deploy"

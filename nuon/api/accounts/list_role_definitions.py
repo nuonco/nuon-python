@@ -5,7 +5,7 @@ import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.app_role_definition import AppRoleDefinition
+from ...models.authz_role_definition_view import AuthzRoleDefinitionView
 from ...models.stderr_err_response import StderrErrResponse
 from ...types import Response
 
@@ -22,12 +22,12 @@ def _get_kwargs() -> dict[str, Any]:
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx2.Response
-) -> StderrErrResponse | list[AppRoleDefinition] | None:
+) -> StderrErrResponse | list[AuthzRoleDefinitionView] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for response_200_item_data in _response_200:
-            response_200_item = AppRoleDefinition.from_dict(response_200_item_data)
+            response_200_item = AuthzRoleDefinitionView.from_dict(response_200_item_data)
 
             response_200.append(response_200_item)
 
@@ -56,7 +56,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx2.Response
-) -> Response[StderrErrResponse | list[AppRoleDefinition]]:
+) -> Response[StderrErrResponse | list[AuthzRoleDefinitionView]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,7 +68,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[StderrErrResponse | list[AppRoleDefinition]]:
+) -> Response[StderrErrResponse | list[AuthzRoleDefinitionView]]:
     """List the current org's native role definitions
 
     Raises:
@@ -76,7 +76,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[StderrErrResponse | list[AppRoleDefinition]]
+        Response[StderrErrResponse | list[AuthzRoleDefinitionView]]
     """
 
     kwargs = _get_kwargs()
@@ -91,7 +91,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> StderrErrResponse | list[AppRoleDefinition] | None:
+) -> StderrErrResponse | list[AuthzRoleDefinitionView] | None:
     """List the current org's native role definitions
 
     Raises:
@@ -99,7 +99,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        StderrErrResponse | list[AppRoleDefinition]
+        StderrErrResponse | list[AuthzRoleDefinitionView]
     """
 
     return sync_detailed(
@@ -110,7 +110,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[StderrErrResponse | list[AppRoleDefinition]]:
+) -> Response[StderrErrResponse | list[AuthzRoleDefinitionView]]:
     """List the current org's native role definitions
 
     Raises:
@@ -118,7 +118,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[StderrErrResponse | list[AppRoleDefinition]]
+        Response[StderrErrResponse | list[AuthzRoleDefinitionView]]
     """
 
     kwargs = _get_kwargs()
@@ -131,7 +131,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> StderrErrResponse | list[AppRoleDefinition] | None:
+) -> StderrErrResponse | list[AuthzRoleDefinitionView] | None:
     """List the current org's native role definitions
 
     Raises:
@@ -139,7 +139,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        StderrErrResponse | list[AppRoleDefinition]
+        StderrErrResponse | list[AuthzRoleDefinitionView]
     """
 
     return (

@@ -26,6 +26,7 @@ class ServiceUpdateInstallConfigRequest:
         approval_option (AppInstallApprovalOption | Unset):
         custom_nested_stacks (list[ConfigCustomNestedStack] | Unset):
         labels (ServiceUpdateInstallConfigRequestLabels | Unset):
+        registry_retention_mode (None | str | Unset):
         runner_image_auto_update (bool | None | Unset):
         runner_image_id (str | Unset):
         runner_nested_template_url (str | Unset):
@@ -37,6 +38,7 @@ class ServiceUpdateInstallConfigRequest:
     approval_option: AppInstallApprovalOption | Unset = UNSET
     custom_nested_stacks: list[ConfigCustomNestedStack] | Unset = UNSET
     labels: ServiceUpdateInstallConfigRequestLabels | Unset = UNSET
+    registry_retention_mode: None | str | Unset = UNSET
     runner_image_auto_update: bool | None | Unset = UNSET
     runner_image_id: str | Unset = UNSET
     runner_nested_template_url: str | Unset = UNSET
@@ -66,6 +68,12 @@ class ServiceUpdateInstallConfigRequest:
         if not isinstance(self.labels, Unset):
             labels = self.labels.to_dict()
 
+        registry_retention_mode: None | str | Unset
+        if isinstance(self.registry_retention_mode, Unset):
+            registry_retention_mode = UNSET
+        else:
+            registry_retention_mode = self.registry_retention_mode
+
         runner_image_auto_update: bool | None | Unset
         if isinstance(self.runner_image_auto_update, Unset):
             runner_image_auto_update = UNSET
@@ -93,6 +101,8 @@ class ServiceUpdateInstallConfigRequest:
             field_dict["custom_nested_stacks"] = custom_nested_stacks
         if labels is not UNSET:
             field_dict["labels"] = labels
+        if registry_retention_mode is not UNSET:
+            field_dict["registry_retention_mode"] = registry_retention_mode
         if runner_image_auto_update is not UNSET:
             field_dict["runner_image_auto_update"] = runner_image_auto_update
         if runner_image_id is not UNSET:
@@ -146,6 +156,15 @@ class ServiceUpdateInstallConfigRequest:
         else:
             labels = ServiceUpdateInstallConfigRequestLabels.from_dict(_labels)
 
+        def _parse_registry_retention_mode(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        registry_retention_mode = _parse_registry_retention_mode(d.pop("registry_retention_mode", UNSET))
+
         def _parse_runner_image_auto_update(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -173,6 +192,7 @@ class ServiceUpdateInstallConfigRequest:
             approval_option=approval_option,
             custom_nested_stacks=custom_nested_stacks,
             labels=labels,
+            registry_retention_mode=registry_retention_mode,
             runner_image_auto_update=runner_image_auto_update,
             runner_image_id=runner_image_id,
             runner_nested_template_url=runner_nested_template_url,

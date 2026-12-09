@@ -33,6 +33,7 @@ class AppInstallConfig:
         install_id (str | Unset):
         labels (GithubComNuoncoNuonPkgLabelsLabels | Unset):
         org_id (str | Unset):
+        registry_retention_mode (None | str | Unset):
         runner_image_auto_update (bool | None | Unset):
         runner_image_id (str | Unset):
         runner_nested_template_url (str | Unset):
@@ -52,6 +53,7 @@ class AppInstallConfig:
     install_id: str | Unset = UNSET
     labels: GithubComNuoncoNuonPkgLabelsLabels | Unset = UNSET
     org_id: str | Unset = UNSET
+    registry_retention_mode: None | str | Unset = UNSET
     runner_image_auto_update: bool | None | Unset = UNSET
     runner_image_id: str | Unset = UNSET
     runner_nested_template_url: str | Unset = UNSET
@@ -96,6 +98,12 @@ class AppInstallConfig:
             labels = self.labels.to_dict()
 
         org_id = self.org_id
+
+        registry_retention_mode: None | str | Unset
+        if isinstance(self.registry_retention_mode, Unset):
+            registry_retention_mode = UNSET
+        else:
+            registry_retention_mode = self.registry_retention_mode
 
         runner_image_auto_update: bool | None | Unset
         if isinstance(self.runner_image_auto_update, Unset):
@@ -144,6 +152,8 @@ class AppInstallConfig:
             field_dict["labels"] = labels
         if org_id is not UNSET:
             field_dict["org_id"] = org_id
+        if registry_retention_mode is not UNSET:
+            field_dict["registry_retention_mode"] = registry_retention_mode
         if runner_image_auto_update is not UNSET:
             field_dict["runner_image_auto_update"] = runner_image_auto_update
         if runner_image_id is not UNSET:
@@ -219,6 +229,15 @@ class AppInstallConfig:
 
         org_id = d.pop("org_id", UNSET)
 
+        def _parse_registry_retention_mode(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        registry_retention_mode = _parse_registry_retention_mode(d.pop("registry_retention_mode", UNSET))
+
         def _parse_runner_image_auto_update(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -263,6 +282,7 @@ class AppInstallConfig:
             install_id=install_id,
             labels=labels,
             org_id=org_id,
+            registry_retention_mode=registry_retention_mode,
             runner_image_auto_update=runner_image_auto_update,
             runner_image_id=runner_image_id,
             runner_nested_template_url=runner_nested_template_url,
