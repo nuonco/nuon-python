@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.app_composite_status import AppCompositeStatus
+    from ..models.app_org_invite_binding import AppOrgInviteBinding
 
 
 T = TypeVar("T", bound="AppOrgInvite")
@@ -21,6 +22,7 @@ T = TypeVar("T", bound="AppOrgInvite")
 class AppOrgInvite:
     """
     Attributes:
+        bindings (list[AppOrgInviteBinding] | Unset):
         created_at (str | Unset):
         created_by_id (str | Unset):
         email (str | Unset):
@@ -32,6 +34,7 @@ class AppOrgInvite:
         updated_at (str | Unset):
     """
 
+    bindings: list[AppOrgInviteBinding] | Unset = UNSET
     created_at: str | Unset = UNSET
     created_by_id: str | Unset = UNSET
     email: str | Unset = UNSET
@@ -44,6 +47,13 @@ class AppOrgInvite:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        bindings: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.bindings, Unset):
+            bindings = []
+            for bindings_item_data in self.bindings:
+                bindings_item = bindings_item_data.to_dict()
+                bindings.append(bindings_item)
+
         created_at = self.created_at
 
         created_by_id = self.created_by_id
@@ -71,6 +81,8 @@ class AppOrgInvite:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if bindings is not UNSET:
+            field_dict["bindings"] = bindings
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if created_by_id is not UNSET:
@@ -95,8 +107,18 @@ class AppOrgInvite:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.app_composite_status import AppCompositeStatus  # noqa: PLC0415
+        from ..models.app_org_invite_binding import AppOrgInviteBinding  # noqa: PLC0415
 
         d = dict(src_dict)
+        _bindings = d.pop("bindings", UNSET)
+        bindings: list[AppOrgInviteBinding] | Unset = UNSET
+        if _bindings is not UNSET:
+            bindings = []
+            for bindings_item_data in _bindings:
+                bindings_item = AppOrgInviteBinding.from_dict(bindings_item_data)
+
+                bindings.append(bindings_item)
+
         created_at = d.pop("created_at", UNSET)
 
         created_by_id = d.pop("created_by_id", UNSET)
@@ -131,6 +153,7 @@ class AppOrgInvite:
         updated_at = d.pop("updated_at", UNSET)
 
         app_org_invite = cls(
+            bindings=bindings,
             created_at=created_at,
             created_by_id=created_by_id,
             email=email,

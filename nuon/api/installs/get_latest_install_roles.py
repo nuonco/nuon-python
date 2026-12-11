@@ -7,6 +7,7 @@ import httpx2
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.app_install_roles import AppInstallRoles
+from ...models.get_latest_install_roles_config_source import GetLatestInstallRolesConfigSource
 from ...models.stderr_err_response import StderrErrResponse
 from ...types import UNSET, Response, Unset
 
@@ -14,6 +15,7 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     install_id: str,
     *,
+    config_source: GetLatestInstallRolesConfigSource | Unset = GetLatestInstallRolesConfigSource.ACTIVE,
     offset: int | Unset = 0,
     limit: int | Unset = 10,
     page: int | Unset = 0,
@@ -21,6 +23,12 @@ def _get_kwargs(
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
+
+    json_config_source: str | Unset = UNSET
+    if not isinstance(config_source, Unset):
+        json_config_source = config_source.value
+
+    params["config_source"] = json_config_source
 
     params["offset"] = offset
 
@@ -102,6 +110,7 @@ def sync_detailed(
     install_id: str,
     *,
     client: AuthenticatedClient,
+    config_source: GetLatestInstallRolesConfigSource | Unset = GetLatestInstallRolesConfigSource.ACTIVE,
     offset: int | Unset = 0,
     limit: int | Unset = 10,
     page: int | Unset = 0,
@@ -109,10 +118,13 @@ def sync_detailed(
 ) -> Response[StderrErrResponse | list[AppInstallRoles]]:
     """get latest install roles
 
-     get install roles for the current app config
+     get install roles for the active app config, or for the app config the last applied stack version
+    was applied with
 
     Args:
         install_id (str):
+        config_source (GetLatestInstallRolesConfigSource | Unset):  Default:
+            GetLatestInstallRolesConfigSource.ACTIVE.
         offset (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 10.
         page (int | Unset):  Default: 0.
@@ -128,6 +140,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         install_id=install_id,
+        config_source=config_source,
         offset=offset,
         limit=limit,
         page=page,
@@ -145,6 +158,7 @@ def sync(
     install_id: str,
     *,
     client: AuthenticatedClient,
+    config_source: GetLatestInstallRolesConfigSource | Unset = GetLatestInstallRolesConfigSource.ACTIVE,
     offset: int | Unset = 0,
     limit: int | Unset = 10,
     page: int | Unset = 0,
@@ -152,10 +166,13 @@ def sync(
 ) -> StderrErrResponse | list[AppInstallRoles] | None:
     """get latest install roles
 
-     get install roles for the current app config
+     get install roles for the active app config, or for the app config the last applied stack version
+    was applied with
 
     Args:
         install_id (str):
+        config_source (GetLatestInstallRolesConfigSource | Unset):  Default:
+            GetLatestInstallRolesConfigSource.ACTIVE.
         offset (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 10.
         page (int | Unset):  Default: 0.
@@ -172,6 +189,7 @@ def sync(
     return sync_detailed(
         install_id=install_id,
         client=client,
+        config_source=config_source,
         offset=offset,
         limit=limit,
         page=page,
@@ -183,6 +201,7 @@ async def asyncio_detailed(
     install_id: str,
     *,
     client: AuthenticatedClient,
+    config_source: GetLatestInstallRolesConfigSource | Unset = GetLatestInstallRolesConfigSource.ACTIVE,
     offset: int | Unset = 0,
     limit: int | Unset = 10,
     page: int | Unset = 0,
@@ -190,10 +209,13 @@ async def asyncio_detailed(
 ) -> Response[StderrErrResponse | list[AppInstallRoles]]:
     """get latest install roles
 
-     get install roles for the current app config
+     get install roles for the active app config, or for the app config the last applied stack version
+    was applied with
 
     Args:
         install_id (str):
+        config_source (GetLatestInstallRolesConfigSource | Unset):  Default:
+            GetLatestInstallRolesConfigSource.ACTIVE.
         offset (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 10.
         page (int | Unset):  Default: 0.
@@ -209,6 +231,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         install_id=install_id,
+        config_source=config_source,
         offset=offset,
         limit=limit,
         page=page,
@@ -224,6 +247,7 @@ async def asyncio(
     install_id: str,
     *,
     client: AuthenticatedClient,
+    config_source: GetLatestInstallRolesConfigSource | Unset = GetLatestInstallRolesConfigSource.ACTIVE,
     offset: int | Unset = 0,
     limit: int | Unset = 10,
     page: int | Unset = 0,
@@ -231,10 +255,13 @@ async def asyncio(
 ) -> StderrErrResponse | list[AppInstallRoles] | None:
     """get latest install roles
 
-     get install roles for the current app config
+     get install roles for the active app config, or for the app config the last applied stack version
+    was applied with
 
     Args:
         install_id (str):
+        config_source (GetLatestInstallRolesConfigSource | Unset):  Default:
+            GetLatestInstallRolesConfigSource.ACTIVE.
         offset (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 10.
         page (int | Unset):  Default: 0.
@@ -252,6 +279,7 @@ async def asyncio(
         await asyncio_detailed(
             install_id=install_id,
             client=client,
+            config_source=config_source,
             offset=offset,
             limit=limit,
             page=page,

@@ -17,16 +17,20 @@ class ServiceSyncSecretsRequest:
     Attributes:
         plan_only (bool | Unset):
         request_id (str | Unset):
+        role (str | Unset):
     """
 
     plan_only: bool | Unset = UNSET
     request_id: str | Unset = UNSET
+    role: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         plan_only = self.plan_only
 
         request_id = self.request_id
+
+        role = self.role
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,6 +39,8 @@ class ServiceSyncSecretsRequest:
             field_dict["plan_only"] = plan_only
         if request_id is not UNSET:
             field_dict["request_id"] = request_id
+        if role is not UNSET:
+            field_dict["role"] = role
 
         return field_dict
 
@@ -45,9 +51,12 @@ class ServiceSyncSecretsRequest:
 
         request_id = d.pop("request_id", UNSET)
 
+        role = d.pop("role", UNSET)
+
         service_sync_secrets_request = cls(
             plan_only=plan_only,
             request_id=request_id,
+            role=role,
         )
 
         service_sync_secrets_request.additional_properties = d

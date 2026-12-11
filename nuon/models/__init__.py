@@ -230,6 +230,7 @@ from .app_operation_type import AppOperationType
 from .app_org import AppOrg
 from .app_org_feature_info import AppOrgFeatureInfo
 from .app_org_invite import AppOrgInvite
+from .app_org_invite_binding import AppOrgInviteBinding
 from .app_org_invite_status import AppOrgInviteStatus
 from .app_org_links import AppOrgLinks
 from .app_org_member import AppOrgMember
@@ -427,6 +428,7 @@ from .get_install_deployment_source_diff_kind import GetInstallDeploymentSourceD
 from .get_install_deployment_summaries_sort import GetInstallDeploymentSummariesSort
 from .get_install_deployment_summaries_state import GetInstallDeploymentSummariesState
 from .get_install_label_keys_response_200 import GetInstallLabelKeysResponse200
+from .get_latest_install_roles_config_source import GetLatestInstallRolesConfigSource
 from .get_queue_signal_graph_response_200 import GetQueueSignalGraphResponse200
 from .get_terraform_workspace_states_json_by_id_response_200 import GetTerraformWorkspaceStatesJsonByIdResponse200
 from .get_terraform_workspace_states_json_by_idv_2_response_200 import GetTerraformWorkspaceStatesJsonByIdv2Response200
@@ -742,6 +744,7 @@ from .service_create_runbook_step_config_request import ServiceCreateRunbookStep
 from .service_create_runbook_step_config_request_env_vars import ServiceCreateRunbookStepConfigRequestEnvVars
 from .service_create_runbook_trigger_request import ServiceCreateRunbookTriggerRequest
 from .service_create_runner_bootstrap_token_response import ServiceCreateRunnerBootstrapTokenResponse
+from .service_create_scoped_org_invite_request import ServiceCreateScopedOrgInviteRequest
 from .service_create_service_account_request import ServiceCreateServiceAccountRequest
 from .service_create_service_account_token_request import ServiceCreateServiceAccountTokenRequest
 from .service_create_service_account_token_response import ServiceCreateServiceAccountTokenResponse
@@ -1263,6 +1266,7 @@ __all__ = (
     "AppOrg",
     "AppOrgFeatureInfo",
     "AppOrgInvite",
+    "AppOrgInviteBinding",
     "AppOrgInviteStatus",
     "AppOrgLinks",
     "AppOrgMember",
@@ -1452,6 +1456,7 @@ __all__ = (
     "GetInstallDeploymentSummariesSort",
     "GetInstallDeploymentSummariesState",
     "GetInstallLabelKeysResponse200",
+    "GetLatestInstallRolesConfigSource",
     "GetQueueSignalGraphResponse200",
     "GetTerraformWorkspaceStatesJsonByIdResponse200",
     "GetTerraformWorkspaceStatesJsonByIdv2Response200",
@@ -1739,6 +1744,7 @@ __all__ = (
     "ServiceCreateRunbookStepConfigRequestEnvVars",
     "ServiceCreateRunbookTriggerRequest",
     "ServiceCreateRunnerBootstrapTokenResponse",
+    "ServiceCreateScopedOrgInviteRequest",
     "ServiceCreateServiceAccountRequest",
     "ServiceCreateServiceAccountTokenRequest",
     "ServiceCreateServiceAccountTokenResponse",

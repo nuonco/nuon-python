@@ -57,6 +57,8 @@ class AppInstallStackVersion:
             on any install whose template bucket is unconfigured, and on an Azure install
             at resource group scope — the portal cannot create the resource group the
             root template needs, so there is no link to offer.
+        runner_init_script_checksum (str | Unset):
+        runner_init_script_url (str | Unset):
         runs (list[AppInstallStackVersionRun] | Unset):
         stack_name (str | Unset):
         template_url (str | Unset):
@@ -91,6 +93,8 @@ class AppInstallStackVersion:
     quick_link_bucket_key: str | Unset = UNSET
     quick_link_ui_def_bucket_key: str | Unset = UNSET
     quick_link_url: str | Unset = UNSET
+    runner_init_script_checksum: str | Unset = UNSET
+    runner_init_script_url: str | Unset = UNSET
     runs: list[AppInstallStackVersionRun] | Unset = UNSET
     stack_name: str | Unset = UNSET
     template_url: str | Unset = UNSET
@@ -155,6 +159,10 @@ class AppInstallStackVersion:
         quick_link_ui_def_bucket_key = self.quick_link_ui_def_bucket_key
 
         quick_link_url = self.quick_link_url
+
+        runner_init_script_checksum = self.runner_init_script_checksum
+
+        runner_init_script_url = self.runner_init_script_url
 
         runs: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.runs, Unset):
@@ -222,6 +230,10 @@ class AppInstallStackVersion:
             field_dict["quick_link_ui_def_bucket_key"] = quick_link_ui_def_bucket_key
         if quick_link_url is not UNSET:
             field_dict["quick_link_url"] = quick_link_url
+        if runner_init_script_checksum is not UNSET:
+            field_dict["runner_init_script_checksum"] = runner_init_script_checksum
+        if runner_init_script_url is not UNSET:
+            field_dict["runner_init_script_url"] = runner_init_script_url
         if runs is not UNSET:
             field_dict["runs"] = runs
         if stack_name is not UNSET:
@@ -324,6 +336,10 @@ class AppInstallStackVersion:
 
         quick_link_url = d.pop("quick_link_url", UNSET)
 
+        runner_init_script_checksum = d.pop("runner_init_script_checksum", UNSET)
+
+        runner_init_script_url = d.pop("runner_init_script_url", UNSET)
+
         _runs = d.pop("runs", UNSET)
         runs: list[AppInstallStackVersionRun] | Unset = UNSET
         if _runs is not UNSET:
@@ -367,6 +383,8 @@ class AppInstallStackVersion:
             quick_link_bucket_key=quick_link_bucket_key,
             quick_link_ui_def_bucket_key=quick_link_ui_def_bucket_key,
             quick_link_url=quick_link_url,
+            runner_init_script_checksum=runner_init_script_checksum,
+            runner_init_script_url=runner_init_script_url,
             runs=runs,
             stack_name=stack_name,
             template_url=template_url,

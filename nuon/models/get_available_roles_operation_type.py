@@ -6,6 +6,7 @@ class GetAvailableRolesOperationType(StrEnum):
     DEPROVISION = "deprovision"
     PROVISION = "provision"
     REPROVISION = "reprovision"
+    SYNC_SECRETS = "sync_secrets"
     TEARDOWN = "teardown"
     TRIGGER = "trigger"
 
