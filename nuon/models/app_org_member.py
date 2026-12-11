@@ -11,6 +11,7 @@ from ..models.app_role_type import AppRoleType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.app_org_invite_binding import AppOrgInviteBinding
     from ..models.app_role_binding import AppRoleBinding
 
 
@@ -25,6 +26,7 @@ class AppOrgMember:
         created_at (str | Unset):
         email (str | Unset):
         id (str | Unset):
+        invite_bindings (list[AppOrgInviteBinding] | Unset):
         invite_id (str | Unset):
         joined_at (str | Unset):
         name (str | Unset):
@@ -37,6 +39,7 @@ class AppOrgMember:
     created_at: str | Unset = UNSET
     email: str | Unset = UNSET
     id: str | Unset = UNSET
+    invite_bindings: list[AppOrgInviteBinding] | Unset = UNSET
     invite_id: str | Unset = UNSET
     joined_at: str | Unset = UNSET
     name: str | Unset = UNSET
@@ -53,6 +56,13 @@ class AppOrgMember:
         email = self.email
 
         id = self.id
+
+        invite_bindings: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.invite_bindings, Unset):
+            invite_bindings = []
+            for invite_bindings_item_data in self.invite_bindings:
+                invite_bindings_item = invite_bindings_item_data.to_dict()
+                invite_bindings.append(invite_bindings_item)
 
         invite_id = self.invite_id
 
@@ -86,6 +96,8 @@ class AppOrgMember:
             field_dict["email"] = email
         if id is not UNSET:
             field_dict["id"] = id
+        if invite_bindings is not UNSET:
+            field_dict["invite_bindings"] = invite_bindings
         if invite_id is not UNSET:
             field_dict["invite_id"] = invite_id
         if joined_at is not UNSET:
@@ -103,6 +115,7 @@ class AppOrgMember:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.app_org_invite_binding import AppOrgInviteBinding  # noqa: PLC0415
         from ..models.app_role_binding import AppRoleBinding  # noqa: PLC0415
 
         d = dict(src_dict)
@@ -113,6 +126,15 @@ class AppOrgMember:
         email = d.pop("email", UNSET)
 
         id = d.pop("id", UNSET)
+
+        _invite_bindings = d.pop("invite_bindings", UNSET)
+        invite_bindings: list[AppOrgInviteBinding] | Unset = UNSET
+        if _invite_bindings is not UNSET:
+            invite_bindings = []
+            for invite_bindings_item_data in _invite_bindings:
+                invite_bindings_item = AppOrgInviteBinding.from_dict(invite_bindings_item_data)
+
+                invite_bindings.append(invite_bindings_item)
 
         invite_id = d.pop("invite_id", UNSET)
 
@@ -148,6 +170,7 @@ class AppOrgMember:
             created_at=created_at,
             email=email,
             id=id,
+            invite_bindings=invite_bindings,
             invite_id=invite_id,
             joined_at=joined_at,
             name=name,
