@@ -18,6 +18,11 @@ from .app_action_workflow_trigger_type import AppActionWorkflowTriggerType
 from .app_ad_hoc_step_config import AppAdHocStepConfig
 from .app_ad_hoc_step_config_env_vars import AppAdHocStepConfigEnvVars
 from .app_app import AppApp
+from .app_app_aws_marketplace_change_set import AppAppAWSMarketplaceChangeSet
+from .app_app_aws_marketplace_config import AppAppAWSMarketplaceConfig
+from .app_app_aws_marketplace_listing import AppAppAWSMarketplaceListing
+from .app_app_aws_marketplace_runner_image import AppAppAWSMarketplaceRunnerImage
+from .app_app_aws_marketplace_template_revision import AppAppAWSMarketplaceTemplateRevision
 from .app_app_awsiam_policy_config import AppAppAWSIAMPolicyConfig
 from .app_app_awsiam_role_config import AppAppAWSIAMRoleConfig
 from .app_app_awsiam_role_eks_access import AppAppAWSIAMRoleEKSAccess
@@ -79,6 +84,7 @@ from .app_app_secret_kubernetes_sync_target import AppAppSecretKubernetesSyncTar
 from .app_app_secrets_config import AppAppSecretsConfig
 from .app_app_stack_config import AppAppStackConfig
 from .app_aws_account import AppAWSAccount
+from .app_aws_marketplace_finding import AppAWSMarketplaceFinding
 from .app_aws_stack_outputs import AppAWSStackOutputs
 from .app_aws_stack_outputs_break_glass_role_arns import AppAWSStackOutputsBreakGlassRoleArns
 from .app_aws_stack_outputs_custom_role_arns import AppAWSStackOutputsCustomRoleArns
@@ -148,6 +154,7 @@ from .app_install_app_config_version_metadata import AppInstallAppConfigVersionM
 from .app_install_app_default_labels import AppInstallAppDefaultLabels
 from .app_install_approval_option import AppInstallApprovalOption
 from .app_install_audit_log import AppInstallAuditLog
+from .app_install_aws_marketplace_template import AppInstallAWSMarketplaceTemplate
 from .app_install_cloud_platform_metadata import AppInstallCloudPlatformMetadata
 from .app_install_component import AppInstallComponent
 from .app_install_component_health_statuses import AppInstallComponentHealthStatuses
@@ -376,6 +383,9 @@ from .authz_role_definition_view import AuthzRoleDefinitionView
 from .authz_role_grid_placement import AuthzRoleGridPlacement
 from .authz_role_permission_details import AuthzRolePermissionDetails
 from .authz_role_presentation import AuthzRolePresentation
+from .awsmarketplace_change_set import AwsmarketplaceChangeSet
+from .awsmarketplace_change_summary import AwsmarketplaceChangeSummary
+from .awsmarketplace_error_detail import AwsmarketplaceErrorDetail
 from .blobstore_blob import BlobstoreBlob
 from .blobstore_blob_metadata import BlobstoreBlobMetadata
 from .callback_ref import CallbackRef
@@ -389,6 +399,9 @@ from .compositeerrors_section_kind import CompositeerrorsSectionKind
 from .compositeerrors_severity import CompositeerrorsSeverity
 from .config_app_policy_engine import ConfigAppPolicyEngine
 from .config_app_policy_type import ConfigAppPolicyType
+from .config_aws_marketplace_listing_config import ConfigAWSMarketplaceListingConfig
+from .config_aws_marketplace_listing_pricing import ConfigAWSMarketplaceListingPricing
+from .config_aws_marketplace_listing_pricing_dimension import ConfigAWSMarketplaceListingPricingDimension
 from .config_custom_nested_stack import ConfigCustomNestedStack
 from .config_custom_nested_stack_parameters import ConfigCustomNestedStackParameters
 from .config_custom_nested_stack_status import ConfigCustomNestedStackStatus
@@ -478,6 +491,7 @@ from .permissions_bundle_definition import PermissionsBundleDefinition
 from .permissions_bundle_id import PermissionsBundleID
 from .permissions_operation_caution import PermissionsOperationCaution
 from .permissions_operation_definition import PermissionsOperationDefinition
+from .permissions_operation_domain import PermissionsOperationDomain
 from .permissions_operation_id import PermissionsOperationID
 from .permissions_permission import PermissionsPermission
 from .permissions_resource_kind import PermissionsResourceKind
@@ -591,7 +605,20 @@ from .service_auth_me_response import ServiceAuthMeResponse
 from .service_available_role import ServiceAvailableRole
 from .service_available_roles_response import ServiceAvailableRolesResponse
 from .service_aws_ecr_image_config_request import ServiceAwsECRImageConfigRequest
+from .service_aws_marketplace_delivery_option import ServiceAWSMarketplaceDeliveryOption
 from .service_aws_marketplace_deployment_parameters import ServiceAWSMarketplaceDeploymentParameters
+from .service_aws_marketplace_deployment_parameters_stack_inputs import (
+    ServiceAWSMarketplaceDeploymentParametersStackInputs,
+)
+from .service_aws_marketplace_drift import ServiceAWSMarketplaceDrift
+from .service_aws_marketplace_enrollment import ServiceAWSMarketplaceEnrollment
+from .service_aws_marketplace_enrollment_status import ServiceAWSMarketplaceEnrollmentStatus
+from .service_aws_marketplace_install_template import ServiceAWSMarketplaceInstallTemplate
+from .service_aws_marketplace_listing import ServiceAWSMarketplaceListing
+from .service_aws_marketplace_listing_package import ServiceAWSMarketplaceListingPackage
+from .service_aws_marketplace_runner_image_recorded import ServiceAWSMarketplaceRunnerImageRecorded
+from .service_aws_marketplace_runner_image_target import ServiceAWSMarketplaceRunnerImageTarget
+from .service_aws_marketplace_staged_package import ServiceAWSMarketplaceStagedPackage
 from .service_azure_acr_image_config_request import ServiceAzureACRImageConfigRequest
 from .service_branch import ServiceBranch
 from .service_breakdown_entry import ServiceBreakdownEntry
@@ -665,6 +692,8 @@ from .service_create_app_sandbox_config_request_variables import ServiceCreateAp
 from .service_create_app_secret_request import ServiceCreateAppSecretRequest
 from .service_create_app_secrets_config_request import ServiceCreateAppSecretsConfigRequest
 from .service_create_app_stack_config_request import ServiceCreateAppStackConfigRequest
+from .service_create_aws_marketplace_container_version_request import ServiceCreateAWSMarketplaceContainerVersionRequest
+from .service_create_aws_marketplace_runner_image_request import ServiceCreateAWSMarketplaceRunnerImageRequest
 from .service_create_bundle_request import ServiceCreateBundleRequest
 from .service_create_cell_request import ServiceCreateCellRequest
 from .service_create_cell_request_env_vars import ServiceCreateCellRequestEnvVars
@@ -774,6 +803,10 @@ from .service_deploy_install_components_request import ServiceDeployInstallCompo
 from .service_deprovision_install_request import ServiceDeprovisionInstallRequest
 from .service_deprovision_install_sandbox_request import ServiceDeprovisionInstallSandboxRequest
 from .service_download_grant_response import ServiceDownloadGrantResponse
+from .service_enroll_aws_marketplace_subscription_request import ServiceEnrollAWSMarketplaceSubscriptionRequest
+from .service_enroll_aws_marketplace_subscription_request_inputs import (
+    ServiceEnrollAWSMarketplaceSubscriptionRequestInputs,
+)
 from .service_example_app import ServiceExampleApp
 from .service_exchange_oidc_token_request import ServiceExchangeOIDCTokenRequest
 from .service_exchange_oidc_token_response import ServiceExchangeOIDCTokenResponse
@@ -923,6 +956,7 @@ from .service_skip_workflow_step_response import ServiceSkipWorkflowStepResponse
 from .service_slack_challenge_response import ServiceSlackChallengeResponse
 from .service_slash_response import ServiceSlashResponse
 from .service_stack_service_account_response import ServiceStackServiceAccountResponse
+from .service_stage_aws_marketplace_package_request import ServiceStageAWSMarketplacePackageRequest
 from .service_sync_secrets_request import ServiceSyncSecretsRequest
 from .service_teardown_install_component_request import ServiceTeardownInstallComponentRequest
 from .service_teardown_install_components_request import ServiceTeardownInstallComponentsRequest
@@ -1056,6 +1090,11 @@ __all__ = (
     "AppAppAWSIAMRoleConfig",
     "AppAppAWSIAMRoleEKSAccess",
     "AppAppAWSIAMRoleEKSAccessPolicy",
+    "AppAppAWSMarketplaceChangeSet",
+    "AppAppAWSMarketplaceConfig",
+    "AppAppAWSMarketplaceListing",
+    "AppAppAWSMarketplaceRunnerImage",
+    "AppAppAWSMarketplaceTemplateRevision",
     "AppAppBranch",
     "AppAppBranchConfig",
     "AppAppBranchInstallGroup",
@@ -1115,6 +1154,7 @@ __all__ = (
     "AppAWSAccount",
     "AppAWSECRImageConfig",
     "AppAWSIAMRoleType",
+    "AppAWSMarketplaceFinding",
     "AppAWSStackOutputs",
     "AppAWSStackOutputsBreakGlassRoleArns",
     "AppAWSStackOutputsCustomRoleArns",
@@ -1186,6 +1226,7 @@ __all__ = (
     "AppInstallAppDefaultLabels",
     "AppInstallApprovalOption",
     "AppInstallAuditLog",
+    "AppInstallAWSMarketplaceTemplate",
     "AppInstallCloudPlatformMetadata",
     "AppInstallComponent",
     "AppInstallComponentHealthStatuses",
@@ -1404,6 +1445,9 @@ __all__ = (
     "AuthzRoleGridPlacement",
     "AuthzRolePermissionDetails",
     "AuthzRolePresentation",
+    "AwsmarketplaceChangeSet",
+    "AwsmarketplaceChangeSummary",
+    "AwsmarketplaceErrorDetail",
     "BlobstoreBlob",
     "BlobstoreBlobMetadata",
     "CallbackRef",
@@ -1417,6 +1461,9 @@ __all__ = (
     "CompositeerrorsSeverity",
     "ConfigAppPolicyEngine",
     "ConfigAppPolicyType",
+    "ConfigAWSMarketplaceListingConfig",
+    "ConfigAWSMarketplaceListingPricing",
+    "ConfigAWSMarketplaceListingPricingDimension",
     "ConfigCustomNestedStack",
     "ConfigCustomNestedStackParameters",
     "ConfigCustomNestedStackStatus",
@@ -1502,6 +1549,7 @@ __all__ = (
     "PermissionsBundleID",
     "PermissionsOperationCaution",
     "PermissionsOperationDefinition",
+    "PermissionsOperationDomain",
     "PermissionsOperationID",
     "PermissionsPermission",
     "PermissionsResourceKind",
@@ -1613,7 +1661,18 @@ __all__ = (
     "ServiceAvailableRole",
     "ServiceAvailableRolesResponse",
     "ServiceAwsECRImageConfigRequest",
+    "ServiceAWSMarketplaceDeliveryOption",
     "ServiceAWSMarketplaceDeploymentParameters",
+    "ServiceAWSMarketplaceDeploymentParametersStackInputs",
+    "ServiceAWSMarketplaceDrift",
+    "ServiceAWSMarketplaceEnrollment",
+    "ServiceAWSMarketplaceEnrollmentStatus",
+    "ServiceAWSMarketplaceInstallTemplate",
+    "ServiceAWSMarketplaceListing",
+    "ServiceAWSMarketplaceListingPackage",
+    "ServiceAWSMarketplaceRunnerImageRecorded",
+    "ServiceAWSMarketplaceRunnerImageTarget",
+    "ServiceAWSMarketplaceStagedPackage",
     "ServiceAzureACRImageConfigRequest",
     "ServiceBranch",
     "ServiceBreakdownEntry",
@@ -1681,6 +1740,8 @@ __all__ = (
     "ServiceCreateAppSecretRequest",
     "ServiceCreateAppSecretsConfigRequest",
     "ServiceCreateAppStackConfigRequest",
+    "ServiceCreateAWSMarketplaceContainerVersionRequest",
+    "ServiceCreateAWSMarketplaceRunnerImageRequest",
     "ServiceCreateBundleRequest",
     "ServiceCreateCellRequest",
     "ServiceCreateCellRequestEnvVars",
@@ -1768,6 +1829,8 @@ __all__ = (
     "ServiceDeprovisionInstallRequest",
     "ServiceDeprovisionInstallSandboxRequest",
     "ServiceDownloadGrantResponse",
+    "ServiceEnrollAWSMarketplaceSubscriptionRequest",
+    "ServiceEnrollAWSMarketplaceSubscriptionRequestInputs",
     "ServiceExampleApp",
     "ServiceExchangeOIDCTokenRequest",
     "ServiceExchangeOIDCTokenResponse",
@@ -1907,6 +1970,7 @@ __all__ = (
     "ServiceSlackChallengeResponse",
     "ServiceSlashResponse",
     "ServiceStackServiceAccountResponse",
+    "ServiceStageAWSMarketplacePackageRequest",
     "ServiceSyncSecretsRequest",
     "ServiceTeardownInstallComponentRequest",
     "ServiceTeardownInstallComponentsRequest",

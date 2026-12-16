@@ -11,6 +11,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.app_action_workflow_config import AppActionWorkflowConfig
+    from ..models.app_app_aws_marketplace_config import AppAppAWSMarketplaceConfig
     from ..models.app_app_branch import AppAppBranch
     from ..models.app_app_break_glass_config import AppAppBreakGlassConfig
     from ..models.app_app_input_config import AppAppInputConfig
@@ -43,6 +44,7 @@ class AppAppConfig:
         app_branch (AppAppBranch | Unset):
         app_branch_id (str | Unset):
         app_id (str | Unset):
+        aws_marketplace (AppAppAWSMarketplaceConfig | Unset):
         break_glass (AppAppBreakGlassConfig | Unset):
         checksum (str | Unset):
         cli_version (str | Unset):
@@ -82,6 +84,7 @@ class AppAppConfig:
     app_branch: AppAppBranch | Unset = UNSET
     app_branch_id: str | Unset = UNSET
     app_id: str | Unset = UNSET
+    aws_marketplace: AppAppAWSMarketplaceConfig | Unset = UNSET
     break_glass: AppAppBreakGlassConfig | Unset = UNSET
     checksum: str | Unset = UNSET
     cli_version: str | Unset = UNSET
@@ -135,6 +138,10 @@ class AppAppConfig:
         app_branch_id = self.app_branch_id
 
         app_id = self.app_id
+
+        aws_marketplace: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.aws_marketplace, Unset):
+            aws_marketplace = self.aws_marketplace.to_dict()
 
         break_glass: dict[str, Any] | Unset = UNSET
         if not isinstance(self.break_glass, Unset):
@@ -261,6 +268,8 @@ class AppAppConfig:
             field_dict["app_branch_id"] = app_branch_id
         if app_id is not UNSET:
             field_dict["app_id"] = app_id
+        if aws_marketplace is not UNSET:
+            field_dict["aws_marketplace"] = aws_marketplace
         if break_glass is not UNSET:
             field_dict["break_glass"] = break_glass
         if checksum is not UNSET:
@@ -331,6 +340,7 @@ class AppAppConfig:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.app_action_workflow_config import AppActionWorkflowConfig  # noqa: PLC0415
+        from ..models.app_app_aws_marketplace_config import AppAppAWSMarketplaceConfig  # noqa: PLC0415
         from ..models.app_app_branch import AppAppBranch  # noqa: PLC0415
         from ..models.app_app_break_glass_config import AppAppBreakGlassConfig  # noqa: PLC0415
         from ..models.app_app_input_config import AppAppInputConfig  # noqa: PLC0415
@@ -372,6 +382,13 @@ class AppAppConfig:
         app_branch_id = d.pop("app_branch_id", UNSET)
 
         app_id = d.pop("app_id", UNSET)
+
+        _aws_marketplace = d.pop("aws_marketplace", UNSET)
+        aws_marketplace: AppAppAWSMarketplaceConfig | Unset
+        if isinstance(_aws_marketplace, Unset):
+            aws_marketplace = UNSET
+        else:
+            aws_marketplace = AppAppAWSMarketplaceConfig.from_dict(_aws_marketplace)
 
         _break_glass = d.pop("break_glass", UNSET)
         break_glass: AppAppBreakGlassConfig | Unset
@@ -544,6 +561,7 @@ class AppAppConfig:
             app_branch=app_branch,
             app_branch_id=app_branch_id,
             app_id=app_id,
+            aws_marketplace=aws_marketplace,
             break_glass=break_glass,
             checksum=checksum,
             cli_version=cli_version,

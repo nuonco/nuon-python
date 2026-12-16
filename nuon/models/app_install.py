@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from ..models.app_install_action_workflow import AppInstallActionWorkflow
     from ..models.app_install_app_branch_connection import AppInstallAppBranchConnection
     from ..models.app_install_app_default_labels import AppInstallAppDefaultLabels
+    from ..models.app_install_aws_marketplace_template import AppInstallAWSMarketplaceTemplate
     from ..models.app_install_cloud_platform_metadata import AppInstallCloudPlatformMetadata
     from ..models.app_install_component import AppInstallComponent
     from ..models.app_install_component_health_statuses import AppInstallComponentHealthStatuses
@@ -67,6 +68,10 @@ class AppInstall:
         app_runner_config (AppAppRunnerConfig | Unset):
         app_sandbox_config (AppAppSandboxConfig | Unset):
         aws_account (AppAWSAccount | Unset):
+        aws_marketplace_license_arn (str | Unset): AWSMarketplaceLicenseARN is the license AWS granted the buyer for a
+            Marketplace install. It is recorded for reference; installs are still keyed
+            by agreement ID.
+        aws_marketplace_template (AppInstallAWSMarketplaceTemplate | Unset):
         azure_account (AppAzureAccount | Unset):
         cloud_connection (AppCloudConnection | Unset):
         cloud_connection_id (str | Unset):
@@ -155,6 +160,8 @@ class AppInstall:
     app_runner_config: AppAppRunnerConfig | Unset = UNSET
     app_sandbox_config: AppAppSandboxConfig | Unset = UNSET
     aws_account: AppAWSAccount | Unset = UNSET
+    aws_marketplace_license_arn: str | Unset = UNSET
+    aws_marketplace_template: AppInstallAWSMarketplaceTemplate | Unset = UNSET
     azure_account: AppAzureAccount | Unset = UNSET
     cloud_connection: AppCloudConnection | Unset = UNSET
     cloud_connection_id: str | Unset = UNSET
@@ -252,6 +259,12 @@ class AppInstall:
         aws_account: dict[str, Any] | Unset = UNSET
         if not isinstance(self.aws_account, Unset):
             aws_account = self.aws_account.to_dict()
+
+        aws_marketplace_license_arn = self.aws_marketplace_license_arn
+
+        aws_marketplace_template: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.aws_marketplace_template, Unset):
+            aws_marketplace_template = self.aws_marketplace_template.to_dict()
 
         azure_account: dict[str, Any] | Unset = UNSET
         if not isinstance(self.azure_account, Unset):
@@ -466,6 +479,10 @@ class AppInstall:
             field_dict["app_sandbox_config"] = app_sandbox_config
         if aws_account is not UNSET:
             field_dict["aws_account"] = aws_account
+        if aws_marketplace_license_arn is not UNSET:
+            field_dict["aws_marketplace_license_arn"] = aws_marketplace_license_arn
+        if aws_marketplace_template is not UNSET:
+            field_dict["aws_marketplace_template"] = aws_marketplace_template
         if azure_account is not UNSET:
             field_dict["azure_account"] = azure_account
         if cloud_connection is not UNSET:
@@ -587,6 +604,7 @@ class AppInstall:
         from ..models.app_install_action_workflow import AppInstallActionWorkflow  # noqa: PLC0415
         from ..models.app_install_app_branch_connection import AppInstallAppBranchConnection  # noqa: PLC0415
         from ..models.app_install_app_default_labels import AppInstallAppDefaultLabels  # noqa: PLC0415
+        from ..models.app_install_aws_marketplace_template import AppInstallAWSMarketplaceTemplate  # noqa: PLC0415
         from ..models.app_install_cloud_platform_metadata import AppInstallCloudPlatformMetadata  # noqa: PLC0415
         from ..models.app_install_component import AppInstallComponent  # noqa: PLC0415
         from ..models.app_install_component_health_statuses import AppInstallComponentHealthStatuses  # noqa: PLC0415
@@ -677,6 +695,15 @@ class AppInstall:
             aws_account = UNSET
         else:
             aws_account = AppAWSAccount.from_dict(_aws_account)
+
+        aws_marketplace_license_arn = d.pop("aws_marketplace_license_arn", UNSET)
+
+        _aws_marketplace_template = d.pop("aws_marketplace_template", UNSET)
+        aws_marketplace_template: AppInstallAWSMarketplaceTemplate | Unset
+        if isinstance(_aws_marketplace_template, Unset):
+            aws_marketplace_template = UNSET
+        else:
+            aws_marketplace_template = AppInstallAWSMarketplaceTemplate.from_dict(_aws_marketplace_template)
 
         _azure_account = d.pop("azure_account", UNSET)
         azure_account: AppAzureAccount | Unset
@@ -945,6 +972,8 @@ class AppInstall:
             app_runner_config=app_runner_config,
             app_sandbox_config=app_sandbox_config,
             aws_account=aws_account,
+            aws_marketplace_license_arn=aws_marketplace_license_arn,
+            aws_marketplace_template=aws_marketplace_template,
             azure_account=azure_account,
             cloud_connection=cloud_connection,
             cloud_connection_id=cloud_connection_id,
