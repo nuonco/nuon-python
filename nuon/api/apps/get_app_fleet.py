@@ -125,8 +125,9 @@ def sync_detailed(
     """app fleet summary, branches, and install groups
 
      Returns the app's installs grouped by app branch and install group, with counts per lane and the
-    first installs of each group. Filters apply to counts and to the returned installs. Rollout compares
-    each install's applied app config against the target run of its branch.
+    first installs of each group. Without filters, every app branch and configured install group is
+    listed, including ones with no installs. Filters apply to counts and to the returned installs.
+    Rollout compares each install's applied app config against the target run of its branch.
 
     Args:
         app_id (str):
@@ -185,8 +186,9 @@ def sync(
     """app fleet summary, branches, and install groups
 
      Returns the app's installs grouped by app branch and install group, with counts per lane and the
-    first installs of each group. Filters apply to counts and to the returned installs. Rollout compares
-    each install's applied app config against the target run of its branch.
+    first installs of each group. Without filters, every app branch and configured install group is
+    listed, including ones with no installs. Filters apply to counts and to the returned installs.
+    Rollout compares each install's applied app config against the target run of its branch.
 
     Args:
         app_id (str):
@@ -240,8 +242,9 @@ async def asyncio_detailed(
     """app fleet summary, branches, and install groups
 
      Returns the app's installs grouped by app branch and install group, with counts per lane and the
-    first installs of each group. Filters apply to counts and to the returned installs. Rollout compares
-    each install's applied app config against the target run of its branch.
+    first installs of each group. Without filters, every app branch and configured install group is
+    listed, including ones with no installs. Filters apply to counts and to the returned installs.
+    Rollout compares each install's applied app config against the target run of its branch.
 
     Args:
         app_id (str):
@@ -298,8 +301,9 @@ async def asyncio(
     """app fleet summary, branches, and install groups
 
      Returns the app's installs grouped by app branch and install group, with counts per lane and the
-    first installs of each group. Filters apply to counts and to the returned installs. Rollout compares
-    each install's applied app config against the target run of its branch.
+    first installs of each group. Without filters, every app branch and configured install group is
+    listed, including ones with no installs. Filters apply to counts and to the returned installs.
+    Rollout compares each install's applied app config against the target run of its branch.
 
     Args:
         app_id (str):
