@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.permissions_operation_domain import PermissionsOperationDomain
 from ..models.permissions_operation_id import PermissionsOperationID
 from ..models.permissions_resource_kind import PermissionsResourceKind
 from ..types import UNSET, Unset
@@ -23,6 +24,7 @@ class PermissionsOperationDefinition:
     Attributes:
         cautions (list[PermissionsOperationCaution] | Unset):
         description (str | Unset):
+        domain (PermissionsOperationDomain | Unset):
         id (PermissionsOperationID | Unset):
         scopes (list[PermissionsResourceKind] | Unset): Scopes lists the resource kinds at which this permission can be
             bound.
@@ -32,6 +34,7 @@ class PermissionsOperationDefinition:
 
     cautions: list[PermissionsOperationCaution] | Unset = UNSET
     description: str | Unset = UNSET
+    domain: PermissionsOperationDomain | Unset = UNSET
     id: PermissionsOperationID | Unset = UNSET
     scopes: list[PermissionsResourceKind] | Unset = UNSET
     targets: list[PermissionsResourceKind] | Unset = UNSET
@@ -47,6 +50,10 @@ class PermissionsOperationDefinition:
                 cautions.append(cautions_item)
 
         description = self.description
+
+        domain: str | Unset = UNSET
+        if not isinstance(self.domain, Unset):
+            domain = self.domain.value
 
         id: str | Unset = UNSET
         if not isinstance(self.id, Unset):
@@ -75,6 +82,8 @@ class PermissionsOperationDefinition:
             field_dict["cautions"] = cautions
         if description is not UNSET:
             field_dict["description"] = description
+        if domain is not UNSET:
+            field_dict["domain"] = domain
         if id is not UNSET:
             field_dict["id"] = id
         if scopes is not UNSET:
@@ -101,6 +110,13 @@ class PermissionsOperationDefinition:
                 cautions.append(cautions_item)
 
         description = d.pop("description", UNSET)
+
+        _domain = d.pop("domain", UNSET)
+        domain: PermissionsOperationDomain | Unset
+        if isinstance(_domain, Unset):
+            domain = UNSET
+        else:
+            domain = PermissionsOperationDomain(_domain)
 
         _id = d.pop("id", UNSET)
         id: PermissionsOperationID | Unset
@@ -132,6 +148,7 @@ class PermissionsOperationDefinition:
         permissions_operation_definition = cls(
             cautions=cautions,
             description=description,
+            domain=domain,
             id=id,
             scopes=scopes,
             targets=targets,

@@ -16,6 +16,7 @@ def _get_kwargs(
     s3_bucket_name: str,
     s3_bucket_region: str,
     s3_key_prefix: str | Unset = UNSET,
+    agreement_check_url: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -25,6 +26,8 @@ def _get_kwargs(
     params["s3_bucket_region"] = s3_bucket_region
 
     params["s3_key_prefix"] = s3_key_prefix
+
+    params["agreement_check_url"] = agreement_check_url
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -64,6 +67,7 @@ def sync_detailed(
     s3_bucket_name: str,
     s3_bucket_region: str,
     s3_key_prefix: str | Unset = UNSET,
+    agreement_check_url: str | Unset = UNSET,
 ) -> Response[Any]:
     """get the AWS Marketplace package for an app config
 
@@ -78,6 +82,7 @@ def sync_detailed(
         s3_bucket_name (str):
         s3_bucket_region (str):
         s3_key_prefix (str | Unset):
+        agreement_check_url (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -93,6 +98,7 @@ def sync_detailed(
         s3_bucket_name=s3_bucket_name,
         s3_bucket_region=s3_bucket_region,
         s3_key_prefix=s3_key_prefix,
+        agreement_check_url=agreement_check_url,
     )
 
     response = client.get_httpx_client().request(
@@ -110,6 +116,7 @@ async def asyncio_detailed(
     s3_bucket_name: str,
     s3_bucket_region: str,
     s3_key_prefix: str | Unset = UNSET,
+    agreement_check_url: str | Unset = UNSET,
 ) -> Response[Any]:
     """get the AWS Marketplace package for an app config
 
@@ -124,6 +131,7 @@ async def asyncio_detailed(
         s3_bucket_name (str):
         s3_bucket_region (str):
         s3_key_prefix (str | Unset):
+        agreement_check_url (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,6 +147,7 @@ async def asyncio_detailed(
         s3_bucket_name=s3_bucket_name,
         s3_bucket_region=s3_bucket_region,
         s3_key_prefix=s3_key_prefix,
+        agreement_check_url=agreement_check_url,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)

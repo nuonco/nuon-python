@@ -38,6 +38,7 @@ class AppAWSStackOutputs:
         runner_iam_role_arn (str | Unset):
         runner_subnet (str | Unset):
         vpc_id (str | Unset):
+        workload_boundary_arn (str | Unset):
     """
 
     account_id: str | Unset = UNSET
@@ -55,6 +56,7 @@ class AppAWSStackOutputs:
     runner_iam_role_arn: str | Unset = UNSET
     runner_subnet: str | Unset = UNSET
     vpc_id: str | Unset = UNSET
+    workload_boundary_arn: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -100,6 +102,8 @@ class AppAWSStackOutputs:
 
         vpc_id = self.vpc_id
 
+        workload_boundary_arn = self.workload_boundary_arn
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -133,6 +137,8 @@ class AppAWSStackOutputs:
             field_dict["runner_subnet"] = runner_subnet
         if vpc_id is not UNSET:
             field_dict["vpc_id"] = vpc_id
+        if workload_boundary_arn is not UNSET:
+            field_dict["workload_boundary_arn"] = workload_boundary_arn
 
         return field_dict
 
@@ -194,6 +200,8 @@ class AppAWSStackOutputs:
 
         vpc_id = d.pop("vpc_id", UNSET)
 
+        workload_boundary_arn = d.pop("workload_boundary_arn", UNSET)
+
         app_aws_stack_outputs = cls(
             account_id=account_id,
             break_glass_role_arns=break_glass_role_arns,
@@ -210,6 +218,7 @@ class AppAWSStackOutputs:
             runner_iam_role_arn=runner_iam_role_arn,
             runner_subnet=runner_subnet,
             vpc_id=vpc_id,
+            workload_boundary_arn=workload_boundary_arn,
         )
 
         app_aws_stack_outputs.additional_properties = d

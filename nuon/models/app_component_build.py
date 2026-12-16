@@ -51,6 +51,8 @@ class AppComponentBuild:
         install_deploys (list[AppInstallDeploy] | Unset):
         is_preview (bool | Unset): IsPreview is true when this build came from a preview branch run.
         log_stream (AppLogStream | Unset):
+        marketplace_digest (str | Unset):
+        marketplace_repository (str | Unset):
         no_op (bool | Unset): NoOp is true when the runner detected SourceDigest matches the previous
             build's SourceDigest and skipped the artifact push.
 
@@ -115,6 +117,8 @@ class AppComponentBuild:
     install_deploys: list[AppInstallDeploy] | Unset = UNSET
     is_preview: bool | Unset = UNSET
     log_stream: AppLogStream | Unset = UNSET
+    marketplace_digest: str | Unset = UNSET
+    marketplace_repository: str | Unset = UNSET
     no_op: bool | Unset = UNSET
     policy_reports: list[AppPolicyReport] | Unset = UNSET
     queue_signal: AppQueueSignal | Unset = UNSET
@@ -189,6 +193,10 @@ class AppComponentBuild:
         log_stream: dict[str, Any] | Unset = UNSET
         if not isinstance(self.log_stream, Unset):
             log_stream = self.log_stream.to_dict()
+
+        marketplace_digest = self.marketplace_digest
+
+        marketplace_repository = self.marketplace_repository
 
         no_op = self.no_op
 
@@ -289,6 +297,10 @@ class AppComponentBuild:
             field_dict["is_preview"] = is_preview
         if log_stream is not UNSET:
             field_dict["log_stream"] = log_stream
+        if marketplace_digest is not UNSET:
+            field_dict["marketplace_digest"] = marketplace_digest
+        if marketplace_repository is not UNSET:
+            field_dict["marketplace_repository"] = marketplace_repository
         if no_op is not UNSET:
             field_dict["no_op"] = no_op
         if policy_reports is not UNSET:
@@ -417,6 +429,10 @@ class AppComponentBuild:
         else:
             log_stream = AppLogStream.from_dict(_log_stream)
 
+        marketplace_digest = d.pop("marketplace_digest", UNSET)
+
+        marketplace_repository = d.pop("marketplace_repository", UNSET)
+
         no_op = d.pop("no_op", UNSET)
 
         _policy_reports = d.pop("policy_reports", UNSET)
@@ -514,6 +530,8 @@ class AppComponentBuild:
             install_deploys=install_deploys,
             is_preview=is_preview,
             log_stream=log_stream,
+            marketplace_digest=marketplace_digest,
+            marketplace_repository=marketplace_repository,
             no_op=no_op,
             policy_reports=policy_reports,
             queue_signal=queue_signal,

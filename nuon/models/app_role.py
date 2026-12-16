@@ -31,9 +31,7 @@ class AppRole:
         org_id (str | Unset): NOTE: not all roles have to belong to an org, this is mainly for historical reasons.
         policies (list[AppPolicy] | Unset):
         role_type (AppRoleType | Unset):
-        title (str | Unset): display + assignability metadata; the single source of truth read by
-            GET /v1/roles and every role picker. Managed roles are kept in sync
-            with standardOrgRoles by the authz reconciler.
+        title (str | Unset):
         updated_at (str | Unset):
         version (int | Unset):
     """
