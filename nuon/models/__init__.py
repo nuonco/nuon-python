@@ -20,6 +20,7 @@ from .app_ad_hoc_step_config_env_vars import AppAdHocStepConfigEnvVars
 from .app_app import AppApp
 from .app_app_aws_marketplace_change_set import AppAppAWSMarketplaceChangeSet
 from .app_app_aws_marketplace_config import AppAppAWSMarketplaceConfig
+from .app_app_aws_marketplace_config_stack_input_defaults import AppAppAWSMarketplaceConfigStackInputDefaults
 from .app_app_aws_marketplace_listing import AppAppAWSMarketplaceListing
 from .app_app_aws_marketplace_runner_image import AppAppAWSMarketplaceRunnerImage
 from .app_app_aws_marketplace_template_revision import AppAppAWSMarketplaceTemplateRevision
@@ -90,6 +91,7 @@ from .app_aws_stack_outputs_break_glass_role_arns import AppAWSStackOutputsBreak
 from .app_aws_stack_outputs_custom_role_arns import AppAWSStackOutputsCustomRoleArns
 from .app_aws_stack_outputs_install_inputs import AppAWSStackOutputsInstallInputs
 from .app_aws_stack_outputs_named_policy_arns import AppAWSStackOutputsNamedPolicyArns
+from .app_aws_stack_outputs_workload_boundary_arns import AppAWSStackOutputsWorkloadBoundaryArns
 from .app_awsecr_image_config import AppAWSECRImageConfig
 from .app_awsiam_role_type import AppAWSIAMRoleType
 from .app_azure_account import AppAzureAccount
@@ -267,6 +269,10 @@ from .app_queue_emitter import AppQueueEmitter
 from .app_queue_emitter_mode import AppQueueEmitterMode
 from .app_queue_metadata import AppQueueMetadata
 from .app_queue_signal import AppQueueSignal
+from .app_reconcile_evidence import AppReconcileEvidence
+from .app_reconcile_resource_drift import AppReconcileResourceDrift
+from .app_reconcile_resource_drift_output_deploy_ids import AppReconcileResourceDriftOutputDeployIds
+from .app_reconcile_source import AppReconcileSource
 from .app_role import AppRole
 from .app_role_binding import AppRoleBinding
 from .app_role_definition import AppRoleDefinition
@@ -402,6 +408,7 @@ from .config_app_policy_type import ConfigAppPolicyType
 from .config_aws_marketplace_listing_config import ConfigAWSMarketplaceListingConfig
 from .config_aws_marketplace_listing_pricing import ConfigAWSMarketplaceListingPricing
 from .config_aws_marketplace_listing_pricing_dimension import ConfigAWSMarketplaceListingPricingDimension
+from .config_aws_marketplace_workload_boundary import ConfigAWSMarketplaceWorkloadBoundary
 from .config_custom_nested_stack import ConfigCustomNestedStack
 from .config_custom_nested_stack_parameters import ConfigCustomNestedStackParameters
 from .config_custom_nested_stack_status import ConfigCustomNestedStackStatus
@@ -613,9 +620,16 @@ from .service_aws_marketplace_deployment_parameters_stack_inputs import (
 from .service_aws_marketplace_drift import ServiceAWSMarketplaceDrift
 from .service_aws_marketplace_enrollment import ServiceAWSMarketplaceEnrollment
 from .service_aws_marketplace_enrollment_status import ServiceAWSMarketplaceEnrollmentStatus
+from .service_aws_marketplace_image_target import ServiceAWSMarketplaceImageTarget
+from .service_aws_marketplace_input import ServiceAWSMarketplaceInput
 from .service_aws_marketplace_install_template import ServiceAWSMarketplaceInstallTemplate
+from .service_aws_marketplace_launch import ServiceAWSMarketplaceLaunch
+from .service_aws_marketplace_launch_status import ServiceAWSMarketplaceLaunchStatus
+from .service_aws_marketplace_launch_step import ServiceAWSMarketplaceLaunchStep
+from .service_aws_marketplace_launch_step_status import ServiceAWSMarketplaceLaunchStepStatus
 from .service_aws_marketplace_listing import ServiceAWSMarketplaceListing
 from .service_aws_marketplace_listing_package import ServiceAWSMarketplaceListingPackage
+from .service_aws_marketplace_region import ServiceAWSMarketplaceRegion
 from .service_aws_marketplace_runner_image_recorded import ServiceAWSMarketplaceRunnerImageRecorded
 from .service_aws_marketplace_runner_image_target import ServiceAWSMarketplaceRunnerImageTarget
 from .service_aws_marketplace_staged_package import ServiceAWSMarketplaceStagedPackage
@@ -625,6 +639,7 @@ from .service_breakdown_entry import ServiceBreakdownEntry
 from .service_build_all_components_request import ServiceBuildAllComponentsRequest
 from .service_build_app_config_request import ServiceBuildAppConfigRequest
 from .service_bundle_response import ServiceBundleResponse
+from .service_cancel_install_reconcile_cycle_request import ServiceCancelInstallReconcileCycleRequest
 from .service_cancel_runner_job_request import ServiceCancelRunnerJobRequest
 from .service_cancel_workflow_error import ServiceCancelWorkflowError
 from .service_cancel_workflow_step_response import ServiceCancelWorkflowStepResponse
@@ -861,6 +876,23 @@ from .service_install_permissions_role_status import ServiceInstallPermissionsRo
 from .service_install_phone_home_deprovision_request import ServiceInstallPhoneHomeDeprovisionRequest
 from .service_install_phone_home_deprovision_response import ServiceInstallPhoneHomeDeprovisionResponse
 from .service_install_phone_home_request import ServiceInstallPhoneHomeRequest
+from .service_install_reconcile import ServiceInstallReconcile
+from .service_install_reconcile_convergence import ServiceInstallReconcileConvergence
+from .service_install_reconcile_hook import ServiceInstallReconcileHook
+from .service_install_reconcile_phase import ServiceInstallReconcilePhase
+from .service_install_reconcile_resource import ServiceInstallReconcileResource
+from .service_install_reconcile_resource_changed_inputs import ServiceInstallReconcileResourceChangedInputs
+from .service_install_reconcile_resource_changed_outputs import ServiceInstallReconcileResourceChangedOutputs
+from .service_install_reconcile_run import ServiceInstallReconcileRun
+from .service_install_reconcile_run_input_changes import ServiceInstallReconcileRunInputChanges
+from .service_install_reconcile_run_input_changes_additional_property import (
+    ServiceInstallReconcileRunInputChangesAdditionalProperty,
+)
+from .service_install_reconcile_run_output_changes import ServiceInstallReconcileRunOutputChanges
+from .service_install_reconcile_run_output_changes_additional_property import (
+    ServiceInstallReconcileRunOutputChangesAdditionalProperty,
+)
+from .service_install_reconcile_workflow_ref import ServiceInstallReconcileWorkflowRef
 from .service_install_resource_change import ServiceInstallResourceChange
 from .service_install_resource_drift import ServiceInstallResourceDrift
 from .service_install_resource_sync_status import ServiceInstallResourceSyncStatus
@@ -893,6 +925,10 @@ from .service_installs_health_response import ServiceInstallsHealthResponse
 from .service_kubernetes_sync_target import ServiceKubernetesSyncTarget
 from .service_kustomize_config_request import ServiceKustomizeConfigRequest
 from .service_latest_runner_heart_beats import ServiceLatestRunnerHeartBeats
+from .service_launch_aws_marketplace_subscription_request import ServiceLaunchAWSMarketplaceSubscriptionRequest
+from .service_launch_aws_marketplace_subscription_request_inputs import (
+    ServiceLaunchAWSMarketplaceSubscriptionRequestInputs,
+)
 from .service_list_channels_response import ServiceListChannelsResponse
 from .service_log_stream_span import ServiceLogStreamSpan
 from .service_log_stream_span_attributes import ServiceLogStreamSpanAttributes
@@ -921,6 +957,9 @@ from .service_put_install_component_health_check_request_details import (
     ServicePutInstallComponentHealthCheckRequestDetails,
 )
 from .service_readme import ServiceReadme
+from .service_reconcile_attempt import ServiceReconcileAttempt
+from .service_reconcile_cycle_response import ServiceReconcileCycleResponse
+from .service_reconcile_history import ServiceReconcileHistory
 from .service_recover_install_component_helm_release_request import ServiceRecoverInstallComponentHelmReleaseRequest
 from .service_refresh_install_health_cluster_access_request import ServiceRefreshInstallHealthClusterAccessRequest
 from .service_refresh_install_health_cluster_access_response import ServiceRefreshInstallHealthClusterAccessResponse
@@ -938,6 +977,8 @@ from .service_respond_install_creation_approval_request import ServiceRespondIns
 from .service_respond_install_creation_approval_request_response_type import (
     ServiceRespondInstallCreationApprovalRequestResponseType,
 )
+from .service_restart_install_reconcile_cycle_request import ServiceRestartInstallReconcileCycleRequest
+from .service_retry_install_reconcile_cycle_request import ServiceRetryInstallReconcileCycleRequest
 from .service_retry_workflow_request import ServiceRetryWorkflowRequest
 from .service_retry_workflow_response import ServiceRetryWorkflowResponse
 from .service_retry_workflow_step_response import ServiceRetryWorkflowStepResponse
@@ -948,6 +989,7 @@ from .service_series_point import ServiceSeriesPoint
 from .service_series_point_labels import ServiceSeriesPointLabels
 from .service_service_account import ServiceServiceAccount
 from .service_service_account_ownership import ServiceServiceAccountOwnership
+from .service_set_install_reconcile_mode_request import ServiceSetInstallReconcileModeRequest
 from .service_setup_response import ServiceSetupResponse
 from .service_setup_response_permissions_policy import ServiceSetupResponsePermissionsPolicy
 from .service_setup_response_trust_policy import ServiceSetupResponseTrustPolicy
@@ -957,6 +999,7 @@ from .service_slack_challenge_response import ServiceSlackChallengeResponse
 from .service_slash_response import ServiceSlashResponse
 from .service_stack_service_account_response import ServiceStackServiceAccountResponse
 from .service_stage_aws_marketplace_package_request import ServiceStageAWSMarketplacePackageRequest
+from .service_start_install_reconcile_request import ServiceStartInstallReconcileRequest
 from .service_sync_secrets_request import ServiceSyncSecretsRequest
 from .service_teardown_install_component_request import ServiceTeardownInstallComponentRequest
 from .service_teardown_install_components_request import ServiceTeardownInstallComponentsRequest
@@ -1063,6 +1106,8 @@ from .state_secrets_state import StateSecretsState
 from .stderr_err_response import StderrErrResponse
 from .sync_install_config_response_202 import SyncInstallConfigResponse202
 from .syncstatus_install_resource_sync_status_changed_output import SyncstatusInstallResourceSyncStatusChangedOutput
+from .syncstatus_reconcile_change_summary import SyncstatusReconcileChangeSummary
+from .syncstatus_reconcile_change_summary_source_counts import SyncstatusReconcileChangeSummarySourceCounts
 from .trigger_install_config_sync_response_202 import TriggerInstallConfigSyncResponse202
 from .types_string_bool_map import TypesStringBoolMap
 from .validate_token_response_200 import ValidateTokenResponse200
@@ -1092,6 +1137,7 @@ __all__ = (
     "AppAppAWSIAMRoleEKSAccessPolicy",
     "AppAppAWSMarketplaceChangeSet",
     "AppAppAWSMarketplaceConfig",
+    "AppAppAWSMarketplaceConfigStackInputDefaults",
     "AppAppAWSMarketplaceListing",
     "AppAppAWSMarketplaceRunnerImage",
     "AppAppAWSMarketplaceTemplateRevision",
@@ -1160,6 +1206,7 @@ __all__ = (
     "AppAWSStackOutputsCustomRoleArns",
     "AppAWSStackOutputsInstallInputs",
     "AppAWSStackOutputsNamedPolicyArns",
+    "AppAWSStackOutputsWorkloadBoundaryArns",
     "AppAzureAccount",
     "AppAzureACRImageConfig",
     "AppAzureStackOutputs",
@@ -1337,6 +1384,10 @@ __all__ = (
     "AppQueueEmitterMode",
     "AppQueueMetadata",
     "AppQueueSignal",
+    "AppReconcileEvidence",
+    "AppReconcileResourceDrift",
+    "AppReconcileResourceDriftOutputDeployIds",
+    "AppReconcileSource",
     "AppRole",
     "AppRoleBinding",
     "AppRoleDefinition",
@@ -1464,6 +1515,7 @@ __all__ = (
     "ConfigAWSMarketplaceListingConfig",
     "ConfigAWSMarketplaceListingPricing",
     "ConfigAWSMarketplaceListingPricingDimension",
+    "ConfigAWSMarketplaceWorkloadBoundary",
     "ConfigCustomNestedStack",
     "ConfigCustomNestedStackParameters",
     "ConfigCustomNestedStackStatus",
@@ -1667,9 +1719,16 @@ __all__ = (
     "ServiceAWSMarketplaceDrift",
     "ServiceAWSMarketplaceEnrollment",
     "ServiceAWSMarketplaceEnrollmentStatus",
+    "ServiceAWSMarketplaceImageTarget",
+    "ServiceAWSMarketplaceInput",
     "ServiceAWSMarketplaceInstallTemplate",
+    "ServiceAWSMarketplaceLaunch",
+    "ServiceAWSMarketplaceLaunchStatus",
+    "ServiceAWSMarketplaceLaunchStep",
+    "ServiceAWSMarketplaceLaunchStepStatus",
     "ServiceAWSMarketplaceListing",
     "ServiceAWSMarketplaceListingPackage",
+    "ServiceAWSMarketplaceRegion",
     "ServiceAWSMarketplaceRunnerImageRecorded",
     "ServiceAWSMarketplaceRunnerImageTarget",
     "ServiceAWSMarketplaceStagedPackage",
@@ -1679,6 +1738,7 @@ __all__ = (
     "ServiceBuildAllComponentsRequest",
     "ServiceBuildAppConfigRequest",
     "ServiceBundleResponse",
+    "ServiceCancelInstallReconcileCycleRequest",
     "ServiceCancelRunnerJobRequest",
     "ServiceCancelWorkflowError",
     "ServiceCancelWorkflowsRequest",
@@ -1885,6 +1945,19 @@ __all__ = (
     "ServiceInstallPhoneHomeDeprovisionRequest",
     "ServiceInstallPhoneHomeDeprovisionResponse",
     "ServiceInstallPhoneHomeRequest",
+    "ServiceInstallReconcile",
+    "ServiceInstallReconcileConvergence",
+    "ServiceInstallReconcileHook",
+    "ServiceInstallReconcilePhase",
+    "ServiceInstallReconcileResource",
+    "ServiceInstallReconcileResourceChangedInputs",
+    "ServiceInstallReconcileResourceChangedOutputs",
+    "ServiceInstallReconcileRun",
+    "ServiceInstallReconcileRunInputChanges",
+    "ServiceInstallReconcileRunInputChangesAdditionalProperty",
+    "ServiceInstallReconcileRunOutputChanges",
+    "ServiceInstallReconcileRunOutputChangesAdditionalProperty",
+    "ServiceInstallReconcileWorkflowRef",
     "ServiceInstallResourceChange",
     "ServiceInstallResourceDrift",
     "ServiceInstallResourceSyncStatus",
@@ -1911,6 +1984,8 @@ __all__ = (
     "ServiceKubernetesSyncTarget",
     "ServiceKustomizeConfigRequest",
     "ServiceLatestRunnerHeartBeats",
+    "ServiceLaunchAWSMarketplaceSubscriptionRequest",
+    "ServiceLaunchAWSMarketplaceSubscriptionRequestInputs",
     "ServiceListChannelsResponse",
     "ServiceLogStreamSpan",
     "ServiceLogStreamSpanAttributes",
@@ -1937,6 +2012,9 @@ __all__ = (
     "ServicePutInstallComponentHealthCheckRequest",
     "ServicePutInstallComponentHealthCheckRequestDetails",
     "ServiceReadme",
+    "ServiceReconcileAttempt",
+    "ServiceReconcileCycleResponse",
+    "ServiceReconcileHistory",
     "ServiceRecoverInstallComponentHelmReleaseRequest",
     "ServiceRefreshInstallHealthClusterAccessRequest",
     "ServiceRefreshInstallHealthClusterAccessResponse",
@@ -1952,6 +2030,8 @@ __all__ = (
     "ServiceResolveInstallDriftRequest",
     "ServiceRespondInstallCreationApprovalRequest",
     "ServiceRespondInstallCreationApprovalRequestResponseType",
+    "ServiceRestartInstallReconcileCycleRequest",
+    "ServiceRetryInstallReconcileCycleRequest",
     "ServiceRetryWorkflowRequest",
     "ServiceRetryWorkflowResponse",
     "ServiceRetryWorkflowStepResponse",
@@ -1962,6 +2042,7 @@ __all__ = (
     "ServiceSeriesPointLabels",
     "ServiceServiceAccount",
     "ServiceServiceAccountOwnership",
+    "ServiceSetInstallReconcileModeRequest",
     "ServiceSetupResponse",
     "ServiceSetupResponsePermissionsPolicy",
     "ServiceSetupResponseTrustPolicy",
@@ -1971,6 +2052,7 @@ __all__ = (
     "ServiceSlashResponse",
     "ServiceStackServiceAccountResponse",
     "ServiceStageAWSMarketplacePackageRequest",
+    "ServiceStartInstallReconcileRequest",
     "ServiceSyncSecretsRequest",
     "ServiceTeardownInstallComponentRequest",
     "ServiceTeardownInstallComponentsRequest",
@@ -2073,6 +2155,8 @@ __all__ = (
     "StderrErrResponse",
     "SyncInstallConfigResponse202",
     "SyncstatusInstallResourceSyncStatusChangedOutput",
+    "SyncstatusReconcileChangeSummary",
+    "SyncstatusReconcileChangeSummarySourceCounts",
     "TriggerInstallConfigSyncResponse202",
     "TypesStringBoolMap",
     "ValidateTokenResponse200",

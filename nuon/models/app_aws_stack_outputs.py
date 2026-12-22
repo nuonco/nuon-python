@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from ..models.app_aws_stack_outputs_custom_role_arns import AppAWSStackOutputsCustomRoleArns
     from ..models.app_aws_stack_outputs_install_inputs import AppAWSStackOutputsInstallInputs
     from ..models.app_aws_stack_outputs_named_policy_arns import AppAWSStackOutputsNamedPolicyArns
+    from ..models.app_aws_stack_outputs_workload_boundary_arns import AppAWSStackOutputsWorkloadBoundaryArns
 
 
 T = TypeVar("T", bound="AppAWSStackOutputs")
@@ -39,6 +40,7 @@ class AppAWSStackOutputs:
         runner_subnet (str | Unset):
         vpc_id (str | Unset):
         workload_boundary_arn (str | Unset):
+        workload_boundary_arns (AppAWSStackOutputsWorkloadBoundaryArns | Unset):
     """
 
     account_id: str | Unset = UNSET
@@ -57,6 +59,7 @@ class AppAWSStackOutputs:
     runner_subnet: str | Unset = UNSET
     vpc_id: str | Unset = UNSET
     workload_boundary_arn: str | Unset = UNSET
+    workload_boundary_arns: AppAWSStackOutputsWorkloadBoundaryArns | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -104,6 +107,10 @@ class AppAWSStackOutputs:
 
         workload_boundary_arn = self.workload_boundary_arn
 
+        workload_boundary_arns: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.workload_boundary_arns, Unset):
+            workload_boundary_arns = self.workload_boundary_arns.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -139,6 +146,8 @@ class AppAWSStackOutputs:
             field_dict["vpc_id"] = vpc_id
         if workload_boundary_arn is not UNSET:
             field_dict["workload_boundary_arn"] = workload_boundary_arn
+        if workload_boundary_arns is not UNSET:
+            field_dict["workload_boundary_arns"] = workload_boundary_arns
 
         return field_dict
 
@@ -148,6 +157,7 @@ class AppAWSStackOutputs:
         from ..models.app_aws_stack_outputs_custom_role_arns import AppAWSStackOutputsCustomRoleArns  # noqa: PLC0415
         from ..models.app_aws_stack_outputs_install_inputs import AppAWSStackOutputsInstallInputs  # noqa: PLC0415
         from ..models.app_aws_stack_outputs_named_policy_arns import AppAWSStackOutputsNamedPolicyArns  # noqa: PLC0415
+        from ..models.app_aws_stack_outputs_workload_boundary_arns import AppAWSStackOutputsWorkloadBoundaryArns  # noqa: PLC0415
 
         d = dict(src_dict)
         account_id = d.pop("account_id", UNSET)
@@ -202,6 +212,13 @@ class AppAWSStackOutputs:
 
         workload_boundary_arn = d.pop("workload_boundary_arn", UNSET)
 
+        _workload_boundary_arns = d.pop("workload_boundary_arns", UNSET)
+        workload_boundary_arns: AppAWSStackOutputsWorkloadBoundaryArns | Unset
+        if isinstance(_workload_boundary_arns, Unset):
+            workload_boundary_arns = UNSET
+        else:
+            workload_boundary_arns = AppAWSStackOutputsWorkloadBoundaryArns.from_dict(_workload_boundary_arns)
+
         app_aws_stack_outputs = cls(
             account_id=account_id,
             break_glass_role_arns=break_glass_role_arns,
@@ -219,6 +236,7 @@ class AppAWSStackOutputs:
             runner_subnet=runner_subnet,
             vpc_id=vpc_id,
             workload_boundary_arn=workload_boundary_arn,
+            workload_boundary_arns=workload_boundary_arns,
         )
 
         app_aws_stack_outputs.additional_properties = d

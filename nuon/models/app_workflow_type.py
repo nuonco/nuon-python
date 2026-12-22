@@ -19,6 +19,7 @@ class AppWorkflowType(StrEnum):
     WORKFLOW_TYPE_INPUT_UPDATE = "input_update"
     WORKFLOW_TYPE_MANUAL_DEPLOY = "manual_deploy"
     WORKFLOW_TYPE_PROVISION = "provision"
+    WORKFLOW_TYPE_RECONCILE = "reconcile"
     WORKFLOW_TYPE_RECOVER_HELM_RELEASE = "recover_helm_release"
     WORKFLOW_TYPE_REPROVISION = "reprovision"
     WORKFLOW_TYPE_REPROVISION_SANDBOX = "reprovision_sandbox"

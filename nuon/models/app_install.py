@@ -129,6 +129,7 @@ class AppInstall:
         name (str | Unset):
         phone_home_auth (AppPhoneHomeAuthStatus | Unset):
         queues (list[AppQueue] | Unset):
+        reconcile_mode (str | Unset):
         runner_id (str | Unset):
         runner_status (str | Unset):
         runner_status_description (str | Unset):
@@ -201,6 +202,7 @@ class AppInstall:
     name: str | Unset = UNSET
     phone_home_auth: AppPhoneHomeAuthStatus | Unset = UNSET
     queues: list[AppQueue] | Unset = UNSET
+    reconcile_mode: str | Unset = UNSET
     runner_id: str | Unset = UNSET
     runner_status: str | Unset = UNSET
     runner_status_description: str | Unset = UNSET
@@ -417,6 +419,8 @@ class AppInstall:
                 queues_item = queues_item_data.to_dict()
                 queues.append(queues_item)
 
+        reconcile_mode = self.reconcile_mode
+
         runner_id = self.runner_id
 
         runner_status = self.runner_status
@@ -561,6 +565,8 @@ class AppInstall:
             field_dict["phone_home_auth"] = phone_home_auth
         if queues is not UNSET:
             field_dict["queues"] = queues
+        if reconcile_mode is not UNSET:
+            field_dict["reconcile_mode"] = reconcile_mode
         if runner_id is not UNSET:
             field_dict["runner_id"] = runner_id
         if runner_status is not UNSET:
@@ -916,6 +922,8 @@ class AppInstall:
 
                 queues.append(queues_item)
 
+        reconcile_mode = d.pop("reconcile_mode", UNSET)
+
         runner_id = d.pop("runner_id", UNSET)
 
         runner_status = d.pop("runner_status", UNSET)
@@ -1013,6 +1021,7 @@ class AppInstall:
             name=name,
             phone_home_auth=phone_home_auth,
             queues=queues,
+            reconcile_mode=reconcile_mode,
             runner_id=runner_id,
             runner_status=runner_status,
             runner_status_description=runner_status_description,

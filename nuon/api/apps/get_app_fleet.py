@@ -127,7 +127,7 @@ def sync_detailed(
      Returns the app's installs grouped by app branch and install group, with counts per lane and the
     first installs of each group. Without filters, every app branch and configured install group is
     listed, including ones with no installs. Filters apply to counts and to the returned installs.
-    Rollout compares each install's applied app config against the target run of its branch.
+    Rollout compares each install's applied app config against its desired app config (app_config_id).
 
     Args:
         app_id (str):
@@ -188,7 +188,7 @@ def sync(
      Returns the app's installs grouped by app branch and install group, with counts per lane and the
     first installs of each group. Without filters, every app branch and configured install group is
     listed, including ones with no installs. Filters apply to counts and to the returned installs.
-    Rollout compares each install's applied app config against the target run of its branch.
+    Rollout compares each install's applied app config against its desired app config (app_config_id).
 
     Args:
         app_id (str):
@@ -244,7 +244,7 @@ async def asyncio_detailed(
      Returns the app's installs grouped by app branch and install group, with counts per lane and the
     first installs of each group. Without filters, every app branch and configured install group is
     listed, including ones with no installs. Filters apply to counts and to the returned installs.
-    Rollout compares each install's applied app config against the target run of its branch.
+    Rollout compares each install's applied app config against its desired app config (app_config_id).
 
     Args:
         app_id (str):
@@ -303,7 +303,7 @@ async def asyncio(
      Returns the app's installs grouped by app branch and install group, with counts per lane and the
     first installs of each group. Without filters, every app branch and configured install group is
     listed, including ones with no installs. Filters apply to counts and to the returned installs.
-    Rollout compares each install's applied app config against the target run of its branch.
+    Rollout compares each install's applied app config against its desired app config (app_config_id).
 
     Args:
         app_id (str):

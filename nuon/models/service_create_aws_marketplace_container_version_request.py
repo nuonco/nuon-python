@@ -15,17 +15,23 @@ T = TypeVar("T", bound="ServiceCreateAWSMarketplaceContainerVersionRequest")
 class ServiceCreateAWSMarketplaceContainerVersionRequest:
     """
     Attributes:
+        app_build_ids (list[str] | Unset):
         images (list[str] | Unset):
         release_notes (str | Unset):
         version (str | Unset):
     """
 
+    app_build_ids: list[str] | Unset = UNSET
     images: list[str] | Unset = UNSET
     release_notes: str | Unset = UNSET
     version: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        app_build_ids: list[str] | Unset = UNSET
+        if not isinstance(self.app_build_ids, Unset):
+            app_build_ids = self.app_build_ids
+
         images: list[str] | Unset = UNSET
         if not isinstance(self.images, Unset):
             images = self.images
@@ -37,6 +43,8 @@ class ServiceCreateAWSMarketplaceContainerVersionRequest:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if app_build_ids is not UNSET:
+            field_dict["app_build_ids"] = app_build_ids
         if images is not UNSET:
             field_dict["images"] = images
         if release_notes is not UNSET:
@@ -49,6 +57,8 @@ class ServiceCreateAWSMarketplaceContainerVersionRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        app_build_ids = cast(list[str], d.pop("app_build_ids", UNSET))
+
         images = cast(list[str], d.pop("images", UNSET))
 
         release_notes = d.pop("release_notes", UNSET)
@@ -56,6 +66,7 @@ class ServiceCreateAWSMarketplaceContainerVersionRequest:
         version = d.pop("version", UNSET)
 
         service_create_aws_marketplace_container_version_request = cls(
+            app_build_ids=app_build_ids,
             images=images,
             release_notes=release_notes,
             version=version,

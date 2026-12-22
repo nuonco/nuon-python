@@ -93,16 +93,17 @@ def sync_detailed(
     """install overview
 
      Returns branch tracking, config drift, and per-resource sync status for an install. The desired app
-    branch run is the run that produced the install's selected app_config_id, and the applied app branch
-    run is the run that produced the app config it last applied. runs_behind counts successful runs
-    after the applied app branch run, up to and including the desired app branch run, excluding
-    previews, no-config-change runs, and runs that reproduce the applied configuration. It is omitted
-    when the desired app config has no recorded app branch run. successful_runs includes the newest 50
-    runs behind with their associated commits, ordered by run creation time. commits_behind and
-    pending_commits are deprecated aliases of runs_behind and successful_runs. config_drift compares
-    applied app config IDs for compatibility. resource_sync_status compares resources against the
-    selected app config's builds and relevant inputs, separating changes not applied from state drift
-    detected by scans.
+    branch run (desired_run) is the run that produced the install's selected app_config_id, and the
+    applied app branch run (applied_run) is the run that produced the app config it last applied.
+    runs_behind counts successful runs after the applied app branch run, up to and including the desired
+    app branch run, excluding previews, no-config-change runs, and runs that reproduce the applied
+    configuration. It is omitted when the desired app config has no recorded app branch run.
+    successful_runs includes the newest 50 runs behind with their associated commits, ordered by run
+    creation time. applied_commit, selected_commit, expected_commit, commits_behind, and pending_commits
+    are deprecated aliases of applied_run, desired_run, desired_run, runs_behind, and successful_runs.
+    config_drift compares applied app config IDs for compatibility. resource_sync_status compares
+    resources against the selected app config's builds and relevant inputs, separating changes not
+    applied from state drift detected by scans.
 
     Args:
         install_id (str):
@@ -137,16 +138,17 @@ def sync(
     """install overview
 
      Returns branch tracking, config drift, and per-resource sync status for an install. The desired app
-    branch run is the run that produced the install's selected app_config_id, and the applied app branch
-    run is the run that produced the app config it last applied. runs_behind counts successful runs
-    after the applied app branch run, up to and including the desired app branch run, excluding
-    previews, no-config-change runs, and runs that reproduce the applied configuration. It is omitted
-    when the desired app config has no recorded app branch run. successful_runs includes the newest 50
-    runs behind with their associated commits, ordered by run creation time. commits_behind and
-    pending_commits are deprecated aliases of runs_behind and successful_runs. config_drift compares
-    applied app config IDs for compatibility. resource_sync_status compares resources against the
-    selected app config's builds and relevant inputs, separating changes not applied from state drift
-    detected by scans.
+    branch run (desired_run) is the run that produced the install's selected app_config_id, and the
+    applied app branch run (applied_run) is the run that produced the app config it last applied.
+    runs_behind counts successful runs after the applied app branch run, up to and including the desired
+    app branch run, excluding previews, no-config-change runs, and runs that reproduce the applied
+    configuration. It is omitted when the desired app config has no recorded app branch run.
+    successful_runs includes the newest 50 runs behind with their associated commits, ordered by run
+    creation time. applied_commit, selected_commit, expected_commit, commits_behind, and pending_commits
+    are deprecated aliases of applied_run, desired_run, desired_run, runs_behind, and successful_runs.
+    config_drift compares applied app config IDs for compatibility. resource_sync_status compares
+    resources against the selected app config's builds and relevant inputs, separating changes not
+    applied from state drift detected by scans.
 
     Args:
         install_id (str):
@@ -176,16 +178,17 @@ async def asyncio_detailed(
     """install overview
 
      Returns branch tracking, config drift, and per-resource sync status for an install. The desired app
-    branch run is the run that produced the install's selected app_config_id, and the applied app branch
-    run is the run that produced the app config it last applied. runs_behind counts successful runs
-    after the applied app branch run, up to and including the desired app branch run, excluding
-    previews, no-config-change runs, and runs that reproduce the applied configuration. It is omitted
-    when the desired app config has no recorded app branch run. successful_runs includes the newest 50
-    runs behind with their associated commits, ordered by run creation time. commits_behind and
-    pending_commits are deprecated aliases of runs_behind and successful_runs. config_drift compares
-    applied app config IDs for compatibility. resource_sync_status compares resources against the
-    selected app config's builds and relevant inputs, separating changes not applied from state drift
-    detected by scans.
+    branch run (desired_run) is the run that produced the install's selected app_config_id, and the
+    applied app branch run (applied_run) is the run that produced the app config it last applied.
+    runs_behind counts successful runs after the applied app branch run, up to and including the desired
+    app branch run, excluding previews, no-config-change runs, and runs that reproduce the applied
+    configuration. It is omitted when the desired app config has no recorded app branch run.
+    successful_runs includes the newest 50 runs behind with their associated commits, ordered by run
+    creation time. applied_commit, selected_commit, expected_commit, commits_behind, and pending_commits
+    are deprecated aliases of applied_run, desired_run, desired_run, runs_behind, and successful_runs.
+    config_drift compares applied app config IDs for compatibility. resource_sync_status compares
+    resources against the selected app config's builds and relevant inputs, separating changes not
+    applied from state drift detected by scans.
 
     Args:
         install_id (str):
@@ -218,16 +221,17 @@ async def asyncio(
     """install overview
 
      Returns branch tracking, config drift, and per-resource sync status for an install. The desired app
-    branch run is the run that produced the install's selected app_config_id, and the applied app branch
-    run is the run that produced the app config it last applied. runs_behind counts successful runs
-    after the applied app branch run, up to and including the desired app branch run, excluding
-    previews, no-config-change runs, and runs that reproduce the applied configuration. It is omitted
-    when the desired app config has no recorded app branch run. successful_runs includes the newest 50
-    runs behind with their associated commits, ordered by run creation time. commits_behind and
-    pending_commits are deprecated aliases of runs_behind and successful_runs. config_drift compares
-    applied app config IDs for compatibility. resource_sync_status compares resources against the
-    selected app config's builds and relevant inputs, separating changes not applied from state drift
-    detected by scans.
+    branch run (desired_run) is the run that produced the install's selected app_config_id, and the
+    applied app branch run (applied_run) is the run that produced the app config it last applied.
+    runs_behind counts successful runs after the applied app branch run, up to and including the desired
+    app branch run, excluding previews, no-config-change runs, and runs that reproduce the applied
+    configuration. It is omitted when the desired app config has no recorded app branch run.
+    successful_runs includes the newest 50 runs behind with their associated commits, ordered by run
+    creation time. applied_commit, selected_commit, expected_commit, commits_behind, and pending_commits
+    are deprecated aliases of applied_run, desired_run, desired_run, runs_behind, and successful_runs.
+    config_drift compares applied app config IDs for compatibility. resource_sync_status compares
+    resources against the selected app config's builds and relevant inputs, separating changes not
+    applied from state drift detected by scans.
 
     Args:
         install_id (str):
