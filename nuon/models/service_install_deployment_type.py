@@ -8,6 +8,7 @@ class ServiceInstallDeploymentType(StrEnum):
     INSTALL_DEPLOYMENT_TYPE_IMAGE_UPDATE = "image_update"
     INSTALL_DEPLOYMENT_TYPE_INSTALL_CONFIG_UPDATE = "install_config_update"
     INSTALL_DEPLOYMENT_TYPE_PROVISION = "provision"
+    INSTALL_DEPLOYMENT_TYPE_RECONCILE = "reconcile"
     INSTALL_DEPLOYMENT_TYPE_REPROVISION = "reprovision"
     INSTALL_DEPLOYMENT_TYPE_SANDBOX_DEPROVISION = "sandbox_deprovision"
     INSTALL_DEPLOYMENT_TYPE_SANDBOX_REPROVISION = "sandbox_reprovision"

@@ -19,6 +19,7 @@ class GetAvailableRolesWorkflowType(StrEnum):
     INPUT_UPDATE = "input_update"
     MANUAL_DEPLOY = "manual_deploy"
     PROVISION = "provision"
+    RECONCILE = "reconcile"
     RECOVER_HELM_RELEASE = "recover_helm_release"
     REPROVISION = "reprovision"
     REPROVISION_SANDBOX = "reprovision_sandbox"

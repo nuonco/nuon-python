@@ -20,8 +20,10 @@ class ServiceInstallBranchTracking:
     """
     Attributes:
         applied_commit (ServiceInstallOverviewCommit | Unset):
+        applied_run (ServiceInstallOverviewCommit | Unset):
         branch_id (str | Unset):
         commits_behind (int | None | Unset):
+        desired_run (ServiceInstallOverviewCommit | Unset):
         directory (str | Unset):
         expected_commit (ServiceInstallOverviewCommit | Unset):
         git_branch (str | Unset):
@@ -35,8 +37,10 @@ class ServiceInstallBranchTracking:
     """
 
     applied_commit: ServiceInstallOverviewCommit | Unset = UNSET
+    applied_run: ServiceInstallOverviewCommit | Unset = UNSET
     branch_id: str | Unset = UNSET
     commits_behind: int | None | Unset = UNSET
+    desired_run: ServiceInstallOverviewCommit | Unset = UNSET
     directory: str | Unset = UNSET
     expected_commit: ServiceInstallOverviewCommit | Unset = UNSET
     git_branch: str | Unset = UNSET
@@ -54,6 +58,10 @@ class ServiceInstallBranchTracking:
         if not isinstance(self.applied_commit, Unset):
             applied_commit = self.applied_commit.to_dict()
 
+        applied_run: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.applied_run, Unset):
+            applied_run = self.applied_run.to_dict()
+
         branch_id = self.branch_id
 
         commits_behind: int | None | Unset
@@ -61,6 +69,10 @@ class ServiceInstallBranchTracking:
             commits_behind = UNSET
         else:
             commits_behind = self.commits_behind
+
+        desired_run: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.desired_run, Unset):
+            desired_run = self.desired_run.to_dict()
 
         directory = self.directory
 
@@ -105,10 +117,14 @@ class ServiceInstallBranchTracking:
         field_dict.update({})
         if applied_commit is not UNSET:
             field_dict["applied_commit"] = applied_commit
+        if applied_run is not UNSET:
+            field_dict["applied_run"] = applied_run
         if branch_id is not UNSET:
             field_dict["branch_id"] = branch_id
         if commits_behind is not UNSET:
             field_dict["commits_behind"] = commits_behind
+        if desired_run is not UNSET:
+            field_dict["desired_run"] = desired_run
         if directory is not UNSET:
             field_dict["directory"] = directory
         if expected_commit is not UNSET:
@@ -144,6 +160,13 @@ class ServiceInstallBranchTracking:
         else:
             applied_commit = ServiceInstallOverviewCommit.from_dict(_applied_commit)
 
+        _applied_run = d.pop("applied_run", UNSET)
+        applied_run: ServiceInstallOverviewCommit | Unset
+        if isinstance(_applied_run, Unset):
+            applied_run = UNSET
+        else:
+            applied_run = ServiceInstallOverviewCommit.from_dict(_applied_run)
+
         branch_id = d.pop("branch_id", UNSET)
 
         def _parse_commits_behind(data: object) -> int | None | Unset:
@@ -154,6 +177,13 @@ class ServiceInstallBranchTracking:
             return cast(int | None | Unset, data)
 
         commits_behind = _parse_commits_behind(d.pop("commits_behind", UNSET))
+
+        _desired_run = d.pop("desired_run", UNSET)
+        desired_run: ServiceInstallOverviewCommit | Unset
+        if isinstance(_desired_run, Unset):
+            desired_run = UNSET
+        else:
+            desired_run = ServiceInstallOverviewCommit.from_dict(_desired_run)
 
         directory = d.pop("directory", UNSET)
 
@@ -208,8 +238,10 @@ class ServiceInstallBranchTracking:
 
         service_install_branch_tracking = cls(
             applied_commit=applied_commit,
+            applied_run=applied_run,
             branch_id=branch_id,
             commits_behind=commits_behind,
+            desired_run=desired_run,
             directory=directory,
             expected_commit=expected_commit,
             git_branch=git_branch,

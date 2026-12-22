@@ -94,7 +94,8 @@ def sync_detailed(
 
      Verifies an AWS Marketplace registration token and agreement with the app's seller connection,
     creates the install for the agreement on first call, and shares its launch values with AWS
-    Marketplace. Call it again with the same agreement until status is ready.
+    Marketplace. To create the install, send one of the returned regions and only the returned inputs.
+    Call it again with the same agreement until status is ready.
 
     Args:
         app_id (str):
@@ -130,7 +131,8 @@ def sync(
 
      Verifies an AWS Marketplace registration token and agreement with the app's seller connection,
     creates the install for the agreement on first call, and shares its launch values with AWS
-    Marketplace. Call it again with the same agreement until status is ready.
+    Marketplace. To create the install, send one of the returned regions and only the returned inputs.
+    Call it again with the same agreement until status is ready.
 
     Args:
         app_id (str):
@@ -161,7 +163,8 @@ async def asyncio_detailed(
 
      Verifies an AWS Marketplace registration token and agreement with the app's seller connection,
     creates the install for the agreement on first call, and shares its launch values with AWS
-    Marketplace. Call it again with the same agreement until status is ready.
+    Marketplace. To create the install, send one of the returned regions and only the returned inputs.
+    Call it again with the same agreement until status is ready.
 
     Args:
         app_id (str):
@@ -195,7 +198,8 @@ async def asyncio(
 
      Verifies an AWS Marketplace registration token and agreement with the app's seller connection,
     creates the install for the agreement on first call, and shares its launch values with AWS
-    Marketplace. Call it again with the same agreement until status is ready.
+    Marketplace. To create the install, send one of the returned regions and only the returned inputs.
+    Call it again with the same agreement until status is ready.
 
     Args:
         app_id (str):

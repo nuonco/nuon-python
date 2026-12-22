@@ -11,6 +11,7 @@ from ..models.service_install_resource_sync_status_resource_kind import ServiceI
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.service_install_overview_commit import ServiceInstallOverviewCommit
     from ..models.service_install_resource_sync_status_attempt import ServiceInstallResourceSyncStatusAttempt
     from ..models.service_install_resource_sync_status_explanation import ServiceInstallResourceSyncStatusExplanation
     from ..models.service_install_resource_sync_status_open_deployment import (
@@ -56,6 +57,7 @@ class ServiceInstallResourceSyncStatusResource:
         newer_branch_runs (int | None | Unset):
         open_deployment (ServiceInstallResourceSyncStatusOpenDeployment | Unset):
         outputs_state (str | Unset):
+        pending_branch_runs (list[ServiceInstallOverviewCommit] | Unset):
         plan (ServiceInstallResourceSyncStatusPlan | Unset):
         reason (str | Unset):
         stack (ServiceInstallResourceSyncStatusStack | Unset):
@@ -84,6 +86,7 @@ class ServiceInstallResourceSyncStatusResource:
     newer_branch_runs: int | None | Unset = UNSET
     open_deployment: ServiceInstallResourceSyncStatusOpenDeployment | Unset = UNSET
     outputs_state: str | Unset = UNSET
+    pending_branch_runs: list[ServiceInstallOverviewCommit] | Unset = UNSET
     plan: ServiceInstallResourceSyncStatusPlan | Unset = UNSET
     reason: str | Unset = UNSET
     stack: ServiceInstallResourceSyncStatusStack | Unset = UNSET
@@ -157,6 +160,13 @@ class ServiceInstallResourceSyncStatusResource:
 
         outputs_state = self.outputs_state
 
+        pending_branch_runs: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.pending_branch_runs, Unset):
+            pending_branch_runs = []
+            for pending_branch_runs_item_data in self.pending_branch_runs:
+                pending_branch_runs_item = pending_branch_runs_item_data.to_dict()
+                pending_branch_runs.append(pending_branch_runs_item)
+
         plan: dict[str, Any] | Unset = UNSET
         if not isinstance(self.plan, Unset):
             plan = self.plan.to_dict()
@@ -216,6 +226,8 @@ class ServiceInstallResourceSyncStatusResource:
             field_dict["open_deployment"] = open_deployment
         if outputs_state is not UNSET:
             field_dict["outputs_state"] = outputs_state
+        if pending_branch_runs is not UNSET:
+            field_dict["pending_branch_runs"] = pending_branch_runs
         if plan is not UNSET:
             field_dict["plan"] = plan
         if reason is not UNSET:
@@ -229,6 +241,7 @@ class ServiceInstallResourceSyncStatusResource:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.service_install_overview_commit import ServiceInstallOverviewCommit  # noqa: PLC0415
         from ..models.service_install_resource_sync_status_attempt import ServiceInstallResourceSyncStatusAttempt  # noqa: PLC0415
         from ..models.service_install_resource_sync_status_explanation import (
             ServiceInstallResourceSyncStatusExplanation,  # noqa: PLC0415
@@ -338,6 +351,15 @@ class ServiceInstallResourceSyncStatusResource:
 
         outputs_state = d.pop("outputs_state", UNSET)
 
+        _pending_branch_runs = d.pop("pending_branch_runs", UNSET)
+        pending_branch_runs: list[ServiceInstallOverviewCommit] | Unset = UNSET
+        if _pending_branch_runs is not UNSET:
+            pending_branch_runs = []
+            for pending_branch_runs_item_data in _pending_branch_runs:
+                pending_branch_runs_item = ServiceInstallOverviewCommit.from_dict(pending_branch_runs_item_data)
+
+                pending_branch_runs.append(pending_branch_runs_item)
+
         _plan = d.pop("plan", UNSET)
         plan: ServiceInstallResourceSyncStatusPlan | Unset
         if isinstance(_plan, Unset):
@@ -379,6 +401,7 @@ class ServiceInstallResourceSyncStatusResource:
             newer_branch_runs=newer_branch_runs,
             open_deployment=open_deployment,
             outputs_state=outputs_state,
+            pending_branch_runs=pending_branch_runs,
             plan=plan,
             reason=reason,
             stack=stack,
