@@ -6,6 +6,7 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.service_aws_marketplace_image_target_kind import ServiceAWSMarketplaceImageTargetKind
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ServiceAWSMarketplaceImageTarget")
@@ -17,11 +18,15 @@ class ServiceAWSMarketplaceImageTarget:
     Attributes:
         build_id (str | Unset):
         destination (str | Unset):
+        digest (str | Unset):
+        kind (ServiceAWSMarketplaceImageTargetKind | Unset):
         source (str | Unset):
     """
 
     build_id: str | Unset = UNSET
     destination: str | Unset = UNSET
+    digest: str | Unset = UNSET
+    kind: ServiceAWSMarketplaceImageTargetKind | Unset = UNSET
     source: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -29,6 +34,12 @@ class ServiceAWSMarketplaceImageTarget:
         build_id = self.build_id
 
         destination = self.destination
+
+        digest = self.digest
+
+        kind: str | Unset = UNSET
+        if not isinstance(self.kind, Unset):
+            kind = self.kind.value
 
         source = self.source
 
@@ -39,6 +50,10 @@ class ServiceAWSMarketplaceImageTarget:
             field_dict["build_id"] = build_id
         if destination is not UNSET:
             field_dict["destination"] = destination
+        if digest is not UNSET:
+            field_dict["digest"] = digest
+        if kind is not UNSET:
+            field_dict["kind"] = kind
         if source is not UNSET:
             field_dict["source"] = source
 
@@ -51,11 +66,22 @@ class ServiceAWSMarketplaceImageTarget:
 
         destination = d.pop("destination", UNSET)
 
+        digest = d.pop("digest", UNSET)
+
+        _kind = d.pop("kind", UNSET)
+        kind: ServiceAWSMarketplaceImageTargetKind | Unset
+        if isinstance(_kind, Unset):
+            kind = UNSET
+        else:
+            kind = ServiceAWSMarketplaceImageTargetKind(_kind)
+
         source = d.pop("source", UNSET)
 
         service_aws_marketplace_image_target = cls(
             build_id=build_id,
             destination=destination,
+            digest=digest,
+            kind=kind,
             source=source,
         )
 

@@ -28,6 +28,8 @@ class ServiceAWSMarketplaceLaunch:
         install_id (str | Unset):
         product_id (str | Unset):
         region (str | Unset):
+        stack_name (str | Unset): StackName and StackURL are the stack the buyer should delete while status is ended.
+        stack_url (str | Unset):
         status (ServiceAWSMarketplaceLaunchStatus | Unset):
         steps (list[ServiceAWSMarketplaceLaunchStep] | Unset):
     """
@@ -39,6 +41,8 @@ class ServiceAWSMarketplaceLaunch:
     install_id: str | Unset = UNSET
     product_id: str | Unset = UNSET
     region: str | Unset = UNSET
+    stack_name: str | Unset = UNSET
+    stack_url: str | Unset = UNSET
     status: ServiceAWSMarketplaceLaunchStatus | Unset = UNSET
     steps: list[ServiceAWSMarketplaceLaunchStep] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -62,6 +66,10 @@ class ServiceAWSMarketplaceLaunch:
         product_id = self.product_id
 
         region = self.region
+
+        stack_name = self.stack_name
+
+        stack_url = self.stack_url
 
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
@@ -91,6 +99,10 @@ class ServiceAWSMarketplaceLaunch:
             field_dict["product_id"] = product_id
         if region is not UNSET:
             field_dict["region"] = region
+        if stack_name is not UNSET:
+            field_dict["stack_name"] = stack_name
+        if stack_url is not UNSET:
+            field_dict["stack_url"] = stack_url
         if status is not UNSET:
             field_dict["status"] = status
         if steps is not UNSET:
@@ -125,6 +137,10 @@ class ServiceAWSMarketplaceLaunch:
 
         region = d.pop("region", UNSET)
 
+        stack_name = d.pop("stack_name", UNSET)
+
+        stack_url = d.pop("stack_url", UNSET)
+
         _status = d.pop("status", UNSET)
         status: ServiceAWSMarketplaceLaunchStatus | Unset
         if isinstance(_status, Unset):
@@ -149,6 +165,8 @@ class ServiceAWSMarketplaceLaunch:
             install_id=install_id,
             product_id=product_id,
             region=region,
+            stack_name=stack_name,
+            stack_url=stack_url,
             status=status,
             steps=steps,
         )

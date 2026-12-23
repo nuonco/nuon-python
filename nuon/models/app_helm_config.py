@@ -21,6 +21,7 @@ class AppHelmConfig:
     """
     Attributes:
         chart_name (str | Unset):
+        create_namespace (bool | None | Unset):
         helm_repo_config (AppHelmRepoConfig | Unset):
         namespace (str | Unset):
         skip_crds (bool | Unset):
@@ -31,6 +32,7 @@ class AppHelmConfig:
     """
 
     chart_name: str | Unset = UNSET
+    create_namespace: bool | None | Unset = UNSET
     helm_repo_config: AppHelmRepoConfig | Unset = UNSET
     namespace: str | Unset = UNSET
     skip_crds: bool | Unset = UNSET
@@ -42,6 +44,12 @@ class AppHelmConfig:
 
     def to_dict(self) -> dict[str, Any]:
         chart_name = self.chart_name
+
+        create_namespace: bool | None | Unset
+        if isinstance(self.create_namespace, Unset):
+            create_namespace = UNSET
+        else:
+            create_namespace = self.create_namespace
 
         helm_repo_config: dict[str, Any] | Unset = UNSET
         if not isinstance(self.helm_repo_config, Unset):
@@ -68,6 +76,8 @@ class AppHelmConfig:
         field_dict.update({})
         if chart_name is not UNSET:
             field_dict["chart_name"] = chart_name
+        if create_namespace is not UNSET:
+            field_dict["create_namespace"] = create_namespace
         if helm_repo_config is not UNSET:
             field_dict["helm_repo_config"] = helm_repo_config
         if namespace is not UNSET:
@@ -92,6 +102,15 @@ class AppHelmConfig:
 
         d = dict(src_dict)
         chart_name = d.pop("chart_name", UNSET)
+
+        def _parse_create_namespace(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        create_namespace = _parse_create_namespace(d.pop("create_namespace", UNSET))
 
         _helm_repo_config = d.pop("helm_repo_config", UNSET)
         helm_repo_config: AppHelmRepoConfig | Unset
@@ -119,6 +138,7 @@ class AppHelmConfig:
 
         app_helm_config = cls(
             chart_name=chart_name,
+            create_namespace=create_namespace,
             helm_repo_config=helm_repo_config,
             namespace=namespace,
             skip_crds=skip_crds,

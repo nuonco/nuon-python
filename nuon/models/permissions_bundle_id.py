@@ -6,6 +6,7 @@ class PermissionsBundleID(StrEnum):
     APP_DEFINITION_READ = "app_definition:read"
     APP_DEFINITION_WRITE = "app_definition:write"
     APP_EDITOR = "app:editor"
+    APP_MARKETPLACE_SIGNUP = "app:marketplace_signup"
     APP_READ = "app:read"
     COLLECTOR_PROTOCOL = "collector:protocol"
     INSTALL_ADMIN = "install:admin"

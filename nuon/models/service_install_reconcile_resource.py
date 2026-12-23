@@ -45,11 +45,14 @@ class ServiceInstallReconcileResource:
         changed_outputs (ServiceInstallReconcileResourceChangedOutputs | Unset):
         component_id (str | Unset):
         component_type (str | Unset):
+        dependent_ids (list[str] | Unset):
         drift_causes (list[str] | Unset):
         expected_build_id (str | Unset):
         expected_config_id (str | Unset):
         explanation (ServiceInstallResourceSyncStatusExplanation | Unset):
         failure_count (int | Unset):
+        frozen_by (list[str] | Unset):
+        frozen_upstreams (list[str] | Unset):
         hooks (list[ServiceInstallReconcileHook] | Unset):
         id (str | Unset):
         inputs_state (str | Unset):
@@ -84,11 +87,14 @@ class ServiceInstallReconcileResource:
     changed_outputs: ServiceInstallReconcileResourceChangedOutputs | Unset = UNSET
     component_id: str | Unset = UNSET
     component_type: str | Unset = UNSET
+    dependent_ids: list[str] | Unset = UNSET
     drift_causes: list[str] | Unset = UNSET
     expected_build_id: str | Unset = UNSET
     expected_config_id: str | Unset = UNSET
     explanation: ServiceInstallResourceSyncStatusExplanation | Unset = UNSET
     failure_count: int | Unset = UNSET
+    frozen_by: list[str] | Unset = UNSET
+    frozen_upstreams: list[str] | Unset = UNSET
     hooks: list[ServiceInstallReconcileHook] | Unset = UNSET
     id: str | Unset = UNSET
     inputs_state: str | Unset = UNSET
@@ -142,6 +148,10 @@ class ServiceInstallReconcileResource:
 
         component_type = self.component_type
 
+        dependent_ids: list[str] | Unset = UNSET
+        if not isinstance(self.dependent_ids, Unset):
+            dependent_ids = self.dependent_ids
+
         drift_causes: list[str] | Unset = UNSET
         if not isinstance(self.drift_causes, Unset):
             drift_causes = self.drift_causes
@@ -155,6 +165,14 @@ class ServiceInstallReconcileResource:
             explanation = self.explanation.to_dict()
 
         failure_count = self.failure_count
+
+        frozen_by: list[str] | Unset = UNSET
+        if not isinstance(self.frozen_by, Unset):
+            frozen_by = self.frozen_by
+
+        frozen_upstreams: list[str] | Unset = UNSET
+        if not isinstance(self.frozen_upstreams, Unset):
+            frozen_upstreams = self.frozen_upstreams
 
         hooks: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.hooks, Unset):
@@ -249,6 +267,8 @@ class ServiceInstallReconcileResource:
             field_dict["component_id"] = component_id
         if component_type is not UNSET:
             field_dict["component_type"] = component_type
+        if dependent_ids is not UNSET:
+            field_dict["dependent_ids"] = dependent_ids
         if drift_causes is not UNSET:
             field_dict["drift_causes"] = drift_causes
         if expected_build_id is not UNSET:
@@ -259,6 +279,10 @@ class ServiceInstallReconcileResource:
             field_dict["explanation"] = explanation
         if failure_count is not UNSET:
             field_dict["failure_count"] = failure_count
+        if frozen_by is not UNSET:
+            field_dict["frozen_by"] = frozen_by
+        if frozen_upstreams is not UNSET:
+            field_dict["frozen_upstreams"] = frozen_upstreams
         if hooks is not UNSET:
             field_dict["hooks"] = hooks
         if id is not UNSET:
@@ -368,6 +392,8 @@ class ServiceInstallReconcileResource:
 
         component_type = d.pop("component_type", UNSET)
 
+        dependent_ids = cast(list[str], d.pop("dependent_ids", UNSET))
+
         drift_causes = cast(list[str], d.pop("drift_causes", UNSET))
 
         expected_build_id = d.pop("expected_build_id", UNSET)
@@ -382,6 +408,10 @@ class ServiceInstallReconcileResource:
             explanation = ServiceInstallResourceSyncStatusExplanation.from_dict(_explanation)
 
         failure_count = d.pop("failure_count", UNSET)
+
+        frozen_by = cast(list[str], d.pop("frozen_by", UNSET))
+
+        frozen_upstreams = cast(list[str], d.pop("frozen_upstreams", UNSET))
 
         _hooks = d.pop("hooks", UNSET)
         hooks: list[ServiceInstallReconcileHook] | Unset = UNSET
@@ -489,11 +519,14 @@ class ServiceInstallReconcileResource:
             changed_outputs=changed_outputs,
             component_id=component_id,
             component_type=component_type,
+            dependent_ids=dependent_ids,
             drift_causes=drift_causes,
             expected_build_id=expected_build_id,
             expected_config_id=expected_config_id,
             explanation=explanation,
             failure_count=failure_count,
+            frozen_by=frozen_by,
+            frozen_upstreams=frozen_upstreams,
             hooks=hooks,
             id=id,
             inputs_state=inputs_state,
