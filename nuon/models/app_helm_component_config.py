@@ -25,6 +25,7 @@ class AppHelmComponentConfig:
         chart_name (str | Unset): Helm specific configurations
         component_config_connection_id (str | Unset): parent reference
         connected_github_vcs_config (AppConnectedGithubVCSConfig | Unset):
+        create_namespace (bool | None | Unset):
         created_at (str | Unset):
         created_by_id (str | Unset):
         helm_config_json (AppHelmConfig | Unset):
@@ -42,6 +43,7 @@ class AppHelmComponentConfig:
     chart_name: str | Unset = UNSET
     component_config_connection_id: str | Unset = UNSET
     connected_github_vcs_config: AppConnectedGithubVCSConfig | Unset = UNSET
+    create_namespace: bool | None | Unset = UNSET
     created_at: str | Unset = UNSET
     created_by_id: str | Unset = UNSET
     helm_config_json: AppHelmConfig | Unset = UNSET
@@ -64,6 +66,12 @@ class AppHelmComponentConfig:
         connected_github_vcs_config: dict[str, Any] | Unset = UNSET
         if not isinstance(self.connected_github_vcs_config, Unset):
             connected_github_vcs_config = self.connected_github_vcs_config.to_dict()
+
+        create_namespace: bool | None | Unset
+        if isinstance(self.create_namespace, Unset):
+            create_namespace = UNSET
+        else:
+            create_namespace = self.create_namespace
 
         created_at = self.created_at
 
@@ -106,6 +114,8 @@ class AppHelmComponentConfig:
             field_dict["component_config_connection_id"] = component_config_connection_id
         if connected_github_vcs_config is not UNSET:
             field_dict["connected_github_vcs_config"] = connected_github_vcs_config
+        if create_namespace is not UNSET:
+            field_dict["create_namespace"] = create_namespace
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if created_by_id is not UNSET:
@@ -152,6 +162,15 @@ class AppHelmComponentConfig:
         else:
             connected_github_vcs_config = AppConnectedGithubVCSConfig.from_dict(_connected_github_vcs_config)
 
+        def _parse_create_namespace(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        create_namespace = _parse_create_namespace(d.pop("create_namespace", UNSET))
+
         created_at = d.pop("created_at", UNSET)
 
         created_by_id = d.pop("created_by_id", UNSET)
@@ -195,6 +214,7 @@ class AppHelmComponentConfig:
             chart_name=chart_name,
             component_config_connection_id=component_config_connection_id,
             connected_github_vcs_config=connected_github_vcs_config,
+            create_namespace=create_namespace,
             created_at=created_at,
             created_by_id=created_by_id,
             helm_config_json=helm_config_json,

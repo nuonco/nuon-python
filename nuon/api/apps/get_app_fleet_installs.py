@@ -20,6 +20,9 @@ def _get_kwargs(
     runner_status: str | Unset = UNSET,
     rollout: str | Unset = UNSET,
     component_id: str | Unset = UNSET,
+    resource_type: str | Unset = UNSET,
+    applied_run_id: str | Unset = UNSET,
+    exclude_applied_run_id: str | Unset = UNSET,
     app_branch_id: str | Unset = UNSET,
     app_branch_group: str | Unset = UNSET,
     offset: int | Unset = 0,
@@ -40,6 +43,12 @@ def _get_kwargs(
     params["rollout"] = rollout
 
     params["component_id"] = component_id
+
+    params["resource_type"] = resource_type
+
+    params["applied_run_id"] = applied_run_id
+
+    params["exclude_applied_run_id"] = exclude_applied_run_id
 
     params["app_branch_id"] = app_branch_id
 
@@ -129,6 +138,9 @@ def sync_detailed(
     runner_status: str | Unset = UNSET,
     rollout: str | Unset = UNSET,
     component_id: str | Unset = UNSET,
+    resource_type: str | Unset = UNSET,
+    applied_run_id: str | Unset = UNSET,
+    exclude_applied_run_id: str | Unset = UNSET,
     app_branch_id: str | Unset = UNSET,
     app_branch_group: str | Unset = UNSET,
     offset: int | Unset = 0,
@@ -149,6 +161,9 @@ def sync_detailed(
         runner_status (str | Unset):
         rollout (str | Unset):
         component_id (str | Unset):
+        resource_type (str | Unset):
+        applied_run_id (str | Unset):
+        exclude_applied_run_id (str | Unset):
         app_branch_id (str | Unset):
         app_branch_group (str | Unset):
         offset (int | Unset):  Default: 0.
@@ -171,6 +186,9 @@ def sync_detailed(
         runner_status=runner_status,
         rollout=rollout,
         component_id=component_id,
+        resource_type=resource_type,
+        applied_run_id=applied_run_id,
+        exclude_applied_run_id=exclude_applied_run_id,
         app_branch_id=app_branch_id,
         app_branch_group=app_branch_group,
         offset=offset,
@@ -195,6 +213,9 @@ def sync(
     runner_status: str | Unset = UNSET,
     rollout: str | Unset = UNSET,
     component_id: str | Unset = UNSET,
+    resource_type: str | Unset = UNSET,
+    applied_run_id: str | Unset = UNSET,
+    exclude_applied_run_id: str | Unset = UNSET,
     app_branch_id: str | Unset = UNSET,
     app_branch_group: str | Unset = UNSET,
     offset: int | Unset = 0,
@@ -215,6 +236,9 @@ def sync(
         runner_status (str | Unset):
         rollout (str | Unset):
         component_id (str | Unset):
+        resource_type (str | Unset):
+        applied_run_id (str | Unset):
+        exclude_applied_run_id (str | Unset):
         app_branch_id (str | Unset):
         app_branch_group (str | Unset):
         offset (int | Unset):  Default: 0.
@@ -238,6 +262,9 @@ def sync(
         runner_status=runner_status,
         rollout=rollout,
         component_id=component_id,
+        resource_type=resource_type,
+        applied_run_id=applied_run_id,
+        exclude_applied_run_id=exclude_applied_run_id,
         app_branch_id=app_branch_id,
         app_branch_group=app_branch_group,
         offset=offset,
@@ -256,6 +283,9 @@ async def asyncio_detailed(
     runner_status: str | Unset = UNSET,
     rollout: str | Unset = UNSET,
     component_id: str | Unset = UNSET,
+    resource_type: str | Unset = UNSET,
+    applied_run_id: str | Unset = UNSET,
+    exclude_applied_run_id: str | Unset = UNSET,
     app_branch_id: str | Unset = UNSET,
     app_branch_group: str | Unset = UNSET,
     offset: int | Unset = 0,
@@ -276,6 +306,9 @@ async def asyncio_detailed(
         runner_status (str | Unset):
         rollout (str | Unset):
         component_id (str | Unset):
+        resource_type (str | Unset):
+        applied_run_id (str | Unset):
+        exclude_applied_run_id (str | Unset):
         app_branch_id (str | Unset):
         app_branch_group (str | Unset):
         offset (int | Unset):  Default: 0.
@@ -298,6 +331,9 @@ async def asyncio_detailed(
         runner_status=runner_status,
         rollout=rollout,
         component_id=component_id,
+        resource_type=resource_type,
+        applied_run_id=applied_run_id,
+        exclude_applied_run_id=exclude_applied_run_id,
         app_branch_id=app_branch_id,
         app_branch_group=app_branch_group,
         offset=offset,
@@ -320,6 +356,9 @@ async def asyncio(
     runner_status: str | Unset = UNSET,
     rollout: str | Unset = UNSET,
     component_id: str | Unset = UNSET,
+    resource_type: str | Unset = UNSET,
+    applied_run_id: str | Unset = UNSET,
+    exclude_applied_run_id: str | Unset = UNSET,
     app_branch_id: str | Unset = UNSET,
     app_branch_group: str | Unset = UNSET,
     offset: int | Unset = 0,
@@ -340,6 +379,9 @@ async def asyncio(
         runner_status (str | Unset):
         rollout (str | Unset):
         component_id (str | Unset):
+        resource_type (str | Unset):
+        applied_run_id (str | Unset):
+        exclude_applied_run_id (str | Unset):
         app_branch_id (str | Unset):
         app_branch_group (str | Unset):
         offset (int | Unset):  Default: 0.
@@ -364,6 +406,9 @@ async def asyncio(
             runner_status=runner_status,
             rollout=rollout,
             component_id=component_id,
+            resource_type=resource_type,
+            applied_run_id=applied_run_id,
+            exclude_applied_run_id=exclude_applied_run_id,
             app_branch_id=app_branch_id,
             app_branch_group=app_branch_group,
             offset=offset,

@@ -188,6 +188,8 @@ from .app_install_label_templates import AppInstallLabelTemplates
 from .app_install_lifecycle_phase import AppInstallLifecyclePhase
 from .app_install_links import AppInstallLinks
 from .app_install_metadata import AppInstallMetadata
+from .app_install_reconcile_freeze import AppInstallReconcileFreeze
+from .app_install_reconcile_freeze_scope import AppInstallReconcileFreezeScope
 from .app_install_role_selection_record import AppInstallRoleSelectionRecord
 from .app_install_role_usage import AppInstallRoleUsage
 from .app_install_roles import AppInstallRoles
@@ -270,6 +272,9 @@ from .app_queue_emitter_mode import AppQueueEmitterMode
 from .app_queue_metadata import AppQueueMetadata
 from .app_queue_signal import AppQueueSignal
 from .app_reconcile_evidence import AppReconcileEvidence
+from .app_reconcile_freeze_exclusion import AppReconcileFreezeExclusion
+from .app_reconcile_freeze_exclusion_resources import AppReconcileFreezeExclusionResources
+from .app_reconcile_freeze_revision import AppReconcileFreezeRevision
 from .app_reconcile_resource_drift import AppReconcileResourceDrift
 from .app_reconcile_resource_drift_output_deploy_ids import AppReconcileResourceDriftOutputDeployIds
 from .app_reconcile_source import AppReconcileSource
@@ -592,6 +597,10 @@ from .service_app_fleet_branch import ServiceAppFleetBranch
 from .service_app_fleet_counts import ServiceAppFleetCounts
 from .service_app_fleet_group import ServiceAppFleetGroup
 from .service_app_fleet_install import ServiceAppFleetInstall
+from .service_app_fleet_resource import ServiceAppFleetResource
+from .service_app_fleet_resource_distribution import ServiceAppFleetResourceDistribution
+from .service_app_fleet_resource_distribution_runs import ServiceAppFleetResourceDistributionRuns
+from .service_app_fleet_resource_run import ServiceAppFleetResourceRun
 from .service_app_fleet_response import ServiceAppFleetResponse
 from .service_app_fleet_summary import ServiceAppFleetSummary
 from .service_app_fleet_target_run import ServiceAppFleetTargetRun
@@ -612,6 +621,8 @@ from .service_auth_me_response import ServiceAuthMeResponse
 from .service_available_role import ServiceAvailableRole
 from .service_available_roles_response import ServiceAvailableRolesResponse
 from .service_aws_ecr_image_config_request import ServiceAwsECRImageConfigRequest
+from .service_aws_marketplace_artifact_copy import ServiceAWSMarketplaceArtifactCopy
+from .service_aws_marketplace_artifact_copy_action import ServiceAWSMarketplaceArtifactCopyAction
 from .service_aws_marketplace_delivery_option import ServiceAWSMarketplaceDeliveryOption
 from .service_aws_marketplace_deployment_parameters import ServiceAWSMarketplaceDeploymentParameters
 from .service_aws_marketplace_deployment_parameters_stack_inputs import (
@@ -621,6 +632,7 @@ from .service_aws_marketplace_drift import ServiceAWSMarketplaceDrift
 from .service_aws_marketplace_enrollment import ServiceAWSMarketplaceEnrollment
 from .service_aws_marketplace_enrollment_status import ServiceAWSMarketplaceEnrollmentStatus
 from .service_aws_marketplace_image_target import ServiceAWSMarketplaceImageTarget
+from .service_aws_marketplace_image_target_kind import ServiceAWSMarketplaceImageTargetKind
 from .service_aws_marketplace_input import ServiceAWSMarketplaceInput
 from .service_aws_marketplace_install_template import ServiceAWSMarketplaceInstallTemplate
 from .service_aws_marketplace_launch import ServiceAWSMarketplaceLaunch
@@ -989,6 +1001,8 @@ from .service_series_point import ServiceSeriesPoint
 from .service_series_point_labels import ServiceSeriesPointLabels
 from .service_service_account import ServiceServiceAccount
 from .service_service_account_ownership import ServiceServiceAccountOwnership
+from .service_set_install_reconcile_freeze_request import ServiceSetInstallReconcileFreezeRequest
+from .service_set_install_reconcile_freeze_request_scope import ServiceSetInstallReconcileFreezeRequestScope
 from .service_set_install_reconcile_mode_request import ServiceSetInstallReconcileModeRequest
 from .service_setup_response import ServiceSetupResponse
 from .service_setup_response_permissions_policy import ServiceSetupResponsePermissionsPolicy
@@ -1105,6 +1119,7 @@ from .state_sandbox_state_outputs import StateSandboxStateOutputs
 from .state_secrets_state import StateSecretsState
 from .stderr_err_response import StderrErrResponse
 from .sync_install_config_response_202 import SyncInstallConfigResponse202
+from .syncstatus_freeze_history import SyncstatusFreezeHistory
 from .syncstatus_install_resource_sync_status_changed_output import SyncstatusInstallResourceSyncStatusChangedOutput
 from .syncstatus_reconcile_change_summary import SyncstatusReconcileChangeSummary
 from .syncstatus_reconcile_change_summary_source_counts import SyncstatusReconcileChangeSummarySourceCounts
@@ -1305,6 +1320,8 @@ __all__ = (
     "AppInstallLifecyclePhase",
     "AppInstallLinks",
     "AppInstallMetadata",
+    "AppInstallReconcileFreeze",
+    "AppInstallReconcileFreezeScope",
     "AppInstallRoles",
     "AppInstallRoleSelectionRecord",
     "AppInstallRoleUsage",
@@ -1385,6 +1402,9 @@ __all__ = (
     "AppQueueMetadata",
     "AppQueueSignal",
     "AppReconcileEvidence",
+    "AppReconcileFreezeExclusion",
+    "AppReconcileFreezeExclusionResources",
+    "AppReconcileFreezeRevision",
     "AppReconcileResourceDrift",
     "AppReconcileResourceDriftOutputDeployIds",
     "AppReconcileSource",
@@ -1693,6 +1713,10 @@ __all__ = (
     "ServiceAppFleetCounts",
     "ServiceAppFleetGroup",
     "ServiceAppFleetInstall",
+    "ServiceAppFleetResource",
+    "ServiceAppFleetResourceDistribution",
+    "ServiceAppFleetResourceDistributionRuns",
+    "ServiceAppFleetResourceRun",
     "ServiceAppFleetResponse",
     "ServiceAppFleetSummary",
     "ServiceAppFleetTargetRun",
@@ -1713,6 +1737,8 @@ __all__ = (
     "ServiceAvailableRole",
     "ServiceAvailableRolesResponse",
     "ServiceAwsECRImageConfigRequest",
+    "ServiceAWSMarketplaceArtifactCopy",
+    "ServiceAWSMarketplaceArtifactCopyAction",
     "ServiceAWSMarketplaceDeliveryOption",
     "ServiceAWSMarketplaceDeploymentParameters",
     "ServiceAWSMarketplaceDeploymentParametersStackInputs",
@@ -1720,6 +1746,7 @@ __all__ = (
     "ServiceAWSMarketplaceEnrollment",
     "ServiceAWSMarketplaceEnrollmentStatus",
     "ServiceAWSMarketplaceImageTarget",
+    "ServiceAWSMarketplaceImageTargetKind",
     "ServiceAWSMarketplaceInput",
     "ServiceAWSMarketplaceInstallTemplate",
     "ServiceAWSMarketplaceLaunch",
@@ -2042,6 +2069,8 @@ __all__ = (
     "ServiceSeriesPointLabels",
     "ServiceServiceAccount",
     "ServiceServiceAccountOwnership",
+    "ServiceSetInstallReconcileFreezeRequest",
+    "ServiceSetInstallReconcileFreezeRequestScope",
     "ServiceSetInstallReconcileModeRequest",
     "ServiceSetupResponse",
     "ServiceSetupResponsePermissionsPolicy",
@@ -2154,6 +2183,7 @@ __all__ = (
     "StateSecretsState",
     "StderrErrResponse",
     "SyncInstallConfigResponse202",
+    "SyncstatusFreezeHistory",
     "SyncstatusInstallResourceSyncStatusChangedOutput",
     "SyncstatusReconcileChangeSummary",
     "SyncstatusReconcileChangeSummarySourceCounts",

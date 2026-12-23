@@ -33,6 +33,7 @@ class ServiceAWSMarketplaceEnrollment:
         region (str | Unset):
         regions (list[ServiceAWSMarketplaceRegion] | Unset):
         stack_name (str | Unset):
+        stack_url (str | Unset): StackURL is where the buyer deletes the stack while status is ended.
         status (ServiceAWSMarketplaceEnrollmentStatus | Unset):
     """
 
@@ -46,6 +47,7 @@ class ServiceAWSMarketplaceEnrollment:
     region: str | Unset = UNSET
     regions: list[ServiceAWSMarketplaceRegion] | Unset = UNSET
     stack_name: str | Unset = UNSET
+    stack_url: str | Unset = UNSET
     status: ServiceAWSMarketplaceEnrollmentStatus | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -80,6 +82,8 @@ class ServiceAWSMarketplaceEnrollment:
 
         stack_name = self.stack_name
 
+        stack_url = self.stack_url
+
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
@@ -107,6 +111,8 @@ class ServiceAWSMarketplaceEnrollment:
             field_dict["regions"] = regions
         if stack_name is not UNSET:
             field_dict["stack_name"] = stack_name
+        if stack_url is not UNSET:
+            field_dict["stack_url"] = stack_url
         if status is not UNSET:
             field_dict["status"] = status
 
@@ -152,6 +158,8 @@ class ServiceAWSMarketplaceEnrollment:
 
         stack_name = d.pop("stack_name", UNSET)
 
+        stack_url = d.pop("stack_url", UNSET)
+
         _status = d.pop("status", UNSET)
         status: ServiceAWSMarketplaceEnrollmentStatus | Unset
         if isinstance(_status, Unset):
@@ -170,6 +178,7 @@ class ServiceAWSMarketplaceEnrollment:
             region=region,
             regions=regions,
             stack_name=stack_name,
+            stack_url=stack_url,
             status=status,
         )
 

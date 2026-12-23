@@ -10,6 +10,7 @@ from ..models.service_install_reconcile_convergence import ServiceInstallReconci
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.app_install_reconcile_freeze import AppInstallReconcileFreeze
     from ..models.service_install_overview_commit import ServiceInstallOverviewCommit
     from ..models.service_install_reconcile_resource import ServiceInstallReconcileResource
     from ..models.service_install_reconcile_run import ServiceInstallReconcileRun
@@ -32,6 +33,7 @@ class ServiceInstallReconcile:
         draining (bool | Unset):
         drifted_count (int | Unset):
         exempt_runbooks (list[ServiceInstallReconcileWorkflowRef] | Unset):
+        freezes (list[AppInstallReconcileFreeze] | Unset):
         in_sync_count (int | Unset):
         inputs_id (str | Unset):
         inputs_updated_at (str | Unset):
@@ -40,6 +42,7 @@ class ServiceInstallReconcile:
         mode (str | Unset):
         pending_changes (bool | Unset):
         resources (list[ServiceInstallReconcileResource] | Unset):
+        retry_blocked_by_freeze (bool | Unset):
         stack (ServiceInstallResourceSyncStatusResource | Unset):
         unknown_count (int | Unset):
     """
@@ -52,6 +55,7 @@ class ServiceInstallReconcile:
     draining: bool | Unset = UNSET
     drifted_count: int | Unset = UNSET
     exempt_runbooks: list[ServiceInstallReconcileWorkflowRef] | Unset = UNSET
+    freezes: list[AppInstallReconcileFreeze] | Unset = UNSET
     in_sync_count: int | Unset = UNSET
     inputs_id: str | Unset = UNSET
     inputs_updated_at: str | Unset = UNSET
@@ -60,6 +64,7 @@ class ServiceInstallReconcile:
     mode: str | Unset = UNSET
     pending_changes: bool | Unset = UNSET
     resources: list[ServiceInstallReconcileResource] | Unset = UNSET
+    retry_blocked_by_freeze: bool | Unset = UNSET
     stack: ServiceInstallResourceSyncStatusResource | Unset = UNSET
     unknown_count: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -95,6 +100,13 @@ class ServiceInstallReconcile:
                 exempt_runbooks_item = exempt_runbooks_item_data.to_dict()
                 exempt_runbooks.append(exempt_runbooks_item)
 
+        freezes: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.freezes, Unset):
+            freezes = []
+            for freezes_item_data in self.freezes:
+                freezes_item = freezes_item_data.to_dict()
+                freezes.append(freezes_item)
+
         in_sync_count = self.in_sync_count
 
         inputs_id = self.inputs_id
@@ -117,6 +129,8 @@ class ServiceInstallReconcile:
             for resources_item_data in self.resources:
                 resources_item = resources_item_data.to_dict()
                 resources.append(resources_item)
+
+        retry_blocked_by_freeze = self.retry_blocked_by_freeze
 
         stack: dict[str, Any] | Unset = UNSET
         if not isinstance(self.stack, Unset):
@@ -143,6 +157,8 @@ class ServiceInstallReconcile:
             field_dict["drifted_count"] = drifted_count
         if exempt_runbooks is not UNSET:
             field_dict["exempt_runbooks"] = exempt_runbooks
+        if freezes is not UNSET:
+            field_dict["freezes"] = freezes
         if in_sync_count is not UNSET:
             field_dict["in_sync_count"] = in_sync_count
         if inputs_id is not UNSET:
@@ -159,6 +175,8 @@ class ServiceInstallReconcile:
             field_dict["pending_changes"] = pending_changes
         if resources is not UNSET:
             field_dict["resources"] = resources
+        if retry_blocked_by_freeze is not UNSET:
+            field_dict["retry_blocked_by_freeze"] = retry_blocked_by_freeze
         if stack is not UNSET:
             field_dict["stack"] = stack
         if unknown_count is not UNSET:
@@ -168,6 +186,7 @@ class ServiceInstallReconcile:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.app_install_reconcile_freeze import AppInstallReconcileFreeze  # noqa: PLC0415
         from ..models.service_install_overview_commit import ServiceInstallOverviewCommit  # noqa: PLC0415
         from ..models.service_install_reconcile_resource import ServiceInstallReconcileResource  # noqa: PLC0415
         from ..models.service_install_reconcile_run import ServiceInstallReconcileRun  # noqa: PLC0415
@@ -215,6 +234,15 @@ class ServiceInstallReconcile:
 
                 exempt_runbooks.append(exempt_runbooks_item)
 
+        _freezes = d.pop("freezes", UNSET)
+        freezes: list[AppInstallReconcileFreeze] | Unset = UNSET
+        if _freezes is not UNSET:
+            freezes = []
+            for freezes_item_data in _freezes:
+                freezes_item = AppInstallReconcileFreeze.from_dict(freezes_item_data)
+
+                freezes.append(freezes_item)
+
         in_sync_count = d.pop("in_sync_count", UNSET)
 
         inputs_id = d.pop("inputs_id", UNSET)
@@ -243,6 +271,8 @@ class ServiceInstallReconcile:
 
                 resources.append(resources_item)
 
+        retry_blocked_by_freeze = d.pop("retry_blocked_by_freeze", UNSET)
+
         _stack = d.pop("stack", UNSET)
         stack: ServiceInstallResourceSyncStatusResource | Unset
         if isinstance(_stack, Unset):
@@ -261,6 +291,7 @@ class ServiceInstallReconcile:
             draining=draining,
             drifted_count=drifted_count,
             exempt_runbooks=exempt_runbooks,
+            freezes=freezes,
             in_sync_count=in_sync_count,
             inputs_id=inputs_id,
             inputs_updated_at=inputs_updated_at,
@@ -269,6 +300,7 @@ class ServiceInstallReconcile:
             mode=mode,
             pending_changes=pending_changes,
             resources=resources,
+            retry_blocked_by_freeze=retry_blocked_by_freeze,
             stack=stack,
             unknown_count=unknown_count,
         )

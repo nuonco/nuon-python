@@ -66,6 +66,7 @@ class PermissionsOperationID(StrEnum):
     INVITE_REVOKE = "invite.revoke"
     LOG_STREAM_APPEND = "log_stream.append"
     LOG_STREAM_READ = "log_stream.read"
+    MARKETPLACE_SIGNUP = "app.marketplace.signup"
     MEMBER_JOIN = "member.join"
     MEMBER_READ = "member.read"
     MEMBER_REMOVE = "member.remove"

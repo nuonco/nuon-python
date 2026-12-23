@@ -35,6 +35,7 @@ class ServiceCreateHelmComponentConfigRequest:
         build_timeout (str | Unset): Duration string for build operations (e.g., "10m", "30m")
         checksum (str | Unset):
         connected_github_vcs_config (ServiceConnectedGithubVCSConfigRequest | Unset):
+        create_namespace (bool | None | Unset):
         default_enabled (bool | Unset):
         dependencies (list[str] | Unset):
         deploy_timeout (str | Unset): Duration string for deploy operations (e.g., "30m", "1h")
@@ -66,6 +67,7 @@ class ServiceCreateHelmComponentConfigRequest:
     build_timeout: str | Unset = UNSET
     checksum: str | Unset = UNSET
     connected_github_vcs_config: ServiceConnectedGithubVCSConfigRequest | Unset = UNSET
+    create_namespace: bool | None | Unset = UNSET
     default_enabled: bool | Unset = UNSET
     dependencies: list[str] | Unset = UNSET
     deploy_timeout: str | Unset = UNSET
@@ -106,6 +108,12 @@ class ServiceCreateHelmComponentConfigRequest:
         connected_github_vcs_config: dict[str, Any] | Unset = UNSET
         if not isinstance(self.connected_github_vcs_config, Unset):
             connected_github_vcs_config = self.connected_github_vcs_config.to_dict()
+
+        create_namespace: bool | None | Unset
+        if isinstance(self.create_namespace, Unset):
+            create_namespace = UNSET
+        else:
+            create_namespace = self.create_namespace
 
         default_enabled = self.default_enabled
 
@@ -196,6 +204,8 @@ class ServiceCreateHelmComponentConfigRequest:
             field_dict["checksum"] = checksum
         if connected_github_vcs_config is not UNSET:
             field_dict["connected_github_vcs_config"] = connected_github_vcs_config
+        if create_namespace is not UNSET:
+            field_dict["create_namespace"] = create_namespace
         if default_enabled is not UNSET:
             field_dict["default_enabled"] = default_enabled
         if dependencies is not UNSET:
@@ -275,6 +285,15 @@ class ServiceCreateHelmComponentConfigRequest:
             connected_github_vcs_config = UNSET
         else:
             connected_github_vcs_config = ServiceConnectedGithubVCSConfigRequest.from_dict(_connected_github_vcs_config)
+
+        def _parse_create_namespace(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        create_namespace = _parse_create_namespace(d.pop("create_namespace", UNSET))
 
         default_enabled = d.pop("default_enabled", UNSET)
 
@@ -364,6 +383,7 @@ class ServiceCreateHelmComponentConfigRequest:
             build_timeout=build_timeout,
             checksum=checksum,
             connected_github_vcs_config=connected_github_vcs_config,
+            create_namespace=create_namespace,
             default_enabled=default_enabled,
             dependencies=dependencies,
             deploy_timeout=deploy_timeout,

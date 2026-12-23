@@ -39,6 +39,8 @@ class AppAppSandboxBuild:
         created_by_id (str | Unset):
         id (str | Unset):
         log_stream (AppLogStream | Unset):
+        marketplace_digest (str | Unset):
+        marketplace_repository (str | Unset):
         runner_job (AppRunnerJob | Unset):
         source_checksum (str | Unset):
         source_identity (SourceidentityIdentity | Unset):
@@ -63,6 +65,8 @@ class AppAppSandboxBuild:
     created_by_id: str | Unset = UNSET
     id: str | Unset = UNSET
     log_stream: AppLogStream | Unset = UNSET
+    marketplace_digest: str | Unset = UNSET
+    marketplace_repository: str | Unset = UNSET
     runner_job: AppRunnerJob | Unset = UNSET
     source_checksum: str | Unset = UNSET
     source_identity: SourceidentityIdentity | Unset = UNSET
@@ -108,6 +112,10 @@ class AppAppSandboxBuild:
         log_stream: dict[str, Any] | Unset = UNSET
         if not isinstance(self.log_stream, Unset):
             log_stream = self.log_stream.to_dict()
+
+        marketplace_digest = self.marketplace_digest
+
+        marketplace_repository = self.marketplace_repository
 
         runner_job: dict[str, Any] | Unset = UNSET
         if not isinstance(self.runner_job, Unset):
@@ -164,6 +172,10 @@ class AppAppSandboxBuild:
             field_dict["id"] = id
         if log_stream is not UNSET:
             field_dict["log_stream"] = log_stream
+        if marketplace_digest is not UNSET:
+            field_dict["marketplace_digest"] = marketplace_digest
+        if marketplace_repository is not UNSET:
+            field_dict["marketplace_repository"] = marketplace_repository
         if runner_job is not UNSET:
             field_dict["runner_job"] = runner_job
         if source_checksum is not UNSET:
@@ -243,6 +255,10 @@ class AppAppSandboxBuild:
         else:
             log_stream = AppLogStream.from_dict(_log_stream)
 
+        marketplace_digest = d.pop("marketplace_digest", UNSET)
+
+        marketplace_repository = d.pop("marketplace_repository", UNSET)
+
         _runner_job = d.pop("runner_job", UNSET)
         runner_job: AppRunnerJob | Unset
         if isinstance(_runner_job, Unset):
@@ -295,6 +311,8 @@ class AppAppSandboxBuild:
             created_by_id=created_by_id,
             id=id,
             log_stream=log_stream,
+            marketplace_digest=marketplace_digest,
+            marketplace_repository=marketplace_repository,
             runner_job=runner_job,
             source_checksum=source_checksum,
             source_identity=source_identity,

@@ -11,6 +11,7 @@ class RolesKey(StrEnum):
     JOB_INSTALL = "job_install"
     JOB_RUNNER = "job_runner"
     LOG_STREAM = "log_stream"
+    MARKETPLACE_SIGNUP = "marketplace_signup"
     ORG_ADMIN = "org_admin"
     ORG_EDITOR = "org_editor"
     ORG_READER = "org_reader"

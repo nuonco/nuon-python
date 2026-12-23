@@ -3,6 +3,7 @@ from enum import StrEnum
 
 class ServiceAWSMarketplaceLaunchStatus(StrEnum):
     AWS_MARKETPLACE_LAUNCH_STATUS_DEPLOYING = "deploying"
+    AWS_MARKETPLACE_LAUNCH_STATUS_ENDED = "ended"
     AWS_MARKETPLACE_LAUNCH_STATUS_FAILED = "failed"
     AWS_MARKETPLACE_LAUNCH_STATUS_INPUTS_REQUIRED = "inputs_required"
     AWS_MARKETPLACE_LAUNCH_STATUS_INSTALL_NOT_FOUND = "install_not_found"
